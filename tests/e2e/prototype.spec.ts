@@ -137,7 +137,7 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
   await finishBeat(page);
   await forward(page, 'לסיכום הפרק').click();
   await expect(page.getByTestId('chapter-complete')).toContainText('השלמתם את פרק ההיכרות');
-  await expect(page.getByTestId('chapter-complete')).toContainText('בהמשך: מתרגלים שירות במצבים אמיתיים');
+  await expect(page.getByTestId('chapter-complete')).toContainText('בהמשך נראה איך מתמודדים עם מצבים אמיתיים מתוך היום-יום במרפאה');
   await waitForStage(page, (s) => s.key === 'complete' && s.status === 'playing');
   if ((page.viewportSize()?.width ?? 0) >= 1024) await expect(page.getByTestId('composition')).toHaveAttribute('data-composition', 'journey');
   await expectNoBrokenLayout(page);
@@ -330,7 +330,7 @@ test('the transcript opens in a dialog and closes with Escape', async ({ page })
   await expect(toggle).toBeFocused();
 });
 
-test('the journey touchpoints form a cycle: numbered 1–5 on one ring, 5 leading back to 1, the active one marked', async ({ page }) => {
+test('the journey touchpoints form a clockwise cycle: numbered 1–5 on one ring around the logo, 5 leading back to 1, the active one marked', async ({ page }) => {
   await seedProgress(page, { currentScreenId: 'S04', completed: ['S00', 'S01', 'S02', 'S03'], answers: DONE_S03, visited: ['S04:prep'] });
   const cycle = page.getByTestId('journey-cycle');
   await expect(cycle).toBeVisible();
@@ -344,9 +344,14 @@ test('the journey touchpoints form a cycle: numbered 1–5 on one ring, 5 leadin
   const cy = centres.reduce((s, p) => s + p.y, 0) / 5;
   const radii = centres.map((p) => Math.hypot(p.x - cx, p.y - cy));
   for (const r of radii) expect(Math.abs(r - radii[0]!)).toBeLessThan(radii[0]! * 0.06);
-  // Step 1 at the top; the next step to its left (right-to-left order).
+  // Step 1 at the top; the order runs clockwise, so step 2 is to its right and step 5 to its left.
   expect(Math.min(...centres.map((p) => p.y))).toBe(centres[0]!.y);
-  expect(centres[1]!.x).toBeLessThan(centres[0]!.x);
+  expect(centres[1]!.x).toBeGreaterThan(centres[0]!.x);
+  expect(centres[4]!.x).toBeLessThan(centres[0]!.x);
+  // The "בידיים טובות" logo sits at the centre of the ring.
+  const logo = (await cycle.getByTestId('cycle-logo').boundingBox())!;
+  expect(Math.abs(logo.x + logo.width / 2 - cx)).toBeLessThan(radii[0]! * 0.1);
+  expect(Math.abs(logo.y + logo.height / 2 - cy)).toBeLessThan(radii[0]! * 0.25);
   // Five arcs, the fifth closing the loop back to step 1.
   await expect(cycle.locator('[data-testid^="cycle-arc-"]')).toHaveCount(5);
   await page.getByTestId('stage-contact').click();

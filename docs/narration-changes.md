@@ -26,3 +26,22 @@ No other recording mentions the removed section, so nothing else needs to be re-
 manifest, regenerate its captions, and re-time the station's key points (`at` values in
 `src/content/screens/S04.json`) to the new recording; the survey point should appear when the sentence is spoken.
 Then remove this section from this file.
+
+## Review of 30.11: wording that only a new recording or clip can change
+
+On-screen text was updated where possible. The items below are spoken, so captions still show what is
+actually said and the difference stays visible until the media is replaced.
+
+| Media | Where | Says now | Should say |
+|---|---|---|---|
+| `AUDIO-S04-06` | S04, chapter closing | …מצבים אמיתיים מתוך **היום** במרפאה. | …מצבים אמיתיים מתוך **היום-יום** במרפאה. |
+| `AUDIO-S05-FB-A` | S05, feedback for answer A | …אנחנו עדיין יכולים להכיר **בתסכול** שלו ולנסות לברר מה קורה. | …אנחנו עדיין יכולים להכיר **בתחושה** שלו ולנסות לברר מה קורה. (proposed; the word "תסכול" is to be avoided) |
+| `VID-CARE-01` | S05, "כך זה נראה" after the preferred answer | אני מבינה את התסכול. אני אברר מה קורה, מיד מעדכנת אותך. | תודה על הסבלנות, אני מתנצלת על העיכוב. אברר מה מצב התור ואעדכן אותך. (follows the reworded answer B) |
+| `VID-INTRO-01` | S00, arrival film | יש לי תור לעשר. | יש לי תור לשעה עשר. |
+| `VID-COMPARE-A-01`, `VID-COMPARE-B-01` | S02, the two versions | (picture) the receptionist is standing | the receptionist should be seated; if the line "יש לי תור לעשר" is kept in these clips, align it with the arrival film |
+
+`AUDIO-S04-06` was checked by local speech-to-text, at normal speed and slowed down: the word is "היום", not
+"היום-יום". The summary panel beside it already shows the corrected sentence.
+
+After each replacement: update the measured duration in the manifest, regenerate the captions, and re-time the
+on-screen lines that follow the recording (`at` values), as described above.

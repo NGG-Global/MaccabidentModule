@@ -118,6 +118,7 @@ data is collected. To connect a destination later, implement
 - **Remotion licence.** Remotion requires a paid company licence for companies above a small size (see remotion.dev/license). This must be confirmed before production use; the prototype does not set `acknowledgeRemotionLicense`.
 - The station 3 narration says "התחנה השישית" instead of "השלישית" and should be re-recorded.
 - Narration for S08 and S09 has not been supplied; those screens say so on screen.
+- Review of 30.11: the wording changes that only new media can make (the chapter-closing sentence in `AUDIO-S04-06`, the word "תסכול" in `AUDIO-S05-FB-A` and `VID-CARE-01`, the patient's line in `VID-INTRO-01`, the standing receptionist in the comparison clips) are listed in `docs/narration-changes.md`. Captions keep showing what is actually said.
 - Station 5 of the journey shows a sentence about the satisfaction survey that its recording (`AUDIO-S04-05`) does not say yet; re-record it with the script in `docs/narration-changes.md`.
 - The 11 assessment questions were written for the build (`proposed: true`) and need SME approval. See `docs/content-coverage.md`.
 - V03's burned-in subtitle is cropped out of the web copy; a clean regeneration is preferable. The clinic logo in the videos is AI-generated and needs Maccabident's confirmation. See `docs/media-audit.md`.

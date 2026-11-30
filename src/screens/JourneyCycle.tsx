@@ -3,6 +3,7 @@ import { useId } from 'react';
 import { ui } from '../content';
 import { Icon } from '../components/Icon';
 import { cycleArc, cyclePoint, labelSide } from '../remotion/cycle';
+import { LOGO_RATIO, LogoMark } from '../remotion/LogoMark';
 
 interface StageItem {
   id: string;
@@ -30,7 +31,8 @@ const LABEL_POSITION: Record<ReturnType<typeof labelSide>, string> = {
 
 /**
  * The five touchpoints as a repeating cycle: numbered nodes on a ring, joined
- * by arrows, the fifth leading back to the first. Each node is a button that
+ * by arrows that run clockwise, the fifth leading back to the first, around
+ * the service concept's logo. Each node is a button that
  * opens its touchpoint; the active one is highlighted. The box is square and
  * fills the largest square its container allows.
  */
@@ -39,6 +41,8 @@ export function JourneyCycle({ stages, activeId, visitedIds, onOpen, labels, nod
   const markerId = useId();
   const n = stages.length;
   const node = `calc(min(100cqw, 100cqh) * ${nodeFraction})`;
+  // Width of the logo at the centre, in the ring's 100-unit box; smaller where the nodes are drawn large (phones).
+  const logoW = nodeFraction > 0.2 ? 22 : 30;
 
   return (
     <div className="relative grid size-full place-items-center [container-type:size]">
@@ -66,12 +70,9 @@ export function JourneyCycle({ stages, activeId, visitedIds, onOpen, labels, nod
               />
             );
           })}
-          {/* At the centre: the cycle repeats. */}
-          <g transform="translate(50 50)" style={{ stroke: 'var(--color-violet)' }} strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" opacity="0.8">
-            <path d="M -7 -3.5 A 8 8 0 0 1 7 -3.5" />
-            <path d="M 7 -3.5 l 0.4 -3.6 M 7 -3.5 l -3.5 -0.9" />
-            <path d="M 7 3.5 A 8 8 0 0 1 -7 3.5" />
-            <path d="M -7 3.5 l -0.4 3.6 M -7 3.5 l 3.5 0.9" />
+          {/* At the centre: the "בידיים טובות" logo, which the journey revolves around. */}
+          <g transform={`translate(${50 - logoW / 2} ${50 - logoW / LOGO_RATIO / 2})`} data-testid="cycle-logo">
+            <LogoMark width={logoW} />
           </g>
         </svg>
 

@@ -123,7 +123,7 @@ The source code, content files, captions, UI strings and drawn graphics were sea
 
 ## Patient journey as a cycle (S04)
 
-- The five touchpoints are shown as a ring of numbered nodes, 1 at the top. The order runs counter-clockwise, so it moves right to left, as Hebrew is read. Arrows join each step to the next, and step 5 leads back to step 1. A cycle mark in the centre shows that the process repeats.
+- The five touchpoints are shown as a ring of numbered nodes, 1 at the top. The order runs clockwise, the way a clock and most cycle diagrams are read (changed from counter-clockwise after the review of 30.11). Arrows join each step to the next, and step 5 leads back to step 1. The "בידיים טובות" logo sits at the centre of the ring; in the journey animation it draws in once the ring is complete.
 - The active step is highlighted: violet fill, a ring in the logo gradient, a slightly larger node and a bold label. Visited steps are navy with a check; unvisited steps are dashed. An arc is drawn solid once the step it leaves has been visited.
 - **Interaction is unchanged.** Each node is the same button as before: same test id, accessible name and `aria-current`. Choosing one plays its narration and shows its points. "Next touchpoint", captions and the transcript work as before.
 - **Wide screens:** the ring with titles, then the caption and player controls under it, beside the touchpoint card. **Phones:** a compact ring beside the count, with the card below. Every hit area is at least 44 px even where the drawn node is smaller.

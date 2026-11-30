@@ -109,7 +109,7 @@
     "id": "VID-CARE-01",
     "kind": "video",
     "status": "ready",
-    "alt": "הנציגה מגיבה לתסכול של יוסי באמפתיה",
+    "alt": "הנציגה מגיבה ליוסי באמפתיה",
     "source": "V04B_Reception_Empathetic_Response.mp4",
     "verification": "Verified by transcript (local speech-to-text) and visual review. Web copy re-encoded to 720p H.264 with a keyframe every second; the original upload is unchanged.",
     "src": "VID-CARE-01.mp4",
@@ -123,7 +123,7 @@
     "kind": "image",
     "status": "ready",
     "src": "POSTER-VID-CARE-01.jpg",
-    "alt": "הנציגה מגיבה לתסכול של יוסי באמפתיה",
+    "alt": "הנציגה מגיבה ליוסי באמפתיה",
     "source": "Frame from V04B_Reception_Empathetic_Response.mp4",
     "verification": "Extracted frame",
     "approvalStatus": "DRAFT"

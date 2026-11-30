@@ -1,15 +1,18 @@
 import { interpolate } from 'remotion';
 import { Stage, useClock } from '../primitives';
 import type { CommonProps, JourneyPropsT } from '../props';
-import { CYCLE_RADIUS, cycleArc, cyclePoint, labelSide } from '../cycle';
+import { CYCLE_RADIUS, cycleArc, cycleArrow, cyclePoint, labelSide } from '../cycle';
+import { LOGO_RATIO, LogoMark } from '../LogoMark';
 import { color, font, logoGradient } from '../theme';
 
 const NODE = 0.15;
+/** Width of the logo at the centre of the ring, in the ring's 100-unit box. */
+const LOGO_W = 30;
 
 /**
  * S04 patient journey as a repeating cycle. With no active stage the ring
- * draws itself and the five stages appear in order, the fifth leading back
- * to the first. With an active stage, that stage is highlighted; visited
+ * draws itself clockwise and the five stages appear in order, the fifth
+ * leading back to the first, around the service concept's logo. With an active stage, that stage is highlighted; visited
  * stages carry a check. Geometry is shared with the interactive navigator.
  */
 export function Journey(props: JourneyPropsT & CommonProps) {
@@ -50,19 +53,13 @@ export function Journey(props: JourneyPropsT & CommonProps) {
           })}
           {/* Arrowheads, at the end of each arc once it is drawn. */}
           {props.stages.map((s, i) => {
-            const to = cyclePoint(i + 1, n);
             const shown = overview ? c.enter(0.75 + i * 0.4) : 1;
-            const a = Math.atan2(to.y - 0.5, to.x - 0.5) + Math.asin(NODE / 2 / CYCLE_RADIUS) + 0.09;
-            const x = 50 + CYCLE_RADIUS * 100 * Math.cos(a);
-            const y = 50 + CYCLE_RADIUS * 100 * Math.sin(a);
-            const deg = (a * 180) / Math.PI - 90;
-            return <path key={s.id} d="M -1.6 -1.6 L 0 0 L -1.6 1.6" transform={`translate(${x} ${y}) rotate(${deg})`} fill="none" stroke={color.navy} strokeWidth={1.2} strokeLinecap="round" strokeLinejoin="round" opacity={shown * 0.85} />;
+            const tip = cycleArrow(i + 1, n, NODE);
+            return <path key={s.id} d="M -1.6 -1.6 L 0 0 L -1.6 1.6" transform={`translate(${tip.x * 100} ${tip.y * 100}) rotate(${tip.deg})`} fill="none" stroke={color.navy} strokeWidth={1.2} strokeLinecap="round" strokeLinejoin="round" opacity={shown * 0.85} />;
           })}
-          <g transform="translate(50 50)" stroke={color.violet} strokeWidth={1.4} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={overview ? c.enter(2.4) * 0.8 : 0.8}>
-            <path d="M -7 -3.5 A 8 8 0 0 1 7 -3.5" />
-            <path d="M 7 -3.5 l 0.4 -3.6 M 7 -3.5 l -3.5 -0.9" />
-            <path d="M 7 3.5 A 8 8 0 0 1 -7 3.5" />
-            <path d="M -7 3.5 l -0.4 3.6 M -7 3.5 l 3.5 0.9" />
+          {/* At the centre: the "בידיים טובות" logo, which the journey revolves around. It draws in once the ring is complete. */}
+          <g transform={`translate(${50 - LOGO_W / 2} ${50 - LOGO_W / LOGO_RATIO / 2})`}>
+            <LogoMark width={LOGO_W} draw={overview ? c.progress(2.2, 3.4) : 1} fill={overview ? c.move(3.2, { damping: 14, stiffness: 120 }) : 1} />
           </g>
         </svg>
 

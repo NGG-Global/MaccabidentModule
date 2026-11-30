@@ -147,6 +147,8 @@ export function Photo({
             objectFit: 'cover',
             objectPosition: focus,
             transform: `scale(${scale}) translateX(${driftX * k}%)`,
+            // Own compositor layer: slow camera moves are resampled smoothly instead of snapping to whole pixels.
+            willChange: 'transform',
             filter,
           }}
         />

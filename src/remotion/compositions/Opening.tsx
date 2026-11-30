@@ -158,11 +158,9 @@ function Earlier({ after, title, c }: WithClock) {
 }
 
 function Moments({ moments, c, ...rest }: WithClock) {
-  const { u, portrait, t } = c;
-  const active = activeIndex(moments, t);
-  const end = rest.outro[0]!.at;
-  // Camera: a slow lateral travel across the row (landscape) or a push-in (portrait).
-  const travel = c.reducedMotion ? 0 : c.progress(moments[0]!.at, end) * 3;
+  const { u, portrait } = c;
+  // The row holds still: a slow drift or zoom on photographs this small moves them by a fraction of a
+  // pixel per frame, which shows as shimmer. The only motion is each moment arriving as it is spoken.
   return (
     <AbsoluteFill style={{ padding: (portrait ? 70 : 110) * u, justifyContent: 'center', gap: 50 * u }}>
       <div style={{ fontSize: 40 * u, color: color.violet, fontWeight: 600, opacity: c.enter(moments[0]!.at - 0.1) }}>היא מתחילה</div>
@@ -171,22 +169,25 @@ function Moments({ moments, c, ...rest }: WithClock) {
           display: 'grid',
           gridTemplateColumns: portrait ? '1fr 1fr' : `repeat(${moments.length}, 1fr)`,
           gap: (portrait ? 34 : 44) * u,
-          transform: portrait ? `scale(${1 + travel / 100})` : `translateX(${-travel}%)`,
         }}
       >
         {moments.map((m, i) => {
-          const isActive = i === active;
+          const next = moments[i + 1];
+          const shown = c.enter(m.at);
+          // Emphasis passes to the next moment as a cross-fade, never as a cut.
+          const passed = next ? c.enter(next.at) : 0;
+          const focus = shown * (1 - passed);
           return (
-            <div key={m.at} style={{ opacity: c.enter(m.at) * (isActive ? 1 : 0.55 + 0.45 * (i < active ? 0.6 : 0)) }}>
-              <div style={{ position: 'relative', aspectRatio: portrait ? '4 / 5' : '3 / 4', borderRadius: 8 * u, overflow: 'hidden', boxShadow: isActive ? `0 ${24 * u}px ${60 * u}px rgba(11,31,58,0.25)` : 'none' }}>
-                <Photo src={url(rest as unknown as CommonProps, m.photoId)} clock={c} reveal={c.move(m.at, { damping: 40, stiffness: 60 })} style={{ inset: 0 }} />
+            <div key={m.at} style={{ opacity: shown * (1 - 0.2 * passed) }}>
+              <div style={{ position: 'relative', aspectRatio: portrait ? '4 / 5' : '3 / 4', borderRadius: 8 * u, overflow: 'hidden', boxShadow: `0 ${24 * u}px ${60 * u}px rgba(11,31,58,${0.25 * focus})` }}>
+                <Photo src={url(rest as unknown as CommonProps, m.photoId)} clock={c} reveal={c.move(m.at, { damping: 40, stiffness: 60 })} from={1.05} to={1.05} style={{ inset: 0 }} />
               </div>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 * u, marginTop: 22 * u }}>
                 <span style={{ fontFamily: font.display, fontSize: 40 * u, color: color.violet }}>{String(i + 1).padStart(2, '0')}</span>
                 <span style={{ fontFamily: font.display, fontSize: (portrait ? 44 : 40) * u, fontWeight: 600, color: color.navy, lineHeight: 1.2 }}>{m.text}</span>
               </div>
               <div style={{ height: 4 * u, marginTop: 16 * u, background: color.paperDeep, borderRadius: 4 * u, overflow: 'hidden' }}>
-                <div style={{ height: '100%', width: `${(isActive || i < active ? 1 : 0) * 100}%`, background: color.violet, transition: 'none' }} />
+                <div style={{ height: '100%', width: `${shown * 100}%`, background: color.violet }} />
               </div>
             </div>
           );
@@ -222,7 +223,8 @@ function Outro({ outro, title, c }: WithClock) {
       {statements.map((line, i) =>
         i <= current ? (
           <div key={line.at} style={{ opacity: i === current ? 1 : 0.38 }}>
-            <Words text={line.text} at={line.at} clock={c} style={{ fontFamily: font.display, fontSize: (i === current ? 84 : 52) * u, lineHeight: 1.15 }} />
+            {/* The width limit breaks a long statement into two even lines instead of leaving one word alone. */}
+            <Words text={line.text} at={line.at} clock={c} style={{ fontFamily: font.display, fontSize: (i === current ? 84 : 52) * u, lineHeight: 1.15, maxWidth: '12.9em' }} />
           </div>
         ) : null,
       )}
