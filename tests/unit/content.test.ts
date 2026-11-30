@@ -74,13 +74,15 @@ describe('shipped content', () => {
     }
   });
 
-  it('mentions the satisfaction survey once, in journey station 5, and flags the recording that does not say it yet', () => {
+  it('mentions the satisfaction survey once, in journey station 5, where the recording says it as the point appears', () => {
     const sentence = 'בסיום הביקור נשלח למטופל סקר שביעות רצון, שעוזר לנו להמשיך ולשפר את השירות.';
     const journey = content.screens.S04!.interaction;
     if (journey?.type !== 'journey') throw new Error('S04 must be the journey');
     const mentions = journey.stages.flatMap((st) => st.points.filter((p) => p.text === sentence).map(() => st.id));
     expect(mentions).toEqual(['followup']);
-    expect(content.media['AUDIO-S04-05']?.notes).toContain('docs/narration-changes.md');
+    const point = journey.stages.find((st) => st.id === 'followup')!.points.find((p) => p.text === sentence)!;
+    const cue = content.captions['AUDIO-S04-05']!.cues.find((c) => c.text.startsWith('בסיום הביקור נשלח למטופל סקר'))!;
+    expect(point.at).toBe(cue.start);
   });
 
   it('numbers the assessment as chapter 6 now that S07 is gone', () => {
@@ -131,8 +133,8 @@ describe('shipped content', () => {
     expect(journey?.type === 'journey' && journey.completion.sequence).toBe('complete');
   });
 
-  it('flags the station 3 recording that names the wrong station', () => {
-    expect(content.media['AUDIO-S04-03']?.notes).toContain('השישית');
+  it('has the station 3 recording name the third station', () => {
+    expect(content.captions['AUDIO-S04-03']!.cues[0]!.text).toContain('התחנה השלישית');
   });
 
   it('keeps unapproved material flagged as DRAFT', () => {

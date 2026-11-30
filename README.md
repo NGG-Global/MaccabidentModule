@@ -11,8 +11,7 @@ concept and behaviours only. The section "איך אנחנו לומדים ומש�
 satisfaction survey, mystery shopper, observations and feedback, traffic light)
 was removed from the flow and kept in `archive/` for restoring. Screen ids stay
 stable, so the flow goes S06 → S08; learners see nine chapters. The survey is
-now mentioned once, in journey station 5. Its narration needs re-recording:
-see `docs/narration-changes.md`.
+now mentioned once, in journey station 5, on screen and in its narration.
 
 All learner-facing text is DRAFT and has not been approved by Maccabident.
 The specification is in `docs/good_hands_spec/`; the media verification is in
@@ -116,10 +115,8 @@ data is collected. To connect a destination later, implement
 ## Known limits
 
 - **Remotion licence.** Remotion requires a paid company licence for companies above a small size (see remotion.dev/license). This must be confirmed before production use; the prototype does not set `acknowledgeRemotionLicense`.
-- The station 3 narration says "התחנה השישית" instead of "השלישית" and should be re-recorded.
 - Narration for S08 and S09 has not been supplied; those screens say so on screen.
-- Review of 30.11: the wording changes that only new media can make (the chapter-closing sentence in `AUDIO-S04-06`, the word "תסכול" in `AUDIO-S05-FB-A`, the standing receptionist in the comparison clips; `VID-INTRO-01` and `VID-CARE-01` were replaced on 30.11) are listed in `docs/narration-changes.md`. Captions keep showing what is actually said.
-- Station 5 of the journey shows a sentence about the satisfaction survey that its recording (`AUDIO-S04-05`) does not say yet; re-record it with the script in `docs/narration-changes.md`.
+- Review of 30.11: the corrected narration and clips are in place. One item remains: the receptionist stands in the S02 comparison clips and should be seated (`docs/narration-changes.md`).
 - The 11 assessment questions were written for the build (`proposed: true`) and need SME approval. See `docs/content-coverage.md`.
 - V03's burned-in subtitle is cropped out of the web copy; a clean regeneration is preferable. The clinic logo in the videos is AI-generated and needs Maccabident's confirmation. See `docs/media-audit.md`.
 - Captions are a hand-corrected machine transcription pending comparison with the approved scripts.

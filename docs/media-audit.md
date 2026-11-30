@@ -30,17 +30,17 @@ Generated from `src/content/media-manifest.json` and `src/content/captions.json`
 | `AUDIO-S02-01` | S02 | ready | 16.771 | S02_01_Introduction.mp3 |  |
 | `AUDIO-S02-02` | S02 | ready | 9.091 | S02_02_Comparison_Question.mp3 |  |
 | `AUDIO-S02-03` | S02 | ready | 20.349 | S02_03_Comparison_Feedback.mp3 |  |
-| `AUDIO-S03-01` | S03 | ready | 16.771 | S03_01_Values_Introduction.mp3 |  |
-| `AUDIO-S03-02` | S03 | ready | 28.029 | S03_02_Seeing_You.mp3 |  |
+| `AUDIO-S03-01` | S03 | ready | 17.554 | ElevenLabs_2026-11-30T21_04_25________gen_s0_sim75_v4.mp3 | Re-recorded 2026-11-30: "בא לידי ביטוי". |
+| `AUDIO-S03-02` | S03 | ready | 32.758 | ElevenLabs_2026-11-30T21_05_23________gen_s0_sim75_v4.mp3 | Re-recorded 2026-11-30: new definition, including "חמלה". |
 | `AUDIO-S03-03` | S03 | ready | 33.306 | S03_03_Going_Extra_Mile.mp3 |  |
 | `AUDIO-S03-04` | S03 | ready | 31.321 | S03_04_Accompanying_You.mp3 |  |
 | `AUDIO-S04-00` | S04 | ready | 27.246 | ElevenLabs upload 2f39a0c0 |  |
 | `AUDIO-S04-01` | S04 | ready | 25.626 | ElevenLabs upload f22e5d6e |  |
 | `AUDIO-S04-02` | S04 | ready | 23.406 | ElevenLabs upload 98c955cd |  |
-| `AUDIO-S04-03` | S04 | ready | 25.548 | ElevenLabs upload 48a10b17 | The recording opens with "התחנה השישית" ("the sixth station") although this is station 3 (transcribed with 94% confidence). Re-record the opening line. |
+| `AUDIO-S04-03` | S04 | ready | 27.402 | ElevenLabs_2026-11-30T21_06_25________gen_s0_sim75_v4.mp3 | Re-recorded 2026-11-30: "התחנה השלישית"; "אמפתיה וחמלה". |
 | `AUDIO-S04-04` | S04 | ready | 29.309 | ElevenLabs upload 3fa15816 |  |
-| `AUDIO-S04-05` | S04 | ready | 28.839 | ElevenLabs upload 5b17c10b |  |
-| `AUDIO-S04-06` | S04 | ready | 15.882 | ElevenLabs upload f865d408 |  |
+| `AUDIO-S04-05` | S04 | ready | 36.127 | ElevenLabs_2026-11-30T21_07_13________gen_s0_sim75_v4.mp3 | Re-recorded 2026-11-30: adds the satisfaction-survey sentence. |
+| `AUDIO-S04-06` | S04 | ready | 16.353 | ElevenLabs_2026-11-30T21_08_05________gen_s0_sim75_v4.mp3 | Re-recorded 2026-11-30: "מתוך היום-יום במרפאה". |
 | `AUDIO-S03-FB-01` | S03 | ready | 16.117 | ElevenLabs upload 60731d8f |  |
 | `AUDIO-S07` | — | missing |  | — | Not needed: S07 was removed from the course (24.11). |
 | `AUDIO-S08` | S08 | missing |  | — | Not supplied. The S05-S09 archive contains narration for S05 and S06 only. |
@@ -52,7 +52,7 @@ Generated from `src/content/media-manifest.json` and `src/content/captions.json`
 1. **V02B duplicate.** The first upload named `V02B_Reception_Welcoming_Service.mp4` was byte-identical to `V04B_Reception_Empathetic_Response.mp4`. The correct V02B arrived later as `1064077222_1794425076924453.mp4`; it was identified by its dialogue ("בוקר טוב, ברוך הבא. בוא נבדוק יחד.") and its framing, which matches V02A.
 2. **Unidentified narration file.** `UNVERIFIED_19_08_45.mp3` is an alternate take of `S02_02_Comparison_Question.mp3` (same text, different encoding). It is not used.
 3. **S04 and exercise narration — supplied separately.** The first narration archive contained S00–S03 only. Eight further ElevenLabs files arrived later under generated names; each was identified by its content (the upload order did not match the station order): the journey introduction, five stations, the chapter closing, and the S03 exercise feedback.
-8. **Station 3 recording names the wrong station.** `AUDIO-S04-03` opens with "התחנה השישית" ("the sixth station"), transcribed with 94% confidence; it is station 3. It is used because the rest of the content is correct, and the caption shows what is actually said. Re-record the opening line ("התחנה השלישית").
+8. **Station 3 recording named the wrong station — resolved 2026-11-30 by a new recording.** `AUDIO-S04-03` opens with "התחנה השישית" ("the sixth station"), transcribed with 94% confidence; it is station 3. It is used because the rest of the content is correct, and the caption shows what is actually said. Re-record the opening line ("התחנה השלישית").
 4. **V01 wall sign — resolved.** The first V01 showed a meaningless sign under the logo ("הפנידיה משיבידנט"). A corrected version (`lv_0_20261111233252.mp4`) replaced it in S00: the sign now shows the logo only, and Yossi matches the other clips. It was corrected again on 30.11: Yossi now says "שלום, בוקר טוב. יש לי תור לשעה עשר, לאן אני צריך לגשת?"; the upload's burned-in subtitle is cropped out of the web copy. The logo itself is still AI-generated and should be confirmed with Maccabident.
 5. **V03 burned-in subtitle — worked around.** The subtitle reads "שמחון בזת לאינוי של?" (garbled). The web copy is cropped to the top 600 rows and letterboxed to 16:9, which removes it completely; V03 now plays in S05. A clean regeneration is still preferable.
 6. **Bitstream defect.** The delivered H.264 streams failed to decode in Chromium when seeked. The web copies were re-encoded to clean 720p H.264 (keyframe every second, AAC 160 kb/s); the original uploads are unchanged.
@@ -67,5 +67,5 @@ Captions and transcripts are the machine transcription, corrected by hand only w
 The logo (`LOGO-MACCABIDENT-01.png`) was supplied directly. Interface colours are sampled from it: violet `#7F68D7`, navy `#02428E`, blue `#0090D2`. No official brand guide was supplied; fonts (Frank Ruhl Libre, Heebo) are an interim choice.
 9. **S05–S09 narration.** 29 recordings arrived in `S05-S09.zip`; all belong to S05 and S06. S08 and S09 have no narration yet (S07 was later removed from the course). Mapping, transcripts and report: [`audio/s05-s06-report.md`](audio/s05-s06-report.md).
 10. **Archived (2026-11-25).** Three files not used by any screen were moved to `archive/media/`, outside the build: `VID-AST-WELCOME-01.mp4` (V05), `POSTER-VID-AST-WELCOME-01.jpg` and `STILL-CORRIDOR-01.jpg` (2.35 MB). Their manifest entries are kept with status `archived`; see `archive/README.md` to restore.
-11. **AUDIO-S04-05 needs re-recording** to include the sentence about the satisfaction survey now shown in journey station 5 (`docs/narration-changes.md`).
+11. **Re-recorded narration (2026-11-30).** `AUDIO-S03-01`, `AUDIO-S03-02`, `AUDIO-S04-03`, `AUDIO-S04-05`, `AUDIO-S04-06` and `AUDIO-S05-FB-A` were replaced with the corrected scripts, verified word for word by local speech-to-text; captions and on-screen timings follow the new recordings (`docs/narration-changes.md`).
 12. **Regenerated clips (2026-11-25).** V02A, V02B, V03, V05, V10 and the farewell clip (VID-SERVICE-01) were replaced by regenerated versions with the same dialogue. V05 returned from the archive to SC-AST-01; its poster came back with it, and the old still `STILL-CORRIDOR-01.jpg` stays archived.

@@ -409,12 +409,11 @@
     "status": "ready",
     "src": "AUDIO-S03-01.mp3",
     "alt": "פתיח שלושת הערכים",
-    "source": "S03_01_Values_Introduction.mp3",
-    "verification": "Verified by transcript (local speech-to-text) and visual review",
+    "source": "ElevenLabs_2026-11-30T21_04_25________gen_s0_sim75_v4.mp3 (re-recorded 2026-11-30)",
+    "verification": "Re-recorded 2026-11-30 with the corrected script; identified and verified word for word by local speech-to-text (uncertain words re-checked at reduced speed).",
     "captionsId": "AUDIO-S03-01",
-    "durationSec": 16.771,
-    "approvalStatus": "DRAFT",
-    "notes": "Re-record: last sentence now says \"בא לידי ביטוי\" instead of \"מתבטא\" (docs/narration-changes-values.md)."
+    "durationSec": 17.554,
+    "approvalStatus": "DRAFT"
   },
   {
     "id": "AUDIO-S03-02",
@@ -422,12 +421,11 @@
     "status": "ready",
     "src": "AUDIO-S03-02.mp3",
     "alt": "רואים אותך",
-    "source": "S03_02_Seeing_You.mp3",
-    "verification": "Verified by transcript (local speech-to-text) and visual review",
+    "source": "ElevenLabs_2026-11-30T21_05_23________gen_s0_sim75_v4.mp3 (re-recorded 2026-11-30)",
+    "verification": "Re-recorded 2026-11-30 with the corrected script; identified and verified word for word by local speech-to-text (uncertain words re-checked at reduced speed).",
     "captionsId": "AUDIO-S03-02",
-    "durationSec": 28.029,
-    "approvalStatus": "DRAFT",
-    "notes": "Re-record: new definition of \"רואים אותך\", including \"חמלה\" (docs/narration-changes-values.md)."
+    "durationSec": 32.758,
+    "approvalStatus": "DRAFT"
   },
   {
     "id": "AUDIO-S03-03",
@@ -495,11 +493,10 @@
     "status": "ready",
     "src": "AUDIO-S04-03.mp3",
     "alt": "קריינות: תחנה 3: תקשורת עם המטופל",
-    "source": "ElevenLabs upload 48a10b17",
-    "verification": "Verified by transcript (local speech-to-text) and visual review. Identified by content; upload order did not match station order.",
+    "source": "ElevenLabs_2026-11-30T21_06_25________gen_s0_sim75_v4.mp3 (re-recorded 2026-11-30)",
+    "verification": "Re-recorded 2026-11-30 with the corrected script; identified and verified word for word by local speech-to-text (uncertain words re-checked at reduced speed).",
     "captionsId": "AUDIO-S04-03",
-    "notes": "The recording opens with \"התחנה השישית\" (\"the sixth station\") although this is station 3 (transcribed with 94% confidence). Re-record the opening line. Re-record: \"ולהפגין אמפתיה וחמלה\" (docs/narration-changes-values.md); fix \"השישית\" in the same take.",
-    "durationSec": 25.548,
+    "durationSec": 27.402,
     "approvalStatus": "DRAFT"
   },
   {
@@ -520,12 +517,11 @@
     "status": "ready",
     "src": "AUDIO-S04-05.mp3",
     "alt": "קריינות: תחנה 5: מעקב, בקרה וקשר",
-    "source": "ElevenLabs upload 5b17c10b",
-    "verification": "Verified by transcript (local speech-to-text) and visual review. Identified by content; upload order did not match station order.",
+    "source": "ElevenLabs_2026-11-30T21_07_13________gen_s0_sim75_v4.mp3 (re-recorded 2026-11-30)",
+    "verification": "Re-recorded 2026-11-30 with the corrected script; identified and verified word for word by local speech-to-text (uncertain words re-checked at reduced speed).",
     "captionsId": "AUDIO-S04-05",
-    "durationSec": 28.839,
-    "approvalStatus": "DRAFT",
-    "notes": "The on-screen station now includes a sentence about the satisfaction survey that this recording does not say. Re-record with the updated script in docs/narration-changes.md."
+    "durationSec": 36.127,
+    "approvalStatus": "DRAFT"
   },
   {
     "id": "AUDIO-S04-06",
@@ -533,10 +529,10 @@
     "status": "ready",
     "src": "AUDIO-S04-06.mp3",
     "alt": "קריינות: סיכום פרק ההיכרות",
-    "source": "ElevenLabs upload f865d408",
-    "verification": "Verified by transcript (local speech-to-text) and visual review. Identified by content; upload order did not match station order.",
+    "source": "ElevenLabs_2026-11-30T21_08_05________gen_s0_sim75_v4.mp3 (re-recorded 2026-11-30)",
+    "verification": "Re-recorded 2026-11-30 with the corrected script; identified and verified word for word by local speech-to-text (uncertain words re-checked at reduced speed).",
     "captionsId": "AUDIO-S04-06",
-    "durationSec": 15.882,
+    "durationSec": 16.353,
     "approvalStatus": "DRAFT"
   },
   {
@@ -581,10 +577,10 @@
     "status": "ready",
     "src": "AUDIO-S05-FB-A.mp3",
     "alt": "קריינות S05: incorrect-answer-feedback",
-    "source": "S05-S09.zip, ElevenLabs take 09:19:54",
-    "verification": "Verified by transcript (local speech-to-text) and visual review. \"לא נותנת מענה לתחושה של יוסי... יוזמה ואמפתיה\" answers the dismissive reply \"כולם מחכים, אין לי מה לעשות\"",
+    "source": "ElevenLabs_2026-11-30T21_08_48________gen_s0_sim75_v4.mp3 (re-recorded 2026-11-30)",
+    "verification": "Re-recorded 2026-11-30 with the corrected script; identified and verified word for word by local speech-to-text (uncertain words re-checked at reduced speed).",
     "captionsId": "AUDIO-S05-FB-A",
-    "durationSec": 14.289,
+    "durationSec": 14.524,
     "approvalStatus": "DRAFT"
   },
   {

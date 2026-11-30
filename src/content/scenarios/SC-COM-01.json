@@ -66,15 +66,15 @@
               },
               "points": [
                 {
-                  "at": 6.7,
+                  "at": 7.86,
                   "text": "להכיר בתחושה שלו"
                 },
                 {
-                  "at": 8.3,
+                  "at": 9.16,
                   "text": "לברר מה קורה"
                 },
                 {
-                  "at": 10.9,
+                  "at": 11.0,
                   "text": "יוזמה ואמפתיה"
                 }
               ]
@@ -188,5 +188,5 @@
       "label": "השאלה"
     }
   ],
-  "notes": "Narration supplied (S05-S09.zip). Answers B and C were reworded after the review of 30.11 (the word \"תסכול\" is avoided in learner-facing text); VID-CARE-01 was replaced to match answer B. The feedback recording for answer A still says the word and awaits re-recording (docs/narration-changes.md). Proposed development content pending SME approval."
+  "notes": "Narration supplied (S05-S09.zip). Answers B and C were reworded after the review of 30.11; VID-CARE-01 and the feedback recording for answer A were replaced to match, so the word \"תסכול\" is no longer used. Proposed development content pending SME approval."
 }
