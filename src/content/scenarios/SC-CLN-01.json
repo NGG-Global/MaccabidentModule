@@ -38,6 +38,11 @@
         }
       },
       "label": "המצב"
+    },
+    {
+      "kind": "video",
+      "mediaId": "VID-CLN-QUESTION-01",
+      "label": "יוסי שואל"
     }
   ],
   "options": [
@@ -174,7 +179,7 @@
   "patientLine": {
     "speaker": "יוסי",
     "text": "רגע, מה בדיוק הולכים לעשות עכשיו?",
-    "proposed": true
+    "proposed": false
   },
   "ask": [
     {

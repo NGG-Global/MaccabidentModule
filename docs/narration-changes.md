@@ -24,8 +24,8 @@ speech-to-text. Captions were regenerated from the new word timings and the on-s
 | `AUDIO-S05-FB-A` | S05, feedback for answer A | "להכיר בתחושה שלו" instead of "להכיר בתסכול שלו" |
 
 **30.11, replaced clips.** `VID-INTRO-01` ("יש לי תור לשעה עשר, לאן אני צריך לגשת?"), `VID-CARE-01` (follows the
-reworded preferred answer), `VID-REC-CLOSING-01` (regenerated) and the new `VID-REC-DOCS-01` (Yossi's documents
-question in SC-REC-01).
+reworded preferred answer), `VID-REC-CLOSING-01` (regenerated) and two new clips of Yossi asking the case question:
+`VID-REC-DOCS-01` (SC-REC-01) and `VID-CLN-QUESTION-01` (SC-CLN-01).
 
 ## After replacing a file
 

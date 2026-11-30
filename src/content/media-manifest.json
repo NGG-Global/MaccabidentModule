@@ -225,6 +225,30 @@
     "approvalStatus": "DRAFT"
   },
   {
+    "id": "VID-CLN-QUESTION-01",
+    "kind": "video",
+    "status": "ready",
+    "alt": "יוסי בכיסא הטיפולים שואל מה בדיוק הולכים לעשות",
+    "source": "1055595834_1796073922097668.mp4",
+    "verification": "Added 2026-11-30 (verified by local speech-to-text and visual review). Web copy encoded to 720p H.264 (High), keyframe every second, AAC 160 kb/s; the original upload is unchanged.",
+    "src": "VID-CLN-QUESTION-01.mp4",
+    "posterId": "POSTER-VID-CLN-QUESTION-01",
+    "captionsId": "VID-CLN-QUESTION-01",
+    "notes": "New clip: Yossi in the treatment chair says the patient line of SC-CLN-01, which until now was shown as text only.",
+    "durationSec": 10.0,
+    "approvalStatus": "DRAFT"
+  },
+  {
+    "id": "POSTER-VID-CLN-QUESTION-01",
+    "kind": "image",
+    "status": "ready",
+    "src": "POSTER-VID-CLN-QUESTION-01.jpg",
+    "alt": "יוסי בכיסא הטיפולים שואל מה בדיוק הולכים לעשות",
+    "source": "Frame at 0.6 s from 1055595834_1796073922097668.mp4",
+    "verification": "Extracted frame",
+    "approvalStatus": "DRAFT"
+  },
+  {
     "id": "VID-REC-CLOSING-01",
     "kind": "video",
     "status": "ready",
