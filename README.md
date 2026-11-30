@@ -29,7 +29,7 @@ is approved, proposed or missing is in `docs/content-coverage.md`.
 | S03 Three values | Watch → Exercise | Introduction and one animation per value (with an index), then a matching exercise with spoken feedback | Narration S03 ×5, `valuesIntro`, `valueSeeing`, `valueAdapting`, `valueAccompanying` |
 | S04 Patient journey | Introduction → Touchpoints → Summary | Five touchpoints, key points revealed as narrated; all must be explored; narrated chapter closing | Narration S04 ×7, `journey` |
 | S05 Shared scenario | Situation → Decision → Feedback | A delay in the waiting room: narrated situation and Yossi's complaint on video; the question opens as it is asked; each answer plays its own narrated feedback; the preferred answer is followed by a clip of what it looks like; retry at any time | Narration S05 ×5, V03 (cropped), V04B, `scenarioIntro`, `scenarioFeedback` |
-| S06 Role scenarios | Situation → Decision → Feedback, per case | Two cases for the role chosen in S01 (reception, assistants, or clinicians and hygienists), same pattern | Narration S06 ×24, V06, V07, V10 |
+| S06 Role scenarios | Situation → Decision → Feedback, per case | Two cases for the role chosen in S01 (reception, assistants, or clinicians and hygienists), same pattern | Narration S06 ×24, V05, V06, V07, V10, `VID-REC-DOCS-01` |
 | S08 Assessment | Instructions → Questions → Result | 2 shared + 3 role questions, 20 points each, pass at 80 (configurable in `course.json`); no feedback until submission; then score, pass/fail, review with explanations, areas to strengthen, retry when failed | `assessmentResult` (narration not supplied) |
 | S09 Conclusion | — | Yossi's farewell, the closing sequence, and the completion status (complete only with a passed assessment) | V04, `closing` (narration not supplied) |
 
@@ -118,7 +118,7 @@ data is collected. To connect a destination later, implement
 - **Remotion licence.** Remotion requires a paid company licence for companies above a small size (see remotion.dev/license). This must be confirmed before production use; the prototype does not set `acknowledgeRemotionLicense`.
 - The station 3 narration says "התחנה השישית" instead of "השלישית" and should be re-recorded.
 - Narration for S08 and S09 has not been supplied; those screens say so on screen.
-- Review of 30.11: the wording changes that only new media can make (the chapter-closing sentence in `AUDIO-S04-06`, the word "תסכול" in `AUDIO-S05-FB-A` and `VID-CARE-01`, the patient's line in `VID-INTRO-01`, the standing receptionist in the comparison clips) are listed in `docs/narration-changes.md`. Captions keep showing what is actually said.
+- Review of 30.11: the wording changes that only new media can make (the chapter-closing sentence in `AUDIO-S04-06`, the word "תסכול" in `AUDIO-S05-FB-A`, the standing receptionist in the comparison clips; `VID-INTRO-01` and `VID-CARE-01` were replaced on 30.11) are listed in `docs/narration-changes.md`. Captions keep showing what is actually said.
 - Station 5 of the journey shows a sentence about the satisfaction survey that its recording (`AUDIO-S04-05`) does not say yet; re-record it with the script in `docs/narration-changes.md`.
 - The 11 assessment questions were written for the build (`proposed: true`) and need SME approval. See `docs/content-coverage.md`.
 - V03's burned-in subtitle is cropped out of the web copy; a clean regeneration is preferable. The clinic logo in the videos is AI-generated and needs Maccabident's confirmation. See `docs/media-audit.md`.

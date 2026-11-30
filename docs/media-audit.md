@@ -14,16 +14,17 @@ Generated from `src/content/media-manifest.json` and `src/content/captions.json`
 
 | Asset | Screen | Status | Duration (s) | Source file | Notes |
 |---|---|---|---:|---|---|
-| `VID-INTRO-01` | S00 | ready | 10.042 | lv_0_20261111233252.mp4 (corrected V01) | Corrected version: the meaningless wall sign of the first V01 is gone. Dialogue is shorter than the first version ("שלום, בוקר טוב. יש לי תור לעשר."). The logo on the wall is AI-generated; confirm it is acceptable to Maccabident. |
+| `VID-INTRO-01` | S00 | ready | 10.0 | 791930966_1796068506491666.mp4 (corrected V01, 2026-11-30) | Says "יש לי תור לשעה עשר, לאן אני צריך לגשת?". Burned-in subtitle (about 5–8.5 s) cropped out of the web copy (top 855 rows, x 290–1810, scaled to 720p); a clean version is preferable. The logo on the wall is AI-generated; confirm it is acceptable to Maccabident. |
 | `VID-COMPARE-A-01` | S02 | ready | 10.0 | 994060083_1795623433679414.mp4 (V02A, regenerated 2026-11-25) | Same dialogue and framing; the receptionist no longer wears a headset. |
 | `VID-COMPARE-B-01` | S02 | ready | 10.0 | 1049011081_1795623998507569.mp4 (V02B, regenerated 2026-11-25) | Same dialogue and framing; no headset. Last line heard as "בוא נבדוק יחד"; check against the script. |
 | `VID-WAIT-01` | S05 | ready | 10.0 | 868972630_1795623773319311.mp4 (V03, regenerated 2026-11-25) | No burned-in subtitles, so the web copy is no longer cropped or letterboxed. |
-| `VID-CARE-01` | S05 | ready | 10.026 | V04B_Reception_Empathetic_Response.mp4 |  |
+| `VID-CARE-01` | S05 | ready | 10.0 | 205778014_1796068697349286.mp4 (V04B, corrected 2026-11-30) | Follows the reworded answer B; no headset. |
 | `VID-SERVICE-01` | S09 | ready | 10.0 | 536701790_1795625272900431.mp4 (regenerated 2026-11-25) | Same dialogue and framing; no headset. Verify the wording against the script. |
 | `VID-AST-WELCOME-01` | S06 (SC-AST-01) | ready | 10.0 | 394552575_1795624683021405.mp4 (V05, regenerated 2026-11-25) | Yossi now wears the same denim shirt as elsewhere; restored from the archive as the opening beat of SC-AST-01. |
 | `VID-AST-ANXIETY-01` | S06 | ready | 10.026 | V06_Yossi_Dental_Anxiety.mp4 |  |
 | `VID-CLN-EXPLAIN-01` | S06 | ready | 10.026 | V07_Dentist_Explains_Treatment.mp4 | AI-generated dental image on the tablet needs clinical review; check that Yossi is the same character. |
-| `VID-REC-CLOSING-01` | S06 | ready | 10.0 | 361941669_1795624308574749.mp4 (V10, regenerated 2026-11-25) | Same dialogue; no headset. Yossi takes a card and puts it in his wallet; confirm it does not imply a payment step. |
+| `VID-REC-DOCS-01` | S06 (SC-REC-01) | ready | 10.0 | 738249223_1796068512151575.mp4 (added 2026-11-30) | Yossi at the reception desk with documents; plays after the situation narration of SC-REC-01. |
+| `VID-REC-CLOSING-01` | S06 | ready | 10.0 | 782046610_1796068522511886.mp4 (V10, regenerated 2026-11-30) | Same dialogue; no headset. Yossi takes a card and puts it in his wallet; confirm it does not imply a payment step. |
 | `AUDIO-S00-01` | S00 | ready | 50.678 | S00_01_Welcome.mp3 |  |
 | `AUDIO-S01-01` | S01 | ready | 24.189 | S01_01_Role_Selection.mp3 |  |
 | `AUDIO-S02-01` | S02 | ready | 16.771 | S02_01_Introduction.mp3 |  |
@@ -52,10 +53,10 @@ Generated from `src/content/media-manifest.json` and `src/content/captions.json`
 2. **Unidentified narration file.** `UNVERIFIED_19_08_45.mp3` is an alternate take of `S02_02_Comparison_Question.mp3` (same text, different encoding). It is not used.
 3. **S04 and exercise narration — supplied separately.** The first narration archive contained S00–S03 only. Eight further ElevenLabs files arrived later under generated names; each was identified by its content (the upload order did not match the station order): the journey introduction, five stations, the chapter closing, and the S03 exercise feedback.
 8. **Station 3 recording names the wrong station.** `AUDIO-S04-03` opens with "התחנה השישית" ("the sixth station"), transcribed with 94% confidence; it is station 3. It is used because the rest of the content is correct, and the caption shows what is actually said. Re-record the opening line ("התחנה השלישית").
-4. **V01 wall sign — resolved.** The first V01 showed a meaningless sign under the logo ("הפנידיה משיבידנט"). A corrected version (`lv_0_20261111233252.mp4`) replaced it in S00: the sign now shows the logo only, and Yossi matches the other clips. Its dialogue is shorter than the first version: "שלום, בוקר טוב. יש לי תור לעשר." The logo itself is still AI-generated and should be confirmed with Maccabident.
+4. **V01 wall sign — resolved.** The first V01 showed a meaningless sign under the logo ("הפנידיה משיבידנט"). A corrected version (`lv_0_20261111233252.mp4`) replaced it in S00: the sign now shows the logo only, and Yossi matches the other clips. It was corrected again on 30.11: Yossi now says "שלום, בוקר טוב. יש לי תור לשעה עשר, לאן אני צריך לגשת?"; the upload's burned-in subtitle is cropped out of the web copy. The logo itself is still AI-generated and should be confirmed with Maccabident.
 5. **V03 burned-in subtitle — worked around.** The subtitle reads "שמחון בזת לאינוי של?" (garbled). The web copy is cropped to the top 600 rows and letterboxed to 16:9, which removes it completely; V03 now plays in S05. A clean regeneration is still preferable.
 6. **Bitstream defect.** The delivered H.264 streams failed to decode in Chromium when seeked. The web copies were re-encoded to clean 720p H.264 (keyframe every second, AAC 160 kb/s); the original uploads are unchanged.
-7. **Consistency.** The regenerated reception clips (V02A, V02B, V10 and the farewell VID-SERVICE-01) show the receptionist without a headset; VID-CARE-01 still shows her with one. V07 now plays after the preferred answer in SC-CLN-01: the actor may differ and the tablet shows an AI-generated dental image that needs clinical review. V10 plays after the preferred answer in SC-REC-01 and shows a card going into a wallet; confirm it does not imply payment.
+7. **Consistency.** The regenerated reception clips (V02A, V02B, V10 and the farewell VID-SERVICE-01) and the corrected VID-CARE-01 show the receptionist without a headset. V07 now plays after the preferred answer in SC-CLN-01: the actor may differ and the tablet shows an AI-generated dental image that needs clinical review. V10 plays after the preferred answer in SC-REC-01 and shows a card going into a wallet; confirm it does not imply payment.
 
 ## Captions
 

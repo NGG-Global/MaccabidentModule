@@ -36,9 +36,9 @@ actually said and the difference stays visible until the media is replaced.
 |---|---|---|---|
 | `AUDIO-S04-06` | S04, chapter closing | …מצבים אמיתיים מתוך **היום** במרפאה. | …מצבים אמיתיים מתוך **היום-יום** במרפאה. |
 | `AUDIO-S05-FB-A` | S05, feedback for answer A | …אנחנו עדיין יכולים להכיר **בתסכול** שלו ולנסות לברר מה קורה. | …אנחנו עדיין יכולים להכיר **בתחושה** שלו ולנסות לברר מה קורה. (proposed; the word "תסכול" is to be avoided) |
-| `VID-CARE-01` | S05, "כך זה נראה" after the preferred answer | אני מבינה את התסכול. אני אברר מה קורה, מיד מעדכנת אותך. | תודה על הסבלנות, אני מתנצלת על העיכוב. אברר מה מצב התור ואעדכן אותך. (follows the reworded answer B) |
-| `VID-INTRO-01` | S00, arrival film | יש לי תור לעשר. | יש לי תור לשעה עשר. |
-| `VID-COMPARE-A-01`, `VID-COMPARE-B-01` | S02, the two versions | (picture) the receptionist is standing | the receptionist should be seated; if the line "יש לי תור לעשר" is kept in these clips, align it with the arrival film |
+| `VID-COMPARE-A-01`, `VID-COMPARE-B-01` | S02, the two versions | (picture) the receptionist is standing | the receptionist should be seated; Yossi still says "יש לי תור לעשר", while the arrival film now says "לשעה עשר" |
+
+Resolved on 30.11 by replaced clips: `VID-INTRO-01` ("יש לי תור לשעה עשר, לאן אני צריך לגשת?") and `VID-CARE-01` (follows the reworded answer B; "תסכול" is no longer said).
 
 `AUDIO-S04-06` was checked by local speech-to-text, at normal speed and slowed down: the word is "היום", not
 "היום-יום". The summary panel beside it already shows the corrected sentence.

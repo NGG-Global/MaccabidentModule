@@ -38,6 +38,11 @@
         }
       },
       "label": "המצב"
+    },
+    {
+      "kind": "video",
+      "mediaId": "VID-REC-DOCS-01",
+      "label": "יוסי שואל"
     }
   ],
   "options": [
@@ -174,7 +179,7 @@
   "patientLine": {
     "speaker": "יוסי",
     "text": "קיבלתי את המסמכים האלה בחדר הטיפולים. מה אני צריך לעשות איתם עכשיו?",
-    "proposed": true
+    "proposed": false
   },
   "ask": [
     {

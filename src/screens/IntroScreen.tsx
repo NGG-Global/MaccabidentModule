@@ -73,7 +73,7 @@ export function IntroScreen({ screen, state, dispatch }: ScreenProps) {
           </motion.div>
         </div>
         <div className="relative row-start-1 min-h-0 overflow-hidden lg:col-start-2">
-          {poster.status === 'ready' && <img src={poster.url} alt="" className="absolute inset-0 h-full w-full object-cover" />}
+          {poster.status === 'ready' && <img src={poster.url} alt="" className="absolute inset-0 h-full w-full object-cover object-[25%_50%]" />}
           {/* The photograph fades into the panel, with the logo's colours glowing in its corner. */}
           <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_55%,var(--color-paper))] lg:bg-[linear-gradient(to_right,transparent_60%,var(--color-paper))]" />
           <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_50%_at_0%_0%,rgb(0_185_255/0.22),transparent_70%),radial-gradient(50%_45%_at_100%_100%,rgb(173_82_255/0.18),transparent_70%)]" />
