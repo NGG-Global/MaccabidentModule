@@ -102,25 +102,17 @@ export function Opening(props: OpeningPropsT & CommonProps) {
 type WithClock = OpeningPropsT & CommonProps & { c: ReturnType<typeof useClock> };
 
 function Montage({ photos, c, ...props }: WithClock) {
-  const { u, portrait, t } = c;
+  const { u, portrait } = c;
   const cols = portrait ? 1 : photos.length;
-  // Photos arrive one by one with the narration's opening lines, each on its own drift plane.
+  // Photos arrive one by one with the narration's opening lines and then hold still. A slow drift, zoom or
+  // colour change on photographs this small is resampled a fraction of a pixel per frame, which shows as shimmer.
   return (
     <AbsoluteFill style={{ display: 'grid', gridTemplateColumns: `repeat(${cols}, 1fr)`, gridAutoRows: '1fr', gap: 10 * u, padding: 10 * u }}>
       {photos.map((id, i) => {
         const at = 0.4 + i * 1.5;
         return (
           <div key={id} style={{ position: 'relative', overflow: 'hidden', borderRadius: 6 * u, opacity: c.enter(at) * (portrait && i > 1 ? 0 : 1) }}>
-            <Photo
-              src={url(props as unknown as CommonProps, id)}
-              clock={c}
-              reveal={c.move(at, { damping: 40, stiffness: 50 })}
-              from={1.12}
-              to={1.02}
-              driftX={i % 2 ? 2 : -2}
-              style={{ inset: 0 }}
-              filter={`saturate(${0.75 + 0.25 * Math.min(1, t / 12)})`}
-            />
+            <Photo src={url(props as unknown as CommonProps, id)} clock={c} from={1.04} to={1.04} style={{ inset: 0 }} />
           </div>
         );
       })}
@@ -159,8 +151,8 @@ function Earlier({ after, title, c }: WithClock) {
 
 function Moments({ moments, c, ...rest }: WithClock) {
   const { u, portrait } = c;
-  // The row holds still: a slow drift or zoom on photographs this small moves them by a fraction of a
-  // pixel per frame, which shows as shimmer. The only motion is each moment arriving as it is spoken.
+  // The row holds still: no drift, zoom, strip reveal or dimming on the photographs, which shimmer when
+  // resampled. Each moment fades in as it is spoken and then stays as it is; its underline marks it.
   return (
     <AbsoluteFill style={{ padding: (portrait ? 70 : 110) * u, justifyContent: 'center', gap: 50 * u }}>
       <div style={{ fontSize: 40 * u, color: color.violet, fontWeight: 600, opacity: c.enter(moments[0]!.at - 0.1) }}>היא מתחילה</div>
@@ -172,15 +164,11 @@ function Moments({ moments, c, ...rest }: WithClock) {
         }}
       >
         {moments.map((m, i) => {
-          const next = moments[i + 1];
           const shown = c.enter(m.at);
-          // Emphasis passes to the next moment as a cross-fade, never as a cut.
-          const passed = next ? c.enter(next.at) : 0;
-          const focus = shown * (1 - passed);
           return (
-            <div key={m.at} style={{ opacity: shown * (1 - 0.2 * passed) }}>
-              <div style={{ position: 'relative', aspectRatio: portrait ? '4 / 5' : '3 / 4', borderRadius: 8 * u, overflow: 'hidden', boxShadow: `0 ${24 * u}px ${60 * u}px rgba(11,31,58,${0.25 * focus})` }}>
-                <Photo src={url(rest as unknown as CommonProps, m.photoId)} clock={c} reveal={c.move(m.at, { damping: 40, stiffness: 60 })} from={1.05} to={1.05} style={{ inset: 0 }} />
+            <div key={m.at} style={{ opacity: shown }}>
+              <div style={{ position: 'relative', aspectRatio: portrait ? '4 / 5' : '3 / 4', borderRadius: 8 * u, overflow: 'hidden', boxShadow: `0 ${18 * u}px ${44 * u}px rgba(11,31,58,0.16)` }}>
+                <Photo src={url(rest as unknown as CommonProps, m.photoId)} clock={c} from={1.04} to={1.04} style={{ inset: 0 }} />
               </div>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 * u, marginTop: 22 * u }}>
                 <span style={{ fontFamily: font.display, fontSize: 40 * u, color: color.violet }}>{String(i + 1).padStart(2, '0')}</span>
