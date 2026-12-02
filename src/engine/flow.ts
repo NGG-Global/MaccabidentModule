@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { ROLES, RoleSchema, scenarioIdsFor, type Content, type CourseConfig, type Role, type Screen } from '../content/schema';
+import { LEGACY_ROLES, ROLES, RoleSchema, roleInfoOf, scenarioIdsFor, type Content, type CourseConfig, type Role, type Screen } from '../content/schema';
 
 /**
  * Navigation model. The course is an explicit graph of screens (course.json
@@ -69,6 +69,18 @@ export function resolvePath(course: CourseConfig, role: Role | null): string[] {
   return path;
 }
 
+/**
+ * Brings state saved by an earlier version up to date before it is validated. The role
+ * "clinician" was split into "dentist" and "hygienist"; a learner saved as a clinician
+ * resumes as a dentist, on the same scenarios and questions. Everything else is left as it is.
+ */
+export function migrateSavedState(raw: unknown): unknown {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return raw;
+  const role = (raw as { role?: unknown }).role;
+  const current = typeof role === 'string' && Object.hasOwn(LEGACY_ROLES, role) ? LEGACY_ROLES[role] : undefined;
+  return current ? { ...raw, role: current } : raw;
+}
+
 const addOnce = (list: string[], id: string) => (list.includes(id) ? list : [...list, id]);
 const append = (answers: FlowState['answers'], key: string, value: string) => ({
   ...answers,
@@ -76,7 +88,9 @@ const append = (answers: FlowState['answers'], key: string, value: string) => ({
 });
 
 export function createFlow(content: Content) {
-  const { course, screens, scenarios, questions } = content;
+  const { course, screens, scenarios, questions, roles } = content;
+  /** Scenarios the screen presents to this learner: shared, plus those of the role's scenario track (roles.json). */
+  const scenariosOn = (screen: Screen, state: FlowState) => scenarioIdsFor(screen, roleInfoOf(roles, state.role));
 
   const screenOf = (id: string): Screen => {
     const screen = screens[id];
@@ -122,7 +136,7 @@ export function createFlow(content: Content) {
           interaction.stages.every((stage) => state.visited.includes(itemKey(screen.screenId, stage.id)))
         );
       case 'scenario':
-        return scenarioIdsFor(screen, state.role).every((id) => (state.answers[id]?.length ?? 0) > 0);
+        return scenariosOn(screen, state).every((id) => (state.answers[id]?.length ?? 0) > 0);
       default:
         return false;
     }
@@ -189,7 +203,7 @@ export function createFlow(content: Content) {
       }
       case 'ANSWER_PRACTICE': {
         const scenario = scenarios[action.scenarioId];
-        if (!scenarioIdsFor(screen, state.role).includes(action.scenarioId)) return state;
+        if (!scenariosOn(screen, state).includes(action.scenarioId)) return state;
         if (!scenario?.options.some((o) => o.id === action.optionId)) return state;
         return { ...state, answers: append(state.answers, action.scenarioId, action.optionId) };
       }
@@ -228,7 +242,7 @@ export function createFlow(content: Content) {
    * screen the learner could not legitimately have reached, is discarded.
    */
   const restore = (raw: unknown): FlowState | null => {
-    const parsed = FlowStateSchema.safeParse(raw);
+    const parsed = FlowStateSchema.safeParse(migrateSavedState(raw));
     if (!parsed.success) return null;
     const state = parsed.data;
     if (!screens[state.currentScreenId] || !canVisit(state, state.currentScreenId)) return null;

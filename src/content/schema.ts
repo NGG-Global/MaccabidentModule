@@ -6,11 +6,25 @@ import { z } from 'zod';
  * components and mistakes fail fast with a readable message.
  */
 
-// A separate 'hygienist' track is an open decision (07-open-decisions). Adding it
-// means extending this list plus the role-keyed entries in the content files.
-export const ROLES = ['reception', 'assistant', 'clinician'] as const;
+/** What the learner chooses in S01. Saved with progress and reported in analytics. */
+export const ROLES = ['reception', 'assistant', 'dentist', 'hygienist'] as const;
 export const RoleSchema = z.enum(ROLES);
 export type Role = z.infer<typeof RoleSchema>;
+
+/** Role ids saved by earlier versions, and the role each one is now. */
+export const LEGACY_ROLES: Record<string, Role> = { clinician: 'dentist' };
+
+/**
+ * Content tracks: the groups that role scenarios and assessment questions belong to.
+ * A role is not a track. roles.json says which track each role takes its scenarios and
+ * its questions from, so two roles can share a track (dentists and hygienists share
+ * "clinician" for now) and a role can be moved to a track of its own by editing content
+ * only. "hygienist" is declared for that purpose and has no content yet.
+ */
+export const TRACKS = ['reception', 'assistant', 'clinician', 'hygienist'] as const;
+export const TrackSchema = z.enum(TRACKS);
+export type Track = z.infer<typeof TrackSchema>;
+const ContentTrackSchema = z.union([z.literal('common'), TrackSchema]);
 
 export const ApprovalStatusSchema = z.enum(['DRAFT', 'APPROVED']);
 export type ApprovalStatus = z.infer<typeof ApprovalStatusSchema>;
@@ -100,8 +114,8 @@ const OptionIdSchema = z.enum(['A', 'B', 'C']);
 export const QuestionSchema = z
   .strictObject({
     questionId: QuestionIdSchema,
-    /** Assessment questions: which learners see it. */
-    track: z.union([z.literal('common'), RoleSchema]).optional(),
+    /** Assessment questions: "common" for everyone, or the track whose roles see it (roles.json). */
+    track: ContentTrackSchema.optional(),
     /** Area the question checks; failed areas are listed after the assessment. */
     skill: z.string().optional(),
     /** A miss is highlighted for review (e.g. privacy). It does not change the pass rule. */
@@ -172,6 +186,7 @@ export const InteractionSchema = z.discriminatedUnion('type', [
 ]);
 export type Interaction = z.infer<typeof InteractionSchema>;
 
+/** A plain list is shown to everyone. Otherwise: shared scenarios, then those of the learner's scenario track. */
 const ScenarioRefsSchema = z.union([
   z.array(ScenarioIdSchema),
   z.strictObject({
@@ -179,6 +194,7 @@ const ScenarioRefsSchema = z.union([
     reception: z.array(ScenarioIdSchema).optional(),
     assistant: z.array(ScenarioIdSchema).optional(),
     clinician: z.array(ScenarioIdSchema).optional(),
+    hygienist: z.array(ScenarioIdSchema).optional(),
   }),
 ]);
 
@@ -229,7 +245,7 @@ export const ScenarioSchema = z
   .strictObject({
     scenarioId: ScenarioIdSchema,
     title: z.string().min(1),
-    track: z.union([z.literal('common'), RoleSchema]),
+    track: ContentTrackSchema,
     caseLabel: z.string().min(1),
     place: z.string().min(1),
     touchpoint: z.string().min(1),
@@ -309,7 +325,7 @@ export type CaptionsFile = z.infer<typeof CaptionsFileSchema>;
 
 const TransitionSchema = z.union([
   ScreenIdSchema,
-  z.strictObject({ reception: ScreenIdSchema, assistant: ScreenIdSchema, clinician: ScreenIdSchema }),
+  z.strictObject({ reception: ScreenIdSchema, assistant: ScreenIdSchema, dentist: ScreenIdSchema, hygienist: ScreenIdSchema }),
 ]);
 
 export const CourseConfigSchema = z.strictObject({
@@ -353,6 +369,10 @@ export type ValuesFile = z.infer<typeof ValuesFileSchema>;
 export const RoleInfoSchema = z.strictObject({
   id: RoleSchema,
   label: z.string().min(1),
+  /** Track whose scenarios this role practises (the key under a screen's scenarioIds). */
+  scenarioTrack: TrackSchema,
+  /** Track whose questions this role is drawn in the assessment. */
+  questionTrack: TrackSchema,
 });
 export const RolesFileSchema = z
   .array(RoleInfoSchema)
@@ -372,10 +392,15 @@ export interface Content {
   roles: RoleInfo[];
 }
 
-/** Scenario ids a screen presents for a role: shared ones first, then role-specific. */
-export function scenarioIdsFor(screen: Screen, role: Role | null): string[] {
+/** The roles.json entry of a role; null before a role is chosen. */
+export function roleInfoOf(roles: readonly RoleInfo[], role: Role | null): RoleInfo | null {
+  return roles.find((r) => r.id === role) ?? null;
+}
+
+/** Scenario ids a screen presents to a role: shared ones first, then those of the role's scenario track. */
+export function scenarioIdsFor(screen: Screen, role: RoleInfo | null): string[] {
   const refs = screen.scenarioIds;
   if (!refs) return [];
   if (Array.isArray(refs)) return refs;
-  return [...(refs.common ?? []), ...(role ? (refs[role] ?? []) : [])];
+  return [...(refs.common ?? []), ...(role ? (refs[role.scenarioTrack] ?? []) : [])];
 }

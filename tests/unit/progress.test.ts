@@ -23,7 +23,7 @@ const midCourse = () =>
   [
     { type: 'START', at: 't' } as const,
     { type: 'NEXT' } as const,
-    { type: 'SELECT_ROLE', role: 'clinician' } as const,
+    { type: 'SELECT_ROLE', role: 'dentist' } as const,
   ].reduce(flow.reducer, flow.initialState());
 
 describe('local progress store', () => {
@@ -35,6 +35,14 @@ describe('local progress store', () => {
     const storage = memoryStorage();
     makeStore(storage).save(midCourse());
     expect(makeStore(storage).load()).toEqual(midCourse());
+  });
+
+  it('loads progress saved with the earlier role "clinician" as a dentist', () => {
+    const storage = memoryStorage();
+    storage.setItem('good-hands:progress:v1', JSON.stringify({ courseId: 'good-hands', courseVersion: '9.9.9', state: { ...midCourse(), role: 'clinician' } }));
+    const loaded = makeStore(storage).load();
+    expect(loaded).toEqual(midCourse());
+    expect(loaded?.role).toBe('dentist');
   });
 
   it('discards progress saved by another content version', () => {

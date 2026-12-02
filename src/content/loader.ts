@@ -9,6 +9,7 @@ import {
   RolesFileSchema,
   ScenarioSchema,
   ScreenSchema,
+  TRACKS,
   ValuesFileSchema,
   type Beat,
   type Content,
@@ -173,8 +174,10 @@ export function buildContent(raw: RawContent): Content {
       });
       const count = (track: string) => pool.filter((q) => q?.track === track).length;
       if (count('common') < interaction.commonCount) problems.push(`${where}: needs at least ${interaction.commonCount} shared questions`);
-      for (const role of ROLES)
-        if (count(role) < interaction.roleCount) problems.push(`${where}: needs at least ${interaction.roleCount} questions for role ${role}`);
+      // Each role draws from its question track; roles that share a track share its questions.
+      for (const role of roles ?? [])
+        if (count(role.questionTrack) < interaction.roleCount)
+          problems.push(`${where}: needs at least ${interaction.roleCount} questions for role ${role.id} (question track ${role.questionTrack})`);
     }
     if (interaction?.type === 'journey') {
       const ids = interaction.stages.map((s) => s.id);
@@ -197,12 +200,17 @@ export function buildContent(raw: RawContent): Content {
     const ids = !refs ? [] : Array.isArray(refs) ? refs : Object.values(refs).flat();
     for (const id of ids) if (!scenarios[id]) problems.push(`${where}: unknown scenario ${id}`);
     if (refs && !Array.isArray(refs)) {
-      for (const role of ROLES)
-        for (const id of refs[role] ?? []) {
+      for (const key of TRACKS)
+        for (const id of refs[key] ?? []) {
           const track = scenarios[id]?.track;
-          if (track && track !== role && track !== 'common')
-            problems.push(`${where}: scenario ${id} (track ${track}) is listed under role ${role}`);
+          if (track && track !== key && track !== 'common')
+            problems.push(`${where}: scenario ${id} (track ${track}) is listed under track ${key}`);
         }
+      // A screen that splits by track must have cases for every role, or that role would pass it with nothing to do.
+      const split = TRACKS.some((key) => (refs[key] ?? []).length > 0);
+      for (const role of roles ?? [])
+        if (split && !(refs.common ?? []).length && !(refs[role.scenarioTrack] ?? []).length)
+          problems.push(`${where}: no scenarios for role ${role.id} (scenario track ${role.scenarioTrack})`);
     }
   }
 

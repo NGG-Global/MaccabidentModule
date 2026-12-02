@@ -1,14 +1,26 @@
 [
   {
     "id": "reception",
-    "label": "נציגות שירות"
+    "label": "נציג/ת שירות",
+    "scenarioTrack": "reception",
+    "questionTrack": "reception"
   },
   {
     "id": "assistant",
-    "label": "סייעות"
+    "label": "סייע/ת",
+    "scenarioTrack": "assistant",
+    "questionTrack": "assistant"
   },
   {
-    "id": "clinician",
-    "label": "רופאים ורופאות / שינניות"
+    "id": "dentist",
+    "label": "רופא/ה",
+    "scenarioTrack": "clinician",
+    "questionTrack": "clinician"
+  },
+  {
+    "id": "hygienist",
+    "label": "שינן/ית",
+    "scenarioTrack": "clinician",
+    "questionTrack": "clinician"
   }
 ]

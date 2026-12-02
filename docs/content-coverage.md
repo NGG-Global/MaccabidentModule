@@ -11,7 +11,7 @@ All learner-facing content is DRAFT until Maccabident approves it. This report s
 | Screen | Learning objective (02) | Narration | Supplied / source content | Proposed content |
 |---|---|---|---|---|
 | S00 Opening | — | Supplied | Narration; V01 arrival video | Kinetic on-screen lines (condensed from the narration) |
-| S01 Role | — | Supplied | Narration; three roles (01) | — |
+| S01 Role | — | Supplied | Narration; three roles (01), now offered as four: dentists and hygienists are chosen separately | — |
 | S02 Two experiences | Identify how service behaviour changes the experience | Supplied | Narration; V02A and V02B; question wording (stakeholder brief) | Written feedback for each answer |
 | S03 Values | 1. Identify the three values and link behaviours to them | Supplied | Narration; values and sub-values (01, p. 8); exercise items (stakeholder brief) | Written feedback for each item |
 | S04 Journey | 2. Order and identify the five touchpoints | Supplied (stations 3 and 5 re-recorded 2026-11-30) | Narration; touchpoints and behaviours (01, pp. 9–15) | Short key points condensed from the narration |
@@ -39,6 +39,6 @@ Every role covers all five requirements, partly through the shared core, as 03 a
 2. **Assessment questions need SME approval.** The 11 questions were written for the build; the 02 learning design and the 03 scenario bank require approval before use. A larger pool would allow different questions on a retry; today a retry reorders the same questions and their answers.
 3. **Pass rule.** 80/100, unlimited attempts and no partial credit are development targets, not a Maccabident decision. Whether a missed critical question (privacy) should block a pass needs a professional decision; today it is highlighted in the review only.
 4. **Answer wording in S06** where 03 gives only an outline, and Yossi's unrecorded questions, are proposed wording.
-5. **Hygienists** share the clinician track; whether they need their own scenarios is open (07).
+5. **Hygienists** are now a role of their own and share the clinician scenarios and assessment questions with dentists for now. Content of their own can be added through `src/content/roles.json` without code changes (README, Roles and content tracks); whether they need it is open (07).
 6. **Captions** are hand-corrected machine transcription, pending comparison with the approved scripts.
 7. **Completion certificate and LMS reporting** are not implemented; the LMS adapter is a seam with a no-op default.

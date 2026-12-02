@@ -23,18 +23,37 @@ is approved, proposed or missing is in `docs/content-coverage.md`.
 | Screen | Steps | Content | Media |
 |---|---|---|---|
 | S00 Opening | Cover → film | Arrival film, then a narrated title sequence | V01, narration S00, Remotion `opening` |
-| S01 Role | — | Three roles, by title; the choice is saved for later branching. A note says the course is written in the masculine and addresses everyone | Narration S01 with live captions |
+| S01 Role | — | Four roles, by title (נציג/ת שירות, סייע/ת, רופא/ה, שינן/ית); the choice is saved for later branching. A note says the course is written in the masculine and addresses everyone | Narration S01 with live captions |
 | S02 Two experiences | Watch → Question → Explanation | Chapter card, "Meet Yossi", version A then version B (each labelled while it plays), the question while its narration asks it, then the animated explanation | V02A, V02B, narration S02 ×3, `chapter`, `meetYossi`, `compareFeedback` |
 | S03 Three principles | Watch → Exercise | Introduction and one animation per service principle (with an index), then a matching exercise with spoken feedback | Narration S03 ×5, `valuesIntro`, `valueSeeing`, `valueAdapting`, `valueAccompanying` |
 | S04 Patient journey | Introduction → Touchpoints → Summary | Five touchpoints, up to five key points each, revealed as narrated; all must be explored; narrated chapter closing | Narration S04 ×7, `journey` |
 | S05 Shared scenario | Situation → Decision → Feedback | A delay in the waiting room: narrated situation and Yossi's complaint on video; the question opens as it is asked; each answer plays its own narrated feedback; the preferred answer is followed by a clip of what it looks like; retry at any time | Narration S05 ×5, V03 (cropped), V04B, `scenarioIntro`, `scenarioFeedback` |
-| S06 Role scenarios | Situation → Decision → Feedback, per case | Two cases for the role chosen in S01 (reception, assistants, or clinicians and hygienists), same pattern | Narration S06 ×24, V05, V06, V07, V10, `VID-REC-DOCS-01`, `VID-CLN-QUESTION-01` |
-| S08 Assessment | Instructions → Questions → Result | 2 shared + 3 role questions, 20 points each, pass at 80 (configurable in `course.json`); no feedback until submission; then score, pass/fail, review with explanations, areas to strengthen, retry when failed | `assessmentResult` (narration not supplied) |
+| S06 Role scenarios | Situation → Decision → Feedback, per case | Two cases for the role chosen in S01, same pattern. Dentists and hygienists share the clinician cases for now (see Roles and content tracks) | Narration S06 ×24, V05, V06, V07, V10, `VID-REC-DOCS-01`, `VID-CLN-QUESTION-01` |
+| S08 Assessment | Instructions → Questions → Result | 2 shared + 3 role questions (from the role's question track), 20 points each, pass at 80 (configurable in `course.json`); no feedback until submission; then score, pass/fail, review with explanations, areas to strengthen, retry when failed | `assessmentResult` (narration not supplied) |
 | S09 Conclusion | — | Yossi's farewell, the closing sequence, and the completion status (complete only with a passed assessment) | V04, `closing` (narration not supplied) |
 
 **Completion rule:** the course is complete when the learner reaches S09 with the latest assessment attempt passed. Only then is `course_completed` reported (and the LMS seam told). Finishing S04 or failing the assessment does not complete the course.
 
 **Randomisation:** answers in scenarios, checks and the assessment are shown in a seeded order; option ids stay stable, so feedback and scoring always follow the answer actually chosen. A retry of the assessment reorders its questions and answers.
+
+### Roles and content tracks
+
+The learner chooses one of four roles: `reception`, `assistant`, `dentist`, `hygienist`. Role scenarios and
+assessment questions belong to content tracks: `reception`, `assistant`, `clinician`, `hygienist`. A role is not a
+track: `src/content/roles.json` says which track each role takes its scenarios (`scenarioTrack`) and its
+assessment questions (`questionTrack`) from. Dentists and hygienists both point at `clinician` for now, so they
+see SC-CLN-01, SC-CLN-02 and the clinician questions. The `hygienist` track is declared and empty.
+
+To give hygienists content of their own, edit content only:
+
+1. Scenarios: add `SC-HYG-01.json`, `SC-HYG-02.json` with `"track": "hygienist"`, list them under `"hygienist"` in `scenarioIds` of `screens/S06.json`, and set `"scenarioTrack": "hygienist"` for the role in `roles.json`.
+2. Questions: add at least three questions with `"track": "hygienist"`, add their ids to `questionIds` in `screens/S08.json`, and set `"questionTrack": "hygienist"`.
+
+The two can be done separately. Start-up validation names a role whose track has no scenarios on a screen, or too
+few questions.
+
+Progress saved before the split, with the role `clinician`, resumes as `dentist` (`migrateSavedState` in
+`src/engine/flow.ts`). Analytics events carry the four role ids; `clinician` is no longer accepted.
 
 ### Layout and navigation
 
@@ -92,7 +111,7 @@ npm run e2e          # browser tests (Playwright; desktop and 360px)
 | Interaction logic | `src/engine/flow.ts` | Pure reducer: navigation graph, completion rules, skip prevention, resume validation |
 | Playback | `src/stage/` | One active media beat at a time; narration drives its composition frame by frame |
 | Presentation | `src/screens/`, `src/components/`, `src/remotion/` | React + Tailwind + Motion; Remotion compositions in `@remotion/player`. Screens set the footer's behaviour per step through `useScreenNav` (`src/components/ScreenNav.tsx`) |
-| Assessment | `src/engine/assessment.ts`, `src/engine/scoring.ts` | Seeded draw of shared and role questions, option order, scoring against `course.json` |
+| Assessment | `src/engine/assessment.ts`, `src/engine/scoring.ts` | Seeded draw of shared questions and the questions of the role's track (`roles.json`), option order, scoring against `course.json` |
 | LMS seam | `src/lms/adapter.ts` | `setProgress` (location + compact versioned suspend data), `setScore`, `setCompleted`; the default does nothing, so the course stays a plain static site. A SCORM or xAPI implementation plugs in here |
 | Analytics | `src/analytics/` | Typed, validated, local only (memory buffer, console in development) |
 

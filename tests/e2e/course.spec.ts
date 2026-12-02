@@ -6,13 +6,15 @@ import { collectEvents, DONE_S04, expectFitsWindow, expectNoBrokenLayout, finish
  * scenarios with answer-specific narrated feedback, the scored assessment with review and retry, and the conclusion.
  */
 
-type Role = 'reception' | 'assistant' | 'clinician';
+type Role = 'reception' | 'assistant' | 'dentist' | 'hygienist';
+// Dentists and hygienists share the clinician scenarios and questions for now (src/content/roles.json).
 const CASES: Record<Role, string[]> = {
   reception: ['SC-REC-01', 'SC-REC-02'],
   assistant: ['SC-AST-01', 'SC-AST-02'],
-  clinician: ['SC-CLN-01', 'SC-CLN-02'],
+  dentist: ['SC-CLN-01', 'SC-CLN-02'],
+  hygienist: ['SC-CLN-01', 'SC-CLN-02'],
 };
-const PREFIX: Record<Role, string> = { reception: 'AUDIO-S06-REC', assistant: 'AUDIO-S06-AST', clinician: 'AUDIO-S06-CLN' };
+const PREFIX: Record<Role, string> = { reception: 'AUDIO-S06-REC', assistant: 'AUDIO-S06-AST', dentist: 'AUDIO-S06-CLN', hygienist: 'AUDIO-S06-CLN' };
 
 /** Answer the open decision with `optionId` and wait until that answer's own feedback narration plays. */
 async function answer(page: Page, scenarioId: string, optionId: string, audioId: string, events: ReturnType<typeof collectEvents>) {
@@ -52,7 +54,7 @@ async function takeAssessment(page: Page, wrong: number[]) {
   }
 }
 
-for (const role of ['reception', 'assistant', 'clinician'] as Role[]) {
+for (const role of ['reception', 'assistant', 'dentist', 'hygienist'] as Role[]) {
   test(`${role}: S05 to S09 with answer-specific feedback, assessment and completion`, async ({ page }) => {
     test.setTimeout(150_000);
     const events = collectEvents(page);
@@ -143,11 +145,27 @@ test('the end screen does not report completion without a passed assessment, and
     criticalMisses: ['Q-S08-01'],
     completedAt: '2026-11-24T09:00:00.000Z',
   };
-  await seedProgress(page, { role: 'clinician', currentScreenId: 'S09', ...DONE_S04, completed: [...DONE_S04.completed, 'S05', 'S06', 'S08'], answers: { ...DONE_S04.answers, 'SC-COM-01': ['B'], 'SC-CLN-01': ['B'], 'SC-CLN-02': ['B'] }, attempts: [failedAttempt] });
+  await seedProgress(page, { role: 'dentist', currentScreenId: 'S09', ...DONE_S04, completed: [...DONE_S04.completed, 'S05', 'S06', 'S08'], answers: { ...DONE_S04.answers, 'SC-COM-01': ['B'], 'SC-CLN-01': ['B'], 'SC-CLN-02': ['B'] }, attempts: [failedAttempt] });
   await expect(page.getByTestId('completion-status')).toHaveAttribute('data-complete', 'false');
   await page.getByTestId('back-to-assessment').click();
   await expect(heading(page, 'האתגר המסכם')).toBeVisible();
   await expect(page.getByTestId('assessment-review')).toBeVisible();
+});
+
+test('progress saved with the earlier role "clinician" resumes as a dentist, on the same cases', async ({ page }) => {
+  const { events } = collectEvents(page);
+  await seedProgress(page, { role: 'clinician', currentScreenId: 'S06', ...DONE_S04, completed: [...DONE_S04.completed, 'S05'], answers: { ...DONE_S04.answers, 'SC-COM-01': ['B'], 'SC-CLN-01': ['B'] } });
+  await expect(heading(page, 'תרחישים מהעבודה שלך')).toBeVisible();
+  await expect(page.getByTestId('resume-notice')).toBeVisible();
+  await expect(page.getByTestId('scenario')).toHaveAttribute('data-scenario-id', 'SC-CLN-02'); // the answered case stays answered
+  // seedProgress opens the cover first (no role yet); the resumed screen is reported with the current role.
+  await expect.poll(() => events.find((e) => e.eventName === 'screen_viewed' && e.screenId === 'S06')?.role).toBe('dentist');
+  expect(events.some((e) => e.role === 'clinician')).toBe(false);
+  // Once the learner acts, what is saved carries the current role.
+  await forward(page, 'להחלטה').click();
+  await page.getByTestId('decision').locator('[data-option="B"]').click();
+  await page.getByRole('button', { name: 'בדיקה' }).click();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('good-hands:progress:v1')!).state.role)).toBe('dentist');
 });
 
 test('progress inside S06 survives a refresh: answered cases stay answered', async ({ page }) => {
@@ -191,7 +209,7 @@ test('the whole course in one run, S00 to S09: nine chapters, no S07, assessment
   await next(page).click();
 
   await seen('מה התפקיד שלך במרפאה?');
-  await page.getByText('סייעות', { exact: true }).click();
+  await page.getByText('סייע/ת', { exact: true }).click();
   await next(page).click();
 
   await seen('שתי חוויות של אותו מטופל');

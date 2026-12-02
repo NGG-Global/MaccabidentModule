@@ -57,7 +57,7 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
   await expect(heading(page, 'מה התפקיד שלך במרפאה?')).toBeFocused();
   await waitForStage(page, (s) => s.status === 'playing'); // already unlocked: narration starts by itself
   await expect(next(page)).toBeDisabled();
-  await page.getByText('רופאים ורופאות / שינניות').click();
+  await page.getByText('רופא/ה', { exact: true }).click();
   await expect(next(page)).toBeEnabled();
   await next(page).click();
 
@@ -156,7 +156,7 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
   // Finishing the introduction chapter does not complete the course.
   expect(count('course_completed')).toBe(0);
   expect(new Set(events.map((e) => e.eventId)).size, 'event ids are unique').toBe(events.length);
-  expect(events.find((e) => e.eventName === 'role_selected')?.payload).toEqual({ role: 'clinician' });
+  expect(events.find((e) => e.eventName === 'role_selected')?.payload).toEqual({ role: 'dentist' });
   const answers = events.filter((e) => e.eventName === 'question_answered' && e.payload.questionId === 'Q-S02-01');
   expect(answers.map((e) => [e.payload.answerId, e.payload.isCorrect, e.payload.attemptNumber])).toEqual([
     ['B', false, 1],
@@ -187,7 +187,7 @@ test('narration that fails to load does not block the learner', async ({ page })
   await page.getByTestId('stage-play').click();
   await expect(page.getByTestId('missing-narration')).toBeVisible();
   await waitForStage(page, (s) => s.status === 'ended');
-  await page.getByText('נציגות שירות', { exact: true }).click();
+  await page.getByText('נציג/ת שירות', { exact: true }).click();
   await expect(next(page)).toBeEnabled();
 });
 
@@ -234,10 +234,10 @@ test('keyboard only: start, choose a role, continue', async ({ page }) => {
   await next(page).focus();
   await page.keyboard.press('Enter');
   await expect(heading(page, 'מה התפקיד שלך במרפאה?')).toBeFocused();
-  await page.getByRole('radio', { name: /נציגות שירות/ }).focus();
+  await page.getByRole('radio', { name: 'נציג/ת שירות' }).focus();
   await page.keyboard.press('Space');
   await page.keyboard.press('ArrowDown');
-  await expect(page.getByRole('radio', { name: /סייעות/ })).toBeChecked();
+  await expect(page.getByRole('radio', { name: 'סייע/ת' })).toBeChecked();
   await next(page).focus();
   await page.keyboard.press('Enter');
   await expect(heading(page, 'שתי חוויות של אותו מטופל')).toBeVisible();
@@ -306,14 +306,23 @@ test('every screen and step fits the window without scrolling', async ({ page })
   }
 });
 
-test('S01 shows the role titles and the note on the form of address; station 5 shows its five points in full', async ({ page }) => {
+test('S01 shows the four role titles and the note on the form of address; station 5 shows its five points in full', async ({ page }) => {
   await seedProgress(page, { currentScreenId: 'S01', completed: ['S00'], role: null });
   const note = page.getByTestId('role-note');
   await expect(note).toHaveText('* הלומדה כתובה בלשון זכר מטעמי נוחות ופונה לכל המגדרים');
-  await expect(note).toBeInViewport({ ratio: 1 });
-  await expect(page.getByRole('radio')).toHaveCount(3);
   await expect(page.locator('#main')).not.toContainText('קבלה, דלפק ותיאום תורים');
-  await expectFitsWindow(page, 'S01');
+  // Four cards, each fully on screen with the note under them, while the narration and its captions run.
+  await page.getByTestId('stage-play').click();
+  await waitForStage(page, (s) => s.status === 'playing');
+  for (const label of ['נציג/ת שירות', 'סייע/ת', 'רופא/ה', 'שינן/ית']) await expect(page.getByRole('radio', { name: label, exact: true }).locator('xpath=ancestor::label')).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('radio')).toHaveCount(4);
+  await expect(note).toBeInViewport({ ratio: 1 });
+  await expectFitsWindow(page, 'S01, narrated');
+  // Choosing the last card keeps everything in place.
+  await page.getByText('שינן/ית', { exact: true }).click();
+  await expect(page.getByRole('radio', { name: 'שינן/ית', exact: true })).toBeChecked();
+  await expect(next(page)).toBeEnabled();
+  await expectFitsWindow(page, 'S01, role chosen');
 
   await seedProgress(page, { currentScreenId: 'S04', completed: ['S00', 'S01', 'S02', 'S03'], answers: DONE_S03, visited: ['S04:prep'] });
   await page.getByTestId('stage-followup').click();

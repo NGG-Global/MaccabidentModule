@@ -3,9 +3,9 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { content, ui } from '../../src/content';
 import { buildContent, ContentValidationError } from '../../src/content/loader';
-import { ROLES, scenarioIdsFor } from '../../src/content/schema';
+import { ROLES, roleInfoOf, scenarioIdsFor } from '../../src/content/schema';
 import { resolvePath } from '../../src/engine/flow';
-import { branchingRaw, scenario } from './fixtures';
+import { branchingRaw, hygienistTrackRaw, scenario } from './fixtures';
 
 const problemsOf = (run: () => unknown): string[] => {
   try {
@@ -40,7 +40,7 @@ describe('shipped content', () => {
 
   it('gives each scenario answer its own feedback recording, matching the answer id', () => {
     for (const s of Object.values(content.scenarios)) {
-      const prefix = s.track === 'common' ? 'AUDIO-S05' : `AUDIO-S06-${{ reception: 'REC', assistant: 'AST', clinician: 'CLN' }[s.track]}${s.scenarioId.at(-1)}`;
+      const prefix = s.track === 'common' ? 'AUDIO-S05' : `AUDIO-S06-${{ reception: 'REC', assistant: 'AST', clinician: 'CLN', hygienist: 'HYG' }[s.track]}${s.scenarioId.at(-1)}`;
       for (const o of s.options) {
         const first = o.feedbackBeats[0]!;
         expect(first.kind === 'narration' && first.audioId, `${s.scenarioId} ${o.id}`).toBe(`${prefix}-FB-${o.id}`);
@@ -50,12 +50,24 @@ describe('shipped content', () => {
     }
   });
 
-  it('shows each role only its own S06 scenarios, two per role', () => {
-    for (const role of ROLES) {
+  it('shows each role the two S06 scenarios of its scenario track', () => {
+    for (const role of content.roles) {
       const ids = scenarioIdsFor(content.screens.S06!, role);
-      expect(ids).toHaveLength(2);
-      expect(ids.every((id) => content.scenarios[id]!.track === role)).toBe(true);
+      expect(ids, role.id).toHaveLength(2);
+      expect(ids.every((id) => content.scenarios[id]!.track === role.scenarioTrack), role.id).toBe(true);
     }
+  });
+
+  it('offers four roles; dentists and hygienists use the clinician scenarios and questions for now', () => {
+    expect(content.roles).toEqual([
+      { id: 'reception', label: 'נציג/ת שירות', scenarioTrack: 'reception', questionTrack: 'reception' },
+      { id: 'assistant', label: 'סייע/ת', scenarioTrack: 'assistant', questionTrack: 'assistant' },
+      { id: 'dentist', label: 'רופא/ה', scenarioTrack: 'clinician', questionTrack: 'clinician' },
+      { id: 'hygienist', label: 'שינן/ית', scenarioTrack: 'clinician', questionTrack: 'clinician' },
+    ]);
+    expect(content.roles.map((r) => r.id)).toEqual([...ROLES]);
+    for (const id of ['dentist', 'hygienist'] as const)
+      expect(scenarioIdsFor(content.screens.S06!, roleInfoOf(content.roles, id)), id).toEqual(['SC-CLN-01', 'SC-CLN-02']);
   });
 
   it('names S08–S09 narration as not supplied rather than inventing it', () => {
@@ -161,7 +173,41 @@ describe('content validation', () => {
     delete raw.questions['Q-S08-08.json'];
     const s08 = raw.screens['S08.json'] as { interaction: { questionIds: string[] } };
     s08.interaction.questionIds = s08.interaction.questionIds.filter((id) => id !== 'Q-S08-08');
-    expect(problemsOf(() => buildContent(raw)).join('\n')).toContain('needs at least 2 questions for role clinician');
+    const problems = problemsOf(() => buildContent(raw)).join('\n');
+    // Both roles that draw from the clinician questions are named.
+    expect(problems).toContain('needs at least 2 questions for role dentist (question track clinician)');
+    expect(problems).toContain('needs at least 2 questions for role hygienist (question track clinician)');
+  });
+
+  it('accepts hygienists on a track of their own when its scenarios and questions exist', () => {
+    expect(() => buildContent(hygienistTrackRaw())).not.toThrow();
+  });
+
+  it('rejects a role pointed at a track that has no scenarios or too few questions', () => {
+    const raw = hygienistTrackRaw();
+    delete (raw.screens['S04.json'] as { scenarioIds: Record<string, string[]> }).scenarioIds.hygienist;
+    delete (raw.screens['S04.json'] as { scenarioIds: Record<string, string[]> }).scenarioIds.common;
+    delete raw.questions['Q-S08-10.json'];
+    const s08 = raw.screens['S08.json'] as { interaction: { questionIds: string[] } };
+    s08.interaction.questionIds = s08.interaction.questionIds.filter((id) => id !== 'Q-S08-10');
+    const problems = problemsOf(() => buildContent(raw)).join('\n');
+    expect(problems).toContain('no scenarios for role hygienist (scenario track hygienist)');
+    expect(problems).toContain('needs at least 2 questions for role hygienist (question track hygienist)');
+    expect(problems).not.toContain('role dentist');
+  });
+
+  it('rejects a scenario listed under a track it does not belong to', () => {
+    const raw = branchingRaw();
+    (raw.screens['S04.json'] as { scenarioIds: Record<string, string[]> }).scenarioIds.clinician = ['SC-REC-01'];
+    expect(problemsOf(() => buildContent(raw)).join('\n')).toContain('scenario SC-REC-01 (track reception) is listed under track clinician');
+  });
+
+  it('rejects an unknown role, an unknown track, and a roles file that misses a role', () => {
+    const roles = () => branchingRaw().roles as Record<string, string>[];
+    const withRoles = (list: unknown) => problemsOf(() => buildContent({ ...branchingRaw(), roles: list })).join('\n');
+    expect(withRoles(roles().map((r) => (r.id === 'dentist' ? { ...r, id: 'clinician' } : r)))).toContain('roles.json');
+    expect(withRoles(roles().map((r) => (r.id === 'dentist' ? { ...r, questionTrack: 'dentist' } : r)))).toContain('roles.json');
+    expect(withRoles(roles().filter((r) => r.id !== 'hygienist'))).toContain('every role must appear exactly once');
   });
 
   it('rejects a scenario with two preferred options', () => {
@@ -230,9 +276,10 @@ describe('content validation', () => {
 });
 
 describe('scenarioIdsFor', () => {
-  const { screens } = buildContent(branchingRaw());
-  it('returns shared scenarios first, then the role scenarios', () => {
-    expect(scenarioIdsFor(screens.S04!, 'clinician')).toEqual(['SC-COM-01', 'SC-CLN-01']);
+  const { screens, roles } = buildContent(branchingRaw());
+  it('returns shared scenarios first, then those of the role\'s scenario track', () => {
+    for (const id of ['dentist', 'hygienist'] as const) expect(scenarioIdsFor(screens.S04!, roleInfoOf(roles, id)), id).toEqual(['SC-COM-01', 'SC-CLN-01']);
+    expect(scenarioIdsFor(screens.S04!, roleInfoOf(roles, 'reception'))).toEqual(['SC-COM-01']);
     expect(scenarioIdsFor(screens.S04!, null)).toEqual(['SC-COM-01']);
   });
 });
@@ -311,8 +358,8 @@ describe('review of 2.12', () => {
     expect(text).not.toContain('התחושה הזאת');
   });
 
-  it('lists the role titles alone', () => {
-    expect(content.roles.map((r) => Object.keys(r).sort())).toEqual([['id', 'label'], ['id', 'label'], ['id', 'label']]);
+  it('lists the role titles alone, without descriptions', () => {
+    for (const role of content.roles) expect(Object.keys(role).sort(), role.id).toEqual(['id', 'label', 'questionTrack', 'scenarioTrack']);
   });
 
   it('gives journey stations 1, 2 and 5 the points agreed in the review', () => {

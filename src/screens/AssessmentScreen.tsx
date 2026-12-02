@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useMemo, useRef, useState } from 'react';
 import { content, ui } from '../content';
-import { ROLES, type Beat, type Question } from '../content/schema';
+import { roleInfoOf, type Beat, type Question } from '../content/schema';
 import { useTrack } from '../analytics/TrackContext';
 import { Icon } from '../components/Icon';
 import { useScreenNav } from '../components/ScreenNav';
@@ -32,7 +32,8 @@ export function AssessmentScreen({ screen, state, dispatch, done }: ScreenProps)
   const track = useTrack();
   const cfg = content.course.assessment;
   const interaction = screen.interaction?.type === 'assessment' ? screen.interaction : null;
-  const role = state.role ?? ROLES[0];
+  // The role decides which track the role questions are drawn from (roles.json).
+  const role = roleInfoOf(content.roles, state.role) ?? content.roles[0]!;
   const latest = state.attempts.at(-1);
   const [step, setStep] = useSteps<Step>(latest ? 'result' : 'intro');
   useEnterSequence(done);
