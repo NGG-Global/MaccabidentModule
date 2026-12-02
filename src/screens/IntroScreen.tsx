@@ -39,11 +39,13 @@ export function IntroScreen({ screen, state, dispatch }: ScreenProps) {
       <section className="relative grid h-full grid-rows-[minmax(0,34%)_minmax(0,1fr)] overflow-hidden bg-paper lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:grid-rows-1">
         <div className="relative z-10 row-start-2 flex min-h-0 flex-col justify-center gap-3 bg-dawn px-6 pb-5 pt-2 sm:gap-5 sm:px-12 lg:row-start-1 lg:py-10 xl:px-16">
           <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: 'spring', damping: 22, stiffness: 150 }} className="self-start">
-            <BrandLogo height={128} alt="" className="h-20 w-auto sm:h-28 lg:h-32" />
+            <BrandLogo height={64} alt="" className="h-10 w-auto sm:h-14 lg:h-16" />
           </motion.div>
-          <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-sm font-semibold tracking-wide text-violet-ink">
-            {screen.eyebrow}
-          </motion.p>
+          {screen.eyebrow && (
+            <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-sm font-semibold tracking-wide text-violet-ink">
+              {screen.eyebrow}
+            </motion.p>
+          )}
           <motion.h1
             tabIndex={-1}
             initial={{ opacity: 0, y: 24 }}

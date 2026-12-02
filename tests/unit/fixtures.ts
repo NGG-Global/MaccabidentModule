@@ -177,5 +177,5 @@ export const branchingRaw = (): RawContent => ({
     approvalStatus: 'DRAFT',
     values: ['v1', 'v2', 'v3'].map((id) => ({ id, name: id, description: id, subValues: ['a', 'b', 'c'] })),
   },
-  roles: ['reception', 'assistant', 'clinician'].map((id) => ({ id, label: id, description: id })),
+  roles: ['reception', 'assistant', 'clinician'].map((id) => ({ id, label: id })),
 });

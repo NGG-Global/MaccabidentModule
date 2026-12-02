@@ -201,7 +201,7 @@ test('the whole course in one run, S00 to S09: nine chapters, no S07, assessment
   await forward(page, 'להסבר').click();
   await next(page).click();
 
-  await seen('שלושת ערכי השירות');
+  await seen('שלושת עקרונות השירות');
   await forward(page, 'לתרגול').click();
   await page.getByTestId('match-delay-update').getByRole('button', { name: 'רואים אותך' }).click();
   await page.getByTestId('match-adapt-explanation').getByRole('button', { name: 'מתאמצים למענך' }).click();
@@ -213,7 +213,7 @@ test('the whole course in one run, S00 to S09: nine chapters, no S07, assessment
   for (const id of ['prep', 'contact', 'communication', 'closing', 'followup']) await page.getByTestId(`stage-${id}`).click();
   // Station 5 carries the one statement about the satisfaction survey (shown once its narration has played).
   await finishSequence(page);
-  await expect(page.getByTestId('stage-detail')).toContainText('בסיום הביקור נשלח למטופל סקר שביעות רצון, שעוזר לנו להמשיך ולשפר את השירות.');
+  await expect(page.getByTestId('stage-detail')).toContainText('בסיום הביקור נשלח למטופל סקר שביעות רצון, שעוזר לנו להמשיך ולשפר את השירות');
   await forward(page, 'לסיכום הפרק').click();
   await next(page).click();
 

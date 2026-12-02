@@ -131,7 +131,7 @@ const JourneyStageSchema = z.strictObject({
   title: z.string().min(1),
   summary: z.string().min(1),
   /** Key points, revealed as the station narration reaches `at` (seconds); all shown when not narrated. */
-  points: z.array(z.strictObject({ text: z.string().min(1), at: z.number().nonnegative().optional() })).min(2).max(4),
+  points: z.array(z.strictObject({ text: z.string().min(1), at: z.number().nonnegative().optional() })).min(2).max(5),
   imageId: MediaIdSchema.optional(),
   sequence: z.string().min(1),
   sourcePages: SourcePagesSchema,
@@ -353,7 +353,6 @@ export type ValuesFile = z.infer<typeof ValuesFileSchema>;
 export const RoleInfoSchema = z.strictObject({
   id: RoleSchema,
   label: z.string().min(1),
-  description: z.string().min(1),
 });
 export const RolesFileSchema = z
   .array(RoleInfoSchema)

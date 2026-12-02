@@ -95,7 +95,7 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
   await next(page).click();
 
   // S03 — values, then the matching exercise with a wrong try
-  await expect(heading(page, 'שלושת ערכי השירות')).toBeVisible();
+  await expect(heading(page, 'שלושת עקרונות השירות')).toBeVisible();
   await finishSequence(page);
   await expect(page.getByTestId('composition')).toHaveAttribute('data-composition', 'valueAccompanying');
   await expect(page.getByTestId('stage-ended')).toBeVisible();
@@ -129,14 +129,14 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
     if (i === 0) {
       await expect(page.getByTestId('stage-detail').locator('li')).toHaveCount(0);
       await finishSequence(page);
-      await expect(page.getByTestId('stage-detail').locator('li')).toHaveCount(3);
+      await expect(page.getByTestId('stage-detail').locator('li')).toHaveCount(4); // station 1 has four points since the review of 2.12
       await expectFitsWindow(page, 'S04 station');
     }
   }
   await expect(forward(page, 'לנקודת המגע הבאה')).toHaveCount(0);
   await finishBeat(page);
   await forward(page, 'לסיכום הפרק').click();
-  await expect(page.getByTestId('chapter-complete')).toContainText('השלמתם את פרק ההיכרות');
+  await expect(page.getByTestId('chapter-complete')).toContainText('השלמת את פרק ההיכרות');
   await expect(page.getByTestId('chapter-complete')).toContainText('בהמשך נראה איך מתמודדים עם מצבים אמיתיים מתוך היום-יום במרפאה');
   await waitForStage(page, (s) => s.key === 'complete' && s.status === 'playing');
   if ((page.viewportSize()?.width ?? 0) >= 1024) await expect(page.getByTestId('composition')).toHaveAttribute('data-composition', 'journey');
@@ -169,7 +169,7 @@ test('progress survives a refresh: same screen, nothing plays until the learner 
   const { events } = collectEvents(page);
   await countPlayCalls(page);
   await seedProgress(page, { currentScreenId: 'S03', completed: ['S00', 'S01', 'S02'], answers: { 'Q-S02-01': ['A'] } });
-  await expect(heading(page, 'שלושת ערכי השירות')).toBeVisible();
+  await expect(heading(page, 'שלושת עקרונות השירות')).toBeVisible();
   await expect(page.getByTestId('stage-play')).toBeVisible();
   await page.waitForTimeout(600);
   expect(await playCalls(page)).toBe(0);
@@ -304,6 +304,44 @@ test('every screen and step fits the window without scrolling', async ({ page })
     await expectFitsWindow(page, name);
     await expectNoBrokenLayout(page);
   }
+});
+
+test('S01 shows the role titles and the note on the form of address; station 5 shows its five points in full', async ({ page }) => {
+  await seedProgress(page, { currentScreenId: 'S01', completed: ['S00'], role: null });
+  const note = page.getByTestId('role-note');
+  await expect(note).toHaveText('* הלומדה כתובה בלשון זכר מטעמי נוחות ופונה לכל המגדרים');
+  await expect(note).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('radio')).toHaveCount(3);
+  await expect(page.locator('#main')).not.toContainText('קבלה, דלפק ותיאום תורים');
+  await expectFitsWindow(page, 'S01');
+
+  await seedProgress(page, { currentScreenId: 'S04', completed: ['S00', 'S01', 'S02', 'S03'], answers: DONE_S03, visited: ['S04:prep'] });
+  await page.getByTestId('stage-followup').click();
+  const card = page.getByTestId('stage-detail');
+  /** Points in the card, how many of them (and of the caption) the card cuts off, and how far its list scrolls. */
+  const measure = () =>
+    card.evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      const list = el.querySelector('ul')!;
+      const parts = [...el.querySelectorAll('li'), ...el.querySelectorAll('[data-testid="caption"]')];
+      return {
+        points: el.querySelectorAll('li').length,
+        cut: parts.filter((p) => p.getBoundingClientRect().bottom > box.bottom || p.getBoundingClientRect().top < box.top).length,
+        scroll: list.scrollHeight - list.clientHeight,
+      };
+    });
+  // While the longest caption of the station is on, with every point already revealed.
+  await waitForStage(page, (s) => Boolean(s.started));
+  await page.evaluate(() => (window as unknown as { __goodHandsStage: { seek(sec: number): void } }).__goodHandsStage.seek(27.5));
+  await expect(card.getByRole('listitem')).toHaveCount(5);
+  await expect.poll(measure).toEqual({ points: 5, cut: 0, scroll: 0 });
+  await expectFitsWindow(page, 'S04 station 5, narrated');
+  // And once the narration has ended.
+  await finishBeat(page);
+  await waitForStage(page, (s) => s.status === 'ended');
+  await expect(card).toContainText('עמידה במה שהבטחנו למטופל, למשל עדכון כשמתפנה תור מרשימת ההמתנה');
+  await expect.poll(measure).toEqual({ points: 5, cut: 0, scroll: 0 });
+  await expectFitsWindow(page, 'S04 station 5');
 });
 
 test('the S02 question can be reached at any time, and each version can be watched again from it', async ({ page }) => {

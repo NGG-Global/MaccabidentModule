@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { content } from '../../src/content';
+import { content, ui } from '../../src/content';
 import { buildContent, ContentValidationError } from '../../src/content/loader';
 import { ROLES, scenarioIdsFor } from '../../src/content/schema';
 import { resolvePath } from '../../src/engine/flow';
@@ -75,7 +75,7 @@ describe('shipped content', () => {
   });
 
   it('mentions the satisfaction survey once, in journey station 5, where the recording says it as the point appears', () => {
-    const sentence = 'בסיום הביקור נשלח למטופל סקר שביעות רצון, שעוזר לנו להמשיך ולשפר את השירות.';
+    const sentence = 'בסיום הביקור נשלח למטופל סקר שביעות רצון, שעוזר לנו להמשיך ולשפר את השירות';
     const journey = content.screens.S04!.interaction;
     if (journey?.type !== 'journey') throw new Error('S04 must be the journey');
     const mentions = journey.stages.flatMap((st) => st.points.filter((p) => p.text === sentence).map(() => st.id));
@@ -251,5 +251,85 @@ describe('values wording (client request)', () => {
     for (const id of Object.keys(content.screens)) expect(text(id)).not.toContain('מתבטא');
     expect(JSON.stringify(content.captions)).not.toContain('מתבטא');
     expect(text('S03')).toContain('בא לידי ביטוי');
+  });
+});
+
+describe('review of 2.12', () => {
+  const NOT_SHOWN = new Set(['notes', 'note', 'visualDescription', 'source', 'verification']);
+  /** Every Hebrew string a learner can meet in a content object, with its path. Captions are transcripts of the recordings and are checked elsewhere. */
+  const strings = (value: unknown, where: string): Array<[string, string]> =>
+    typeof value === 'string'
+      ? /[\u0590-\u05FF]/.test(value)
+        ? [[where, value]]
+        : []
+      : value && typeof value === 'object'
+        ? Object.entries(value).flatMap(([k, v]) => (NOT_SHOWN.has(k) ? [] : strings(v, `${where}.${k}`)))
+        : [];
+  const learnerText = [
+    ...strings(ui, 'ui'),
+    ...strings(content.values, 'values'),
+    ...strings(content.roles, 'roles'),
+    ...Object.values(content.screens).flatMap((s) => strings(s, s.screenId)),
+    ...Object.values(content.scenarios).flatMap((s) => strings(s, s.scenarioId)),
+    ...Object.values(content.questions).flatMap((q) => strings(q, q.questionId)),
+  ];
+  const word = (t: string) => new RegExp(`(?<![\\u0590-\\u05FF])${t}(?![\\u0590-\\u05FF])`);
+  const journey = () => {
+    const interaction = content.screens.S04!.interaction;
+    if (interaction?.type !== 'journey') throw new Error('S04 must be the journey');
+    return interaction.stages;
+  };
+  const points = (id: string) => journey().find((s) => s.id === id)!.points.map((p) => p.text);
+
+  it('ends no learner text with a full stop', () => {
+    expect(learnerText.length).toBeGreaterThan(400);
+    expect(learnerText.filter(([, text]) => /\.["”]?$/.test(text)).map(([where]) => where)).toEqual([]);
+  });
+
+  it('calls the three service principles "עקרונות", not "ערכים"', () => {
+    const old = word('[הלבמוש]*ערכ?[ךי]ם?');
+    expect(learnerText.filter(([, text]) => old.test(text)).map(([where]) => where)).toEqual([]);
+    expect(content.screens.S03!.title).toBe('שלושת עקרונות השירות');
+    expect(content.screens.S03!.chapter).toBe('שלושה עקרונות');
+    expect(ui.values.index).toBe('שלושת העקרונות');
+    expect(content.questions['Q-S08-02']!.prompt).toContain("מבטאת את העיקרון 'רואים אותך'");
+  });
+
+  it('addresses the learner in the masculine singular', () => {
+    const plural = ['אתם', 'שלכם', 'לכם', 'בחרו', 'צפו', 'לחצו', 'ענו', 'נסו', 'שימו', 'הכירו', 'בואו', 'התאימו', 'ברוכים', 'מוכנים', 'הייתם', 'תתרגלו', 'בחרתם', 'השלמתם', 'עברתם', 'ביקרתם', 'התאמתם', 'הגעתם', 'הצטרפתם'];
+    const feminine = ['אלייך', 'תפעלי', 'תעשי', 'תבררי', 'אינך בטוחה'];
+    for (const t of [...plural, ...feminine]) expect(learnerText.filter(([, text]) => word(t).test(text)).map(([where]) => where), t).toEqual([]);
+    expect(content.screens.S01!.onScreenText).toContain('* הלומדה כתובה בלשון זכר מטעמי נוחות ופונה לכל המגדרים');
+  });
+
+  it('opens without the line "תפיסת השירות של מכבידנט" and speaks of the experience, not the feeling', () => {
+    const s00 = content.screens.S00!;
+    expect(s00.eyebrow).toBeUndefined();
+    const text = JSON.stringify(s00);
+    expect(text).not.toContain('תפיסת השירות של מכבידנט');
+    expect(text).toContain('החוויה הזאת לא מתחילה בכיסא הטיפולים');
+    expect(text).not.toContain('התחושה הזאת');
+  });
+
+  it('lists the role titles alone', () => {
+    expect(content.roles.map((r) => Object.keys(r).sort())).toEqual([['id', 'label'], ['id', 'label'], ['id', 'label']]);
+  });
+
+  it('gives journey stations 1, 2 and 5 the points agreed in the review', () => {
+    expect(points('prep')).toEqual(['דלפק וחדר מסודרים', 'תג שם גלוי', 'מערכות פועלות ומערכת ניהול התורים מוכנה', 'היכרות עם המידע הרלוונטי ועדכון על עיכובים צפויים']);
+    expect(points('contact')).toEqual(['קשר עין וחיוך', 'הצגה עצמית', 'פנייה למטופל בשמו']);
+    expect(points('followup')).toEqual([
+      'עמידה במה שהבטחנו למטופל, למשל עדכון כשמתפנה תור מרשימת ההמתנה',
+      'מעקב אחר המשך סדרת טיפולים',
+      'בירור לגבי תור שלא התקיים',
+      'יצירת קשר אחרי טיפול מורכב, בהתאם לתפקיד ולנהלים',
+      'בסיום הביקור נשלח למטופל סקר שביעות רצון, שעוזר לנו להמשיך ולשפר את השירות',
+    ]);
+  });
+
+  it('acknowledges the wait, not the feeling, in the feedback for the preferred answer to the delay', () => {
+    const b = content.scenarios['SC-COM-01']!.options.find((o) => o.id === 'B')!;
+    expect(b.feedback).toContain('מכירים בהמתנה של יוסי');
+    expect(JSON.stringify(b)).not.toContain('מכירים בתחושה');
   });
 });

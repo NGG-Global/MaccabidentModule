@@ -150,7 +150,7 @@ export function JourneyScreen({ screen, state, dispatch, done }: ScreenProps) {
                   {fill(ui.journey.progress, { done: visitedIds.length, total: stages.length })}
                 </p>
               </div>
-              <div className="size-28 shrink-0 sm:size-36 lg:size-auto lg:min-h-0 lg:w-full lg:flex-1 lg:px-36 xl:px-40" data-testid="journey-cycle">
+              <div className="size-26 shrink-0 sm:size-36 lg:size-auto lg:min-h-0 lg:w-full lg:flex-1 lg:px-36 xl:px-40" data-testid="journey-cycle">
                 <JourneyCycle stages={stages} activeId={activeId} visitedIds={visitedIds} onOpen={open} labels={isWide} nodeFraction={isWide ? 0.17 : 0.28} />
               </div>
             </nav>
@@ -170,21 +170,23 @@ export function JourneyScreen({ screen, state, dispatch, done }: ScreenProps) {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ type: 'spring', damping: 30, stiffness: 180 }}
-                    className="flex min-h-0 flex-1 flex-col gap-1 overflow-hidden rounded-2xl bg-white p-3 sm:gap-2 sm:p-6"
+                    className="flex min-h-0 flex-1 flex-col gap-1 overflow-hidden rounded-2xl bg-white p-2.5 sm:gap-2 sm:p-6 sm:[@media(max-height:42rem)]:gap-1.5 sm:[@media(max-height:42rem)]:p-4"
                     data-testid="stage-detail"
                   >
                     <div className="flex items-start gap-3">
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-semibold text-violet-ink">
+                        {/* Phones: the ring above already marks the number, so the label is left to screen readers. */}
+                        <p className="text-sm font-semibold text-violet-ink max-sm:sr-only">
                           {ui.journey.stage} {active.number}
                         </p>
-                        <h3 className="font-display text-2xl font-bold leading-tight text-navy sm:text-3xl">{active.title}</h3>
+                        <h3 className="font-display text-xl font-bold leading-tight text-navy sm:text-3xl sm:[@media(max-height:42rem)]:text-2xl">{active.title}</h3>
                       </div>
                       {image?.status === 'ready' && <img src={image.url} alt={image.alt} className="size-12 shrink-0 rounded-xl object-cover sm:size-20" />}
                     </div>
-                    <p className="text-base leading-snug sm:text-lg">{active.summary}</p>
-                    <h4 className="pt-1 text-sm font-semibold text-ink/60">{ui.journey.points}</h4>
-                    <ul className="space-y-0.5 sm:space-y-1.5" aria-live="polite">
+                    <p className="text-[15px] leading-tight sm:text-lg sm:leading-snug sm:[@media(max-height:42rem)]:text-base">{active.summary}</p>
+                    <h4 className="pt-1 text-sm font-semibold text-ink/60 max-sm:sr-only">{ui.journey.points}</h4>
+                    {/* Up to five points. Phones set them tighter so all fit; in a smaller window still, the list scrolls rather than being cut off. */}
+                    <ul className="min-h-0 space-y-0.5 overflow-y-auto sm:space-y-1.5 sm:[@media(max-height:42rem)]:space-y-0.5" aria-live="polite">
                       {active.points
                         // While the station is narrated, each point appears as it is spoken; otherwise all are shown.
                         .filter((point) => narrationTime === null || point.at === undefined || point.at <= narrationTime + 0.1)
@@ -194,9 +196,9 @@ export function JourneyScreen({ screen, state, dispatch, done }: ScreenProps) {
                             initial={{ opacity: 0, x: 16 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={narrationTime === null ? { delay: 0.15 + i * 0.2, type: 'spring', damping: 26, stiffness: 160 } : { type: 'spring', damping: 26, stiffness: 160 }}
-                            className="flex items-start gap-3 text-base leading-snug sm:text-lg"
+                            className="flex items-start gap-3 text-[15px] leading-tight sm:text-lg sm:leading-snug sm:[@media(max-height:42rem)]:text-base"
                           >
-                            <span aria-hidden className="mt-2 size-2 shrink-0 rounded-full bg-violet" />
+                            <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full bg-violet sm:mt-2" />
                             {point.text}
                           </motion.li>
                         ))}
