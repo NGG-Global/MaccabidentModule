@@ -30,10 +30,32 @@ the earlier wording and will be regenerated with each new recording.
 | `AUDIO-S05-01` | S05, the situation | "בואו נשמע מה יש לו לומר." | "בוא נשמע מה יש לו לומר." |
 | `AUDIO-S05-02` | S05 and S06, the question (SC-COM-01, SC-REC-01, SC-AST-01, SC-CLN-01) | "איך הייתם מגיבים ליוסי?" | "איך היית מגיב ליוסי?" |
 | `AUDIO-S05-FB-B` | S05, feedback for answer B | "אנחנו מכירים בתחושה של יוסי," · "כך אנחנו מבטאים גם את הערך רואים אותך וגם את הערך מתאמצים למענך." | "אנחנו מכירים בהמתנה של יוסי," · "כך אנחנו מבטאים גם את העיקרון רואים אותך וגם את העיקרון מתאמצים למענך." |
-| `AUDIO-S06-REC1-FB-B` | S06, SC-REC-01, feedback for answer B | "התגובה הזאת מבטאת את הערך מלווים אותך לאורך הדרך." | "התגובה הזאת מבטאת את העיקרון מלווים אותך לאורך הדרך." |
-| `AUDIO-S06-REC2-01` | S06, SC-REC-02, the situation | "במהלך העבודה את עוברת על משימות המעקב. את מבחינה במטופל שלא הגיע לתור שנקבע לו. את יודעת שמעקב אחר מטופלים הוא חלק מהשמירה על רציפות השירות." | "במהלך העבודה אתה עובר על משימות המעקב. אתה מבחין במטופל שלא הגיע לתור שנקבע לו. אתה יודע שמעקב אחר מטופלים הוא חלק מהשמירה על רציפות השירות." |
 | `AUDIO-S06-AST2-01` | S06, SC-AST-02, the situation and question | "במהלכו את מבחינה שיוסי נע באי-נוחות ומנסה לסמן משהו בידו." · "איך תפעלי?" | "במהלכו אתה מבחין שיוסי נע באי-נוחות ומנסה לסמן משהו בידו." · "איך תפעל?" |
 | `AUDIO-S06-CLN2-FB-B` | S06, SC-CLN-02, feedback for answer B | "כך אנחנו מבטאים את הערך מלווים אותך לאורך הדרך." | "כך אנחנו מבטאים את העיקרון מלווים אותך לאורך הדרך." |
+
+### Two reception cases rewritten (2.12)
+
+SC-REC-01 is now the case of a referral from the doctor (it was Yossi with documents), and SC-REC-02 a promise to
+update from the waiting list (it was the follow-up task list). The text on screen follows the new cases. Until the
+new media arrive, the earlier recordings and clips still play, and the timed lines on screen keep the timings of
+the earlier recordings. The whole recording is replaced, so the "Should be" column gives the full script. After
+recording, re-time the lines of the case (`at` values in its scenario file) to the new word timings.
+
+| Media | Where | Now | Should be |
+|---|---|---|---|
+| `AUDIO-S06-REC1-01` | S06, SC-REC-01, the situation | Yossi returns to the desk holding documents and looks confused | "יוסי סיים את הטיפול, והרופא הפנה אותו לדלפק הקבלה כדי לקבוע את המשך הטיפול. הוא ניגש אליך." |
+| `AUDIO-S06-REC1-FB-A` | S06, SC-REC-01, feedback for answer A | Feedback on an answer that leaves Yossi uncertain | "השאלה מעבירה ליוסי את האחריות לזכור מה הרופא אמר ולהסביר את זה. המלצות הרופא מתועדות בתיק, ולכן נכון קודם להיכנס לתיק ולהציג לו אותן. כך המטופל לא נשאר עם שאלות פתוחות." |
+| `AUDIO-S06-REC1-FB-B` | S06, SC-REC-01, feedback for answer B | Feedback on checking what is needed and explaining the next step | "מצוין. נכנסים לתיק, מציגים ליוסי את המלצות הרופא ומתאמים איתו את ההמשך. הוא לא צריך לזכור או להסביר דבר, והמעבר מחדר הטיפולים לדלפק נשאר רציף. כך מבטאים את העיקרון מלווים אותך לאורך הדרך." |
+| `AUDIO-S06-REC1-FB-C` | S06, SC-REC-01, feedback for answer C | Feedback on referring Yossi to the app | "האפליקציה יכולה לעזור, אבל הפניה אליה לבדה לא מספיקה. ההמלצות כבר בתיק, ולכן נכון להציג אותן ליוסי, להסביר את השלב הבא ולתאם איתו את ההמשך." |
+| `AUDIO-S06-REC2-01` | S06, SC-REC-02, the situation and question | A patient who missed an appointment, on the follow-up task list, addressed in the feminine | "לפני שבוע יוסי ביקש תור מוקדם יותר. רשמת אותו לרשימת ההמתנה, והבטחת לעדכן אותו אם יתפנה תור. היום, במהלך העבודה, אתה רואה שהתפנה תור שמתאים לו. מה נכון לעשות עכשיו?" |
+| `AUDIO-S06-REC2-FB-A` | S06, SC-REC-02, feedback for answer A | Feedback on ignoring an open task | "הבטחנו לעדכן את יוסי, ולכן האחריות להמשך היא שלנו. כשלא מקיימים הבטחה, גם קטנה, המטופל לומד שאי אפשר לסמוך על מה שנאמר לו." |
+| `AUDIO-S06-REC2-FB-B` | S06, SC-REC-02, feedback for answer B | Feedback on proactive follow-up | "נכון. מקיימים את מה שהבטחנו: יוצרים קשר בערוץ המאושר, מציעים את התור ומתעדים את העדכון. כך יוסי יודע שכשאומרים לו נעדכן אותך, זה באמת קורה." |
+| `AUDIO-S06-REC2-FB-C` | S06, SC-REC-02, feedback for answer C | Feedback on messaging every number in the file | "הרצון לעזור מובן, אבל שיבוץ בלי לשאול את יוסי עלול לא להתאים לו, ושליחת הודעות לכל מספר בתיק פוגעת בפרטיות. מציעים את התור בערוץ המאושר ומחכים לתשובה שלו." |
+| `VID-REC-DOCS-01` | S06, SC-REC-01, after the situation | Yossi at the desk with documents: "קיבלתי את המסמכים האלה בחדר הטיפולים. מה אני צריך לעשות איתם עכשיו?" | A new clip, same setting: Yossi comes to the desk and says "שלום, הרופא אמר לי לגשת אליכם לקבוע את ההמשך". The line is on screen today, marked as not yet recorded |
+| `VID-REC-CLOSING-01` | S06, SC-REC-01, after the feedback for answer B | The receptionist: "יוסי, בוא נוודא שברור לך מה השלב הבא." Yossi: "תודה, זה מאוד עוזר." | A new clip of the preferred answer: the receptionist looks at the file on her screen and says "רגע, אני נכנסת לתיק שלך. הרופא המליץ על המשך טיפול. בוא נקבע את התורים יחד ואסביר לך מה צריך לעשות עד אז." (feminine, as the receptionist in the clips is a woman) |
+
+SC-REC-02 has no clip, as before. A clip of the call that offers Yossi the appointment could be added, but the
+case does not need one.
 
 Not listed, because the review left them as they are: recordings that say "תחושה" of the patient's feeling
 (for example `AUDIO-S04-00`, `AUDIO-S05-FB-A` and `AUDIO-S06-AST1-FB-A`), and the clips in which a staff

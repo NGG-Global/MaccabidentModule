@@ -1,15 +1,15 @@
 {
   "scenarioId": "SC-REC-02",
-  "title": "מטופל שלא הגיע לתור",
+  "title": "הבטחה לעדכן",
   "track": "reception",
   "caseLabel": "מקרה 2",
-  "place": "משימות המעקב",
+  "place": "רשימת ההמתנה",
   "touchpoint": "מעקב, בקרה וקשר",
   "values": [
     "with-you"
   ],
-  "skill": "מעקב ופרטיות",
-  "scene": "ברשימת המעקב מופיע מטופל שלא הגיע לתור שנקבע לו",
+  "skill": "עמידה בהבטחה ופרטיות",
+  "scene": "לפני שבוע יוסי ביקש תור מוקדם יותר. רשמת אותו לרשימת ההמתנה והבטחת לעדכן אותו אם יתפנה תור. היום התפנה תור מתאים",
   "question": "מה נכון לעשות עכשיו?",
   "situation": [
     {
@@ -19,19 +19,19 @@
         "id": "scenarioIntro",
         "props": {
           "caseLabel": "מקרה 2",
-          "place": "משימות המעקב",
+          "place": "רשימת ההמתנה",
           "lines": [
             {
               "at": 0.0,
-              "text": "במהלך העבודה השוטפת"
+              "text": "לפני שבוע ביקש תור מוקדם יותר"
             },
             {
               "at": 3.34,
-              "text": "מטופל שלא הגיע לתור"
+              "text": "הבטחת לעדכן אם יתפנה תור"
             },
             {
               "at": 6.88,
-              "text": "מעקב שומר על רציפות השירות"
+              "text": "היום התפנה תור שמתאים לו"
             }
           ]
         }
@@ -42,9 +42,9 @@
   "options": [
     {
       "id": "A",
-      "text": "לא לעשות דבר: התור כבר עבר, והמשימה תיסגר מעצמה",
+      "text": "לא לעשות דבר. אם יוסי ירצה, הוא יתקשר לברר",
       "rating": "undesirable",
-      "feedback": "התעלמות ממשימה פתוחה עלולה לפגוע ברציפות השירות. בודקים מה נדרש במסגרת התפקיד ופועלים לפי הנהלים",
+      "feedback": "הבטחנו לעדכן, ולכן האחריות להמשך היא שלנו",
       "feedbackBeats": [
         {
           "kind": "narration",
@@ -55,16 +55,16 @@
               "verdict": "undesirable",
               "headline": {
                 "at": 4.06,
-                "text": "משימה פתוחה פוגעת ברציפות"
+                "text": "הבטחנו לעדכן"
               },
               "points": [
                 {
                   "at": 8.14,
-                  "text": "לבדוק מה נדרש"
+                  "text": "האחריות להמשך היא שלנו"
                 },
                 {
                   "at": 10.34,
-                  "text": "לפעול לפי הנהלים"
+                  "text": "הבטחה שלא מתקיימת פוגעת באמון"
                 }
               ]
             }
@@ -75,9 +75,9 @@
     },
     {
       "id": "B",
-      "text": "לבדוק מה נדרש לפי נוהל המעקב, ליצור קשר בערוץ המאושר ולתעד את הטיפול במשימה",
+      "text": "ליצור קשר עם יוסי בערוץ המאושר, להציע לו את התור ולתעד את העדכון",
       "rating": "preferred",
-      "feedback": "מעקב יזום שומר על רציפות הטיפול והשירות, תוך הקפדה על נהלי הפנייה, ההרשאות, הפרטיות והתיעוד",
+      "feedback": "מקיימים את מה שהבטחנו, בערוץ מאושר ולפי הנהלים, ומתעדים",
       "feedbackBeats": [
         {
           "kind": "narration",
@@ -93,27 +93,21 @@
               "points": [
                 {
                   "at": 0.62,
-                  "text": "מעקב יזום"
+                  "text": "מקיימים את ההבטחה"
                 },
                 {
                   "at": 6.02,
-                  "text": "נהלי הפנייה"
+                  "text": "יוצרים קשר בערוץ המאושר"
                 },
                 {
                   "at": 8.28,
-                  "text": "הרשאות ופרטיות"
+                  "text": "מציעים את התור"
                 },
                 {
                   "at": 10.48,
-                  "text": "תיעוד המשימה"
+                  "text": "מתעדים את העדכון"
                 }
-              ],
-              "values": {
-                "at": 0.62,
-                "names": [
-                  "מלווים אותך לאורך הדרך"
-                ]
-              }
+              ]
             }
           },
           "label": "משוב"
@@ -122,9 +116,9 @@
     },
     {
       "id": "C",
-      "text": "לשלוח למטופל הודעה עם פרטי הטיפול לכל מספר טלפון שמופיע בתיק",
+      "text": "לשבץ את יוסי לתור ולשלוח הודעה לכל מספר טלפון שמופיע בתיק",
       "rating": "undesirable",
-      "feedback": "גם מתוך רצון לעזור, אסור להתעלם מפרטיות המטופל. משתמשים רק בערוצים מאושרים ומוסרים מידע לפי הנהלים",
+      "feedback": "שיבוץ בלי לשאול את יוסי עלול לא להתאים לו, ושליחה לכל מספר בתיק פוגעת בפרטיות",
       "feedbackBeats": [
         {
           "kind": "narration",
@@ -135,20 +129,24 @@
               "verdict": "undesirable",
               "headline": {
                 "at": 2.86,
-                "text": "פרטיות המטופל קודמת"
+                "text": "קודם שואלים את יוסי"
               },
               "points": [
                 {
                   "at": 5.72,
-                  "text": "ערוצים מאושרים בלבד"
+                  "text": "לא משבצים בלי לשאול"
                 },
                 {
                   "at": 7.92,
-                  "text": "מידע לפי הנהלים"
+                  "text": "שומרים על הפרטיות"
                 },
                 {
                   "at": 11.36,
-                  "text": "יוזמה עם אחריות"
+                  "text": "מציעים בערוץ המאושר"
+                },
+                {
+                  "at": 12.6,
+                  "text": "מחכים לתשובה שלו"
                 }
               ]
             }
@@ -158,7 +156,7 @@
       ]
     }
   ],
-  "principle": "מעקב יזום, בערוצים מאושרים ובהתאם לנהלים",
+  "principle": "מה שהבטחנו, אנחנו מקיימים: בערוץ מאושר, לפי הנהלים ועם תיעוד",
   "sourcePages": [
     13,
     21,
@@ -166,5 +164,5 @@
   ],
   "approvalStatus": "DRAFT",
   "critical": true,
-  "notes": "Narration supplied (S05-S09.zip). Answer wording follows 03-scenario-bank where it exists and the meaning of each feedback recording; it is proposed development content pending SME approval."
+  "notes": "Rewritten at the client's request (2.12): a promise to update from the waiting list, instead of the follow-up task list. Until the new recordings arrive, the earlier ones still play and the on-screen lines keep their timings; the new scripts are listed in docs/narration-changes.md. Proposed development content pending SME approval."
 }

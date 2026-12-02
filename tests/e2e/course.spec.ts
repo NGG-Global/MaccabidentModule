@@ -91,6 +91,17 @@ for (const role of ['reception', 'assistant', 'dentist', 'hygienist'] as Role[])
       await expect(page.getByTestId('scenario')).toHaveAttribute('data-scenario-id', id);
       await expect(page.getByTestId('case-counter')).toContainText(`מקרה ${i + 1} מתוך 2`);
       await toDecision(page);
+      if (role === 'reception') {
+        // The two cases rewritten on 2.12: a referral from the doctor, and a promise to update from the waiting list.
+        await expect(page.getByTestId('case-counter')).toContainText(i === 0 ? 'אחרי הפניה מהרופא' : 'הבטחה לעדכן');
+        if (i === 0) {
+          await expect(page.getByTestId('patient-line')).toContainText('שלום, הרופא אמר לי לגשת אליכם לקבוע את ההמשך');
+          await expect(page.getByTestId('patient-line-proposed')).toBeVisible(); // the clip still has the earlier line
+        } else await expect(page.getByTestId('decision')).toContainText('רשימת ההמתנה');
+        // The card rises into place; measure once it has settled. Long cases may scroll inside the card, never the page.
+        await expect.poll(() => page.evaluate(() => getComputedStyle(document.querySelector('[data-testid="decision"]')!).transform)).toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
+        await expectFitsWindow(page, `S06 ${id} decision`);
+      }
       const wrong = i === 0 ? 'A' : 'C';
       await answer(page, id, wrong, `${PREFIX[role]}${i + 1}-FB-${wrong}`, events);
       await page.getByTestId('try-again').click();

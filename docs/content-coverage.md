@@ -26,8 +26,8 @@ All learner-facing content is DRAFT until Maccabident approves it. This report s
 |---|---|---|---|
 | Receiving / opening | S04; S08 Q-S08-04 | S04; S08 Q-S08-06 | S04; S08 Q-S08-10 |
 | Empathy or personal adaptation | S05 | S05, SC-AST-01, Q-S08-07 | S05, SC-CLN-01 |
-| Closing the loop | SC-REC-01, Q-S08-05 | S04 | SC-CLN-02 |
-| Follow-up / continuity | SC-REC-02 | Q-S08-08 | S04 (station 5) |
+| Closing the loop | SC-REC-01 (after the doctor's referral), Q-S08-03, Q-S08-05 | S04 | SC-CLN-02 |
+| Follow-up / continuity | SC-REC-02 (keeping a promise to update from the waiting list) | Q-S08-08 | S04 (station 5) |
 | Privacy or expectation setting | SC-REC-02, Q-S08-01, Q-S08-03 | Q-S08-01, SC-AST-02 | Q-S08-01, Q-S08-11 |
 
 Every role covers all five requirements, partly through the shared core, as 03 allows.

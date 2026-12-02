@@ -23,9 +23,9 @@ Generated from `src/content/media-manifest.json` and `src/content/captions.json`
 | `VID-AST-WELCOME-01` | S06 (SC-AST-01) | ready | 10.0 | 394552575_1795624683021405.mp4 (V05, regenerated 2026-11-25) | Yossi now wears the same denim shirt as elsewhere; restored from the archive as the opening beat of SC-AST-01. |
 | `VID-AST-ANXIETY-01` | S06 | ready | 10.026 | V06_Yossi_Dental_Anxiety.mp4 |  |
 | `VID-CLN-EXPLAIN-01` | S06 | ready | 10.026 | V07_Dentist_Explains_Treatment.mp4 | AI-generated dental image on the tablet needs clinical review; check that Yossi is the same character. |
-| `VID-REC-DOCS-01` | S06 (SC-REC-01) | ready | 10.0 | 738249223_1796068512151575.mp4 (added 2026-11-30) | Yossi at the reception desk with documents; plays after the situation narration of SC-REC-01. |
+| `VID-REC-DOCS-01` | S06 (SC-REC-01) | ready | 10.0 | 738249223_1796068512151575.mp4 (added 2026-11-30) | Yossi at the reception desk with documents; plays after the situation narration of SC-REC-01. No longer matches the case since its rewrite (2.12): to be replaced, see `docs/narration-changes.md`. |
 | `VID-CLN-QUESTION-01` | S06 (SC-CLN-01) | ready | 10.0 | 1055595834_1796073922097668.mp4 (added 2026-11-30) | Yossi in the treatment chair asks what is about to happen; plays after the situation narration of SC-CLN-01. |
-| `VID-REC-CLOSING-01` | S06 | ready | 10.0 | 782046610_1796068522511886.mp4 (V10, regenerated 2026-11-30) | Same dialogue; no headset. Yossi takes a card and puts it in his wallet; confirm it does not imply a payment step. |
+| `VID-REC-CLOSING-01` | S06 | ready | 10.0 | 782046610_1796068522511886.mp4 (V10, regenerated 2026-11-30) | Same dialogue; no headset. Yossi takes a card and puts it in his wallet; confirm it does not imply a payment step. To be replaced by a clip of the new preferred answer of SC-REC-01 (2.12), see `docs/narration-changes.md`. |
 | `AUDIO-S00-01` | S00 | ready | 50.678 | S00_01_Welcome.mp3 |  |
 | `AUDIO-S01-01` | S01 | ready | 24.189 | S01_01_Role_Selection.mp3 |  |
 | `AUDIO-S02-01` | S02 | ready | 16.771 | S02_01_Introduction.mp3 |  |

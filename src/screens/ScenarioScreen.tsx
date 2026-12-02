@@ -212,7 +212,15 @@ export function ScenarioScreen({ screen, state, dispatch, done }: ScreenProps) {
             </div>
             {sc.patientLine && (
               <blockquote className="rounded-xl border-s-4 border-violet bg-paper px-4 py-2.5" data-testid="patient-line">
-                <p className="text-sm text-ink/60">{fill(ui.scenario.patientSays, { speaker: sc.patientLine.speaker })}</p>
+                {/* A line not yet recorded is marked as such, on the same row, so the clip and the screen are not taken to say the same thing. */}
+                <p className="text-sm text-ink/60">
+                  {fill(ui.scenario.patientSays, { speaker: sc.patientLine.speaker })}
+                  {sc.patientLine.proposed && (
+                    <span className="ms-2 text-xs text-ink/50" data-testid="patient-line-proposed">
+                      ({ui.scenario.proposedLine})
+                    </span>
+                  )}
+                </p>
                 <p className="font-display text-lg leading-snug sm:text-xl">{sc.patientLine.text}</p>
               </blockquote>
             )}
