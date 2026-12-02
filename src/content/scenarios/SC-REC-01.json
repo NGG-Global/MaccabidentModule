@@ -1,6 +1,6 @@
 {
   "scenarioId": "SC-REC-01",
-  "title": "שאלה אחרי הטיפול",
+  "title": "אחרי הפניה מהרופא",
   "track": "reception",
   "caseLabel": "מקרה 1",
   "place": "דלפק הקבלה",
@@ -9,7 +9,7 @@
     "with-you"
   ],
   "skill": "סגירת מעגל",
-  "scene": "יוסי חוזר לדלפק אחרי הטיפול, עם מסמכים ביד, ולא בטוח מה עליו לעשות",
+  "scene": "יוסי מגיע לדלפק אחרי שהרופא הפנה אותו לקבוע את המשך הטיפול",
   "question": "איך היית מגיב ליוסי?",
   "situation": [
     {
@@ -27,11 +27,11 @@
             },
             {
               "at": 3.06,
-              "text": "מסמכים ביד, מעט מבולבל"
+              "text": "הרופא הפנה אותו לקבוע את ההמשך"
             },
             {
               "at": 7.2,
-              "text": "הוא ניגש ושואל"
+              "text": "הוא ניגש אליך"
             }
           ],
           "photoId": "STILL-PREP-01"
@@ -41,16 +41,16 @@
     },
     {
       "kind": "video",
-      "mediaId": "VID-REC-DOCS-01",
-      "label": "יוסי שואל"
+      "mediaId": "VID-REC-REFERRAL-01",
+      "label": "יוסי פונה"
     }
   ],
   "options": [
     {
       "id": "A",
-      "text": "\"אני לא בטוחה מה צריך לעשות עם זה. אולי כדאי לשאול מישהו אחר\"",
+      "text": "\"מה בדיוק הרופא אמר לך? תסביר לי מה צריך לקבוע\"",
       "rating": "undesirable",
-      "feedback": "התשובה משאירה את יוסי בחוסר ודאות. גם בלי לדעת מיד, אפשר לברר ולהכווין אותו לגורם המתאים",
+      "feedback": "השאלה מעבירה ליוסי את האחריות לזכור ולהסביר. המלצות הרופא מתועדות בתיק, ולכן נכנסים לתיק קודם",
       "feedbackBeats": [
         {
           "kind": "narration",
@@ -61,16 +61,16 @@
               "verdict": "undesirable",
               "headline": {
                 "at": 0.0,
-                "text": "חוסר ודאות"
+                "text": "האחריות עוברת ליוסי"
               },
               "points": [
                 {
                   "at": 5.9,
-                  "text": "לברר"
+                  "text": "המידע נמצא בתיק"
                 },
                 {
                   "at": 7.3,
-                  "text": "להכווין לגורם המתאים"
+                  "text": "להציג את המלצות הרופא"
                 },
                 {
                   "at": 9.44,
@@ -85,9 +85,9 @@
     },
     {
       "id": "B",
-      "text": "\"בוא נבדוק יחד מה נדרש. אסביר לך מה השלב הבא ונוודא שהכול ברור\"",
+      "text": "\"רגע, אני נכנס/ת לתיק שלך. הרופא המליץ על המשך טיפול. בוא נקבע את התורים יחד ואסביר לך מה צריך לעשות עד אז\"",
       "rating": "preferred",
-      "feedback": "בודקים מה נדרש, מסבירים את המשך התהליך ומוודאים שיוסי יודע מה לעשות",
+      "feedback": "נכנסים לתיק, מציגים את המלצות הרופא ומתאמים את ההמשך. יוסי לא צריך לזכור או להסביר דבר",
       "feedbackBeats": [
         {
           "kind": "narration",
@@ -103,15 +103,15 @@
               "points": [
                 {
                   "at": 5.28,
-                  "text": "בודקים מה נדרש"
+                  "text": "נכנסים לתיק"
                 },
                 {
                   "at": 7.24,
-                  "text": "מסבירים את ההמשך"
+                  "text": "מציגים את המלצות הרופא"
                 },
                 {
                   "at": 9.04,
-                  "text": "מוודאים שהכול ברור"
+                  "text": "מתאמים את ההמשך"
                 }
               ],
               "values": {
@@ -133,9 +133,9 @@
     },
     {
       "id": "C",
-      "text": "\"כל המידע מופיע באפליקציה, אפשר לבדוק שם\"",
+      "text": "\"אפשר לקבוע את ההמשך באפליקציה, כל המידע שם\"",
       "rating": "undesirable",
-      "feedback": "האפליקציה שימושית, אבל הפניה אליה לבדה לא תמיד מספיקה. קודם מבינים מה יוסי צריך ומסבירים את השלב הבא",
+      "feedback": "האפליקציה יכולה לעזור, אבל הפניה אליה לבדה לא מספיקה. ההמלצות כבר בתיק, ונכון להציג אותן ולתאם את ההמשך",
       "feedbackBeats": [
         {
           "kind": "narration",
@@ -151,7 +151,7 @@
               "points": [
                 {
                   "at": 6.14,
-                  "text": "להבין מה הוא צריך"
+                  "text": "ההמלצות כבר בתיק"
                 },
                 {
                   "at": 8.88,
@@ -159,7 +159,7 @@
                 },
                 {
                   "at": 10.68,
-                  "text": "לסייע בערוץ המתאים"
+                  "text": "לתאם את ההמשך"
                 }
               ]
             }
@@ -169,7 +169,7 @@
       ]
     }
   ],
-  "principle": "סגירת מעגל: בודקים מה נדרש, מסבירים את ההמשך ומוודאים הבנה",
+  "principle": "נכנסים לתיק, מציגים את המלצות הרופא ומתאמים את ההמשך",
   "sourcePages": [
     13,
     21,
@@ -178,7 +178,7 @@
   "approvalStatus": "DRAFT",
   "patientLine": {
     "speaker": "יוסי",
-    "text": "קיבלתי את המסמכים האלה בחדר הטיפולים. מה אני צריך לעשות איתם עכשיו?",
+    "text": "שלום, הרופא אמר לי לגשת אליכם לקבוע את ההמשך",
     "proposed": false
   },
   "ask": [
@@ -188,5 +188,5 @@
       "label": "השאלה"
     }
   ],
-  "notes": "Narration supplied (S05-S09.zip). Answer wording follows 03-scenario-bank where it exists and the meaning of each feedback recording; it is proposed development content pending SME approval."
+  "notes": "Rewritten after the review of 2.12: Yossi comes to the desk after a referral from the dentist, and the receptionist opens his file and presents the recommendations instead of asking him. The clips VID-REC-REFERRAL-01 and VID-REC-CLOSING-01 follow the new case; its narration is still the earlier recording (docs/narration-changes.md). Proposed development content pending SME approval."
 }

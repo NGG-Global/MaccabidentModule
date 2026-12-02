@@ -252,13 +252,13 @@
     "id": "VID-REC-CLOSING-01",
     "kind": "video",
     "status": "ready",
-    "alt": "הנציגה מוודאת שיוסי יודע מה השלב הבא",
-    "source": "782046610_1796068522511886.mp4",
-    "verification": "Replaced 2026-11-30 by a regenerated clip with the same dialogue (verified by local speech-to-text and visual review). Web copy encoded to 720p H.264 (High), keyframe every second, AAC 160 kb/s; the original upload is unchanged.",
+    "alt": "הנציגה נכנסת לתיק של יוסי ומציגה לו את המלצות הרופא",
+    "source": "341707188_1796216649494540.mp4",
+    "verification": "Replaced 2026-12-02. Identified by visual review; the dialogue was not checked by speech-to-text (not available in this session). Web copy encoded to 720p H.264 (High), keyframe every second, AAC 160 kb/s; the original upload is unchanged.",
     "src": "VID-REC-CLOSING-01.mp4",
     "posterId": "POSTER-VID-REC-CLOSING-01",
     "captionsId": "VID-REC-CLOSING-01",
-    "notes": "Regenerated again 2026-11-30, same dialogue. Yossi takes a card and puts it in his wallet; confirm it does not imply a payment step.",
+    "notes": "Replaced 2026-12-02 for the rewritten SC-REC-01: the seated receptionist opens Yossi's file and presents the dentist's recommendation.",
     "durationSec": 10.0,
     "approvalStatus": "DRAFT"
   },
@@ -268,33 +268,58 @@
     "status": "ready",
     "src": "POSTER-VID-REC-CLOSING-01.jpg",
     "alt": "הנציגה מוודאת שיוסי יודע מה השלב הבא",
-    "source": "Frame at 0.6 s from 782046610_1796068522511886.mp4",
+    "source": "Frame at 0.6 s from 341707188_1796216649494540.mp4",
     "verification": "Extracted frame",
     "approvalStatus": "DRAFT"
   },
   {
     "id": "VID-REC-DOCS-01",
     "kind": "video",
-    "status": "ready",
+    "status": "archived",
     "alt": "יוסי ניגש לדלפק הקבלה עם מסמכים ושואל מה עליו לעשות איתם",
     "source": "738249223_1796068512151575.mp4",
     "verification": "Added 2026-11-30 (verified by local speech-to-text and visual review). Web copy encoded to 720p H.264 (High), keyframe every second, AAC 160 kb/s; the original upload is unchanged.",
     "src": "VID-REC-DOCS-01.mp4",
     "posterId": "POSTER-VID-REC-DOCS-01",
     "captionsId": "VID-REC-DOCS-01",
-    "notes": "New clip: Yossi returns to the reception desk with documents and says the patient line of SC-REC-01, which until now was shown as text only.",
+    "notes": "New clip: Yossi returns to the reception desk with documents and says the patient line of SC-REC-01, which until now was shown as text only. Archived 2026-12-02: replaced by VID-REC-REFERRAL-01 after SC-REC-01 was rewritten (review of 2.12); the file is in archive/media/.",
     "durationSec": 10.0,
+    "approvalStatus": "DRAFT"
+  },
+  {
+    "id": "VID-REC-REFERRAL-01",
+    "kind": "video",
+    "status": "ready",
+    "alt": "יוסי ניגש לדלפק הקבלה אחרי הפניה מהרופא",
+    "source": "335694860_1796216609539806.mp4",
+    "verification": "Added 2026-12-02. Identified by visual review; the dialogue was not checked by speech-to-text (not available in this session). Web copy encoded to 720p H.264 (High), keyframe every second, AAC 160 kb/s; the original upload is unchanged.",
+    "src": "VID-REC-REFERRAL-01.mp4",
+    "posterId": "POSTER-VID-REC-REFERRAL-01",
+    "captionsId": "VID-REC-REFERRAL-01",
+    "notes": "New clip for the rewritten SC-REC-01 (review of 2.12): Yossi says the patient line of the case.",
+    "durationSec": 8.96,
+    "approvalStatus": "DRAFT"
+  },
+  {
+    "id": "POSTER-VID-REC-REFERRAL-01",
+    "kind": "image",
+    "status": "ready",
+    "src": "POSTER-VID-REC-REFERRAL-01.jpg",
+    "alt": "יוסי ניגש לדלפק הקבלה אחרי הפניה מהרופא",
+    "source": "Frame at 0.6 s from 335694860_1796216609539806.mp4",
+    "verification": "Extracted frame",
     "approvalStatus": "DRAFT"
   },
   {
     "id": "POSTER-VID-REC-DOCS-01",
     "kind": "image",
-    "status": "ready",
+    "status": "archived",
     "src": "POSTER-VID-REC-DOCS-01.jpg",
     "alt": "יוסי ניגש לדלפק הקבלה עם מסמכים ושואל מה עליו לעשות איתם",
     "source": "Frame at 0.6 s from 738249223_1796068512151575.mp4",
     "verification": "Extracted frame",
-    "approvalStatus": "DRAFT"
+    "approvalStatus": "DRAFT",
+    "notes": "Archived 2026-12-02 with VID-REC-DOCS-01; the file is in archive/media/."
   },
   {
     "id": "STILL-PREP-01",
@@ -373,10 +398,10 @@
     "status": "ready",
     "src": "AUDIO-S00-01.mp3",
     "alt": "קריינות פתיחה",
-    "source": "S00_01_Welcome.mp3",
-    "verification": "Verified by transcript (local speech-to-text) and visual review",
+    "source": "md1.mp3 (re-recorded 2026-12-02, review of 2.12)",
+    "verification": "Re-recorded 2026-12-02 with the script of the review of 2.12. Identified by comparing its sound with the earlier recording and by its place in the delivered order (speech-to-text was not available in this session). Not yet checked word for word.",
     "captionsId": "AUDIO-S00-01",
-    "durationSec": 50.678,
+    "durationSec": 53.473,
     "approvalStatus": "DRAFT"
   },
   {
@@ -385,10 +410,10 @@
     "status": "ready",
     "src": "AUDIO-S01-01.mp3",
     "alt": "קריינות בחירת תפקיד",
-    "source": "S01_01_Role_Selection.mp3",
-    "verification": "Verified by transcript (local speech-to-text) and visual review",
+    "source": "md2.mp3 (re-recorded 2026-12-02, review of 2.12)",
+    "verification": "Re-recorded 2026-12-02 with the script of the review of 2.12. Identified by comparing its sound with the earlier recording and by its place in the delivered order (speech-to-text was not available in this session). Not yet checked word for word.",
     "captionsId": "AUDIO-S01-01",
-    "durationSec": 24.189,
+    "durationSec": 24.529,
     "approvalStatus": "DRAFT"
   },
   {
@@ -397,10 +422,10 @@
     "status": "ready",
     "src": "AUDIO-S02-01.mp3",
     "alt": "הכירו את יוסי",
-    "source": "S02_01_Introduction.mp3",
-    "verification": "Verified by transcript (local speech-to-text) and visual review",
+    "source": "md3.mp3 (re-recorded 2026-12-02, review of 2.12)",
+    "verification": "Re-recorded 2026-12-02 with the script of the review of 2.12. Identified by comparing its sound with the earlier recording and by its place in the delivered order (speech-to-text was not available in this session). Not yet checked word for word.",
     "captionsId": "AUDIO-S02-01",
-    "durationSec": 16.771,
+    "durationSec": 16.927,
     "approvalStatus": "DRAFT"
   },
   {
@@ -409,10 +434,10 @@
     "status": "ready",
     "src": "AUDIO-S02-02.mp3",
     "alt": "שאלת ההשוואה",
-    "source": "S02_02_Comparison_Question.mp3",
-    "verification": "Verified by transcript (local speech-to-text) and visual review",
+    "source": "md4.mp3 (re-recorded 2026-12-02, review of 2.12)",
+    "verification": "Re-recorded 2026-12-02 with the script of the review of 2.12. Identified by comparing its sound with the earlier recording and by its place in the delivered order (speech-to-text was not available in this session). Not yet checked word for word.",
     "captionsId": "AUDIO-S02-02",
-    "durationSec": 9.091,
+    "durationSec": 8.751,
     "approvalStatus": "DRAFT"
   },
   {
@@ -433,10 +458,10 @@
     "status": "ready",
     "src": "AUDIO-S03-01.mp3",
     "alt": "פתיח שלושת הערכים",
-    "source": "ElevenLabs_2026-11-30T21_04_25________gen_s0_sim75_v4.mp3 (re-recorded 2026-11-30)",
-    "verification": "Re-recorded 2026-11-30 with the corrected script; identified and verified word for word by local speech-to-text (uncertain words re-checked at reduced speed).",
+    "source": "md5.mp3 (re-recorded 2026-12-02, review of 2.12)",
+    "verification": "Re-recorded 2026-12-02 with the script of the review of 2.12. Identified by comparing its sound with the earlier recording and by its place in the delivered order (speech-to-text was not available in this session). Not yet checked word for word.",
     "captionsId": "AUDIO-S03-01",
-    "durationSec": 17.554,
+    "durationSec": 17.711,
     "approvalStatus": "DRAFT"
   },
   {
@@ -481,10 +506,10 @@
     "status": "ready",
     "src": "AUDIO-S04-00.mp3",
     "alt": "קריינות: פתיח מסע המטופל",
-    "source": "ElevenLabs upload 2f39a0c0",
-    "verification": "Verified by transcript (local speech-to-text) and visual review. Identified by content; upload order did not match station order.",
+    "source": "md7.mp3 (re-recorded 2026-12-02, review of 2.12)",
+    "verification": "Re-recorded 2026-12-02 with the script of the review of 2.12. Identified by comparing its sound with the earlier recording and by its place in the delivered order (speech-to-text was not available in this session). Not yet checked word for word.",
     "captionsId": "AUDIO-S04-00",
-    "durationSec": 27.246,
+    "durationSec": 28.029,
     "approvalStatus": "DRAFT"
   },
   {
@@ -493,10 +518,10 @@
     "status": "ready",
     "src": "AUDIO-S04-01.mp3",
     "alt": "קריינות: תחנה 1: היערכות לקבלת המטופל",
-    "source": "ElevenLabs upload f22e5d6e",
-    "verification": "Verified by transcript (local speech-to-text) and visual review. Identified by content; upload order did not match station order.",
+    "source": "md8.mp3 (re-recorded 2026-12-02, review of 2.12)",
+    "verification": "Re-recorded 2026-12-02 with the script of the review of 2.12. Identified by comparing its sound with the earlier recording and by its place in the delivered order (speech-to-text was not available in this session). Not yet checked word for word.",
     "captionsId": "AUDIO-S04-01",
-    "durationSec": 25.626,
+    "durationSec": 27.716,
     "approvalStatus": "DRAFT"
   },
   {
@@ -505,10 +530,10 @@
     "status": "ready",
     "src": "AUDIO-S04-02.mp3",
     "alt": "קריינות: תחנה 2: יצירת קשר עם המטופל",
-    "source": "ElevenLabs upload 98c955cd",
-    "verification": "Verified by transcript (local speech-to-text) and visual review. Identified by content; upload order did not match station order.",
+    "source": "md9.mp3 (re-recorded 2026-12-02, review of 2.12)",
+    "verification": "Re-recorded 2026-12-02 with the script of the review of 2.12. Identified by comparing its sound with the earlier recording and by its place in the delivered order (speech-to-text was not available in this session). Not yet checked word for word.",
     "captionsId": "AUDIO-S04-02",
-    "durationSec": 23.406,
+    "durationSec": 23.719,
     "approvalStatus": "DRAFT"
   },
   {
@@ -541,10 +566,10 @@
     "status": "ready",
     "src": "AUDIO-S04-05.mp3",
     "alt": "קריינות: תחנה 5: מעקב, בקרה וקשר",
-    "source": "ElevenLabs_2026-11-30T21_07_13________gen_s0_sim75_v4.mp3 (re-recorded 2026-11-30)",
-    "verification": "Re-recorded 2026-11-30 with the corrected script; identified and verified word for word by local speech-to-text (uncertain words re-checked at reduced speed).",
+    "source": "md10.mp3 (re-recorded 2026-12-02, review of 2.12)",
+    "verification": "Re-recorded 2026-12-02 with the script of the review of 2.12. Identified by comparing its sound with the earlier recording and by its place in the delivered order (speech-to-text was not available in this session). Not yet checked word for word.",
     "captionsId": "AUDIO-S04-05",
-    "durationSec": 36.127,
+    "durationSec": 44.199,
     "approvalStatus": "DRAFT"
   },
   {
@@ -565,10 +590,10 @@
     "status": "ready",
     "src": "AUDIO-S03-FB-01.mp3",
     "alt": "קריינות משוב לתרגיל הערכים",
-    "source": "ElevenLabs upload 60731d8f",
-    "verification": "Verified by transcript (local speech-to-text) and visual review",
+    "source": "md6.mp3 (re-recorded 2026-12-02, review of 2.12)",
+    "verification": "Re-recorded 2026-12-02 with the script of the review of 2.12. Identified by comparing its sound with the earlier recording and by its place in the delivered order (speech-to-text was not available in this session). Not yet checked word for word.",
     "captionsId": "AUDIO-S03-FB-01",
-    "durationSec": 16.117,
+    "durationSec": 16.196,
     "approvalStatus": "DRAFT"
   },
   {
@@ -577,10 +602,10 @@
     "status": "ready",
     "src": "AUDIO-S05-01.mp3",
     "alt": "קריינות S05: scenario-introduction",
-    "source": "S05-S09.zip, ElevenLabs take 09:18:38",
-    "verification": "Verified by transcript (local speech-to-text) and visual review. Yossi in the waiting room, 20 minutes past his appointment; \"בואו נשמע מה יש לו לומר\" leads into his complaint (V03)",
+    "source": "md11.mp3 (re-recorded 2026-12-02, review of 2.12)",
+    "verification": "Re-recorded 2026-12-02 with the script of the review of 2.12. Identified by comparing its sound with the earlier recording and by its place in the delivered order (speech-to-text was not available in this session). Not yet checked word for word.",
     "captionsId": "AUDIO-S05-01",
-    "durationSec": 13.819,
+    "durationSec": 13.636,
     "approvalStatus": "DRAFT"
   },
   {
@@ -589,10 +614,10 @@
     "status": "ready",
     "src": "AUDIO-S05-02.mp3",
     "alt": "קריינות S05, S06: question",
-    "source": "S05-S09.zip, ElevenLabs take 09:19:12",
-    "verification": "Verified by transcript (local speech-to-text) and visual review. Generic question \"איך הייתם מגיבים ליוסי?\"; reused where a situation ends without its own question",
+    "source": "md13.mp3 (re-recorded 2026-12-02, review of 2.12)",
+    "verification": "Re-recorded 2026-12-02 with the script of the review of 2.12. Identified by comparing its sound with the earlier recording and by its place in the delivered order (speech-to-text was not available in this session). Not yet checked word for word.",
     "captionsId": "AUDIO-S05-02",
-    "durationSec": 1.959,
+    "durationSec": 1.724,
     "approvalStatus": "DRAFT"
   },
   {
@@ -613,8 +638,8 @@
     "status": "ready",
     "src": "AUDIO-S05-FB-B.mp3",
     "alt": "קריינות S05: correct-answer-feedback",
-    "source": "S05-S09.zip, ElevenLabs take 09:20:20",
-    "verification": "Verified by transcript (local speech-to-text) and visual review. \"זו התגובה המועדפת... מציעים פעולה ממשית ולא מבטיחים\"",
+    "source": "md12.mp3 (re-recorded 2026-12-02, review of 2.12)",
+    "verification": "Re-recorded 2026-12-02 with the script of the review of 2.12. Identified by comparing its sound with the earlier recording and by its place in the delivered order (speech-to-text was not available in this session). Not yet checked word for word.",
     "captionsId": "AUDIO-S05-FB-B",
     "durationSec": 14.211,
     "approvalStatus": "DRAFT"
@@ -781,10 +806,10 @@
     "status": "ready",
     "src": "AUDIO-S06-AST2-01.mp3",
     "alt": "קריינות S06 (assistants): scenario-introduction+question",
-    "source": "S05-S09.zip, ElevenLabs take 09:27:32",
-    "verification": "Verified by transcript (local speech-to-text) and visual review. During treatment Yossi signals discomfort while the dentist is focused; ends \"איך תפעלי?\"",
+    "source": "md15.mp3 (re-recorded 2026-12-02, review of 2.12)",
+    "verification": "Re-recorded 2026-12-02 with the script of the review of 2.12. Identified by comparing its sound with the earlier recording and by its place in the delivered order (speech-to-text was not available in this session). Not yet checked word for word.",
     "captionsId": "AUDIO-S06-AST2-01",
-    "durationSec": 10.762,
+    "durationSec": 10.371,
     "approvalStatus": "DRAFT"
   },
   {
@@ -901,10 +926,10 @@
     "status": "ready",
     "src": "AUDIO-S06-CLN2-FB-B.mp3",
     "alt": "קריינות S06 (clinicians): correct-answer-feedback",
-    "source": "S05-S09.zip, ElevenLabs take 09:31:21",
-    "verification": "Verified by transcript (local speech-to-text) and visual review. \"זו התגובה המועדפת. הסבר מותאם, בדיקת הבנה ותיאום ציפיות\"",
+    "source": "md16.mp3 (re-recorded 2026-12-02, review of 2.12)",
+    "verification": "Re-recorded 2026-12-02 with the script of the review of 2.12. Identified by comparing its sound with the earlier recording and by its place in the delivered order (speech-to-text was not available in this session). Not yet checked word for word.",
     "captionsId": "AUDIO-S06-CLN2-FB-B",
-    "durationSec": 14.916,
+    "durationSec": 14.838,
     "approvalStatus": "DRAFT"
   },
   {

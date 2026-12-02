@@ -215,7 +215,7 @@ test('controls: mute, captions and transcript', async ({ page }) => {
   await page.getByRole('button', { name: 'כתוביות' }).click();
   await expect(page.getByTestId('narration-line')).toHaveText('');
   await page.getByRole('button', { name: 'תמלול' }).click();
-  await expect(page.getByTestId('transcript')).toContainText('לפני שנתחיל, נשמח להכיר את התפקיד שלכם במרפאה.');
+  await expect(page.getByTestId('transcript')).toContainText('לפני שנתחיל, נשמח להכיר את התפקיד שלך במרפאה.');
   await page.reload();
   await expect(page.getByRole('button', { name: 'ביטול השתקה' })).toBeVisible(); // preference remembered on this device
 });
