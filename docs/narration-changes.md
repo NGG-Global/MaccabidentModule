@@ -5,21 +5,6 @@ here until new media replaces the old.
 
 ## Open
 
-**Review of 2.12, still to record.** SC-REC-01 and SC-REC-02 were rewritten (a referral from the dentist; keeping a
-promise from the waiting list). The on-screen text and the clips follow the new cases; the narration is still the
-earlier recording, and the `at` timings of their lines still follow it. Scripts to record (DRAFT):
-
-| Media | Script |
-|---|---|
-| `AUDIO-S06-REC1-01` | "יוסי סיים את הטיפול, והרופא הפנה אותו לדלפק הקבלה כדי לקבוע את המשך הטיפול. הוא ניגש אליך." |
-| `AUDIO-S06-REC1-FB-A` | "השאלה מעבירה ליוסי את האחריות לזכור מה הרופא אמר ולהסביר את זה. המלצות הרופא מתועדות בתיק, ולכן נכון קודם להיכנס לתיק ולהציג לו אותן. כך המטופל לא נשאר עם שאלות פתוחות." |
-| `AUDIO-S06-REC1-FB-B` | "מצוין. נכנסים לתיק, מציגים ליוסי את המלצות הרופא ומתאמים איתו את ההמשך. הוא לא צריך לזכור או להסביר דבר, והמעבר מחדר הטיפולים לדלפק נשאר רציף. כך מבטאים את העיקרון מלווים אותך לאורך הדרך." |
-| `AUDIO-S06-REC1-FB-C` | "האפליקציה יכולה לעזור, אבל הפניה אליה לבדה לא מספיקה. ההמלצות כבר בתיק, ולכן נכון להציג אותן ליוסי, להסביר את השלב הבא ולתאם איתו את ההמשך." |
-| `AUDIO-S06-REC2-01` | "לפני שבוע יוסי ביקש תור מוקדם יותר. רשמת אותו לרשימת ההמתנה, והבטחת לעדכן אותו אם יתפנה תור. היום, במהלך העבודה, אתה רואה שהתפנה תור שמתאים לו. מה נכון לעשות עכשיו?" |
-| `AUDIO-S06-REC2-FB-A` | "הבטחנו לעדכן את יוסי, ולכן האחריות להמשך היא שלנו. כשלא מקיימים הבטחה, גם קטנה, המטופל לומד שאי אפשר לסמוך על מה שנאמר לו." |
-| `AUDIO-S06-REC2-FB-B` | "נכון. מקיימים את מה שהבטחנו: יוצרים קשר בערוץ המאושר, מציעים את התור ומתעדים את העדכון. כך יוסי יודע שכשאומרים לו נעדכן אותך, זה באמת קורה." |
-| `AUDIO-S06-REC2-FB-C` | "הרצון לעזור מובן, אבל שיבוץ בלי לשאול את יוסי עלול לא להתאים לו, ושליחת הודעות לכל מספר בתיק פוגעת בפרטיות. מציעים את התור בערוץ המאושר ומחכים לתשובה שלו." |
-
 **Other open items.**
 
 | Media | Where | Now | Should be |
@@ -29,6 +14,12 @@ earlier recording, and the `at` timings of their lines still follow it. Scripts 
 | All recordings and clips of 2.12 | | Captions are the scripts, timed to the pauses (`script-aligned`) | A word-for-word check by local speech-to-text, which was not available on 2.12 |
 
 ## Resolved
+
+**2.12, narration of the rewritten reception cases.** The eight recordings of SC-REC-01 and SC-REC-02
+(`AUDIO-S06-REC1-01`, `-FB-A`, `-FB-B`, `-FB-C`, `AUDIO-S06-REC2-01`, `-FB-A`, `-FB-B`, `-FB-C`) were replaced.
+They were identified by the order in which they were generated and checked by length and pauses against the
+scripts (speech-to-text was not available). Captions are `script-aligned`; the on-screen timings of both cases
+follow them.
 
 **2.12, re-recorded narration (review of 2.12).** Fifteen recordings replaced: `AUDIO-S00-01`, `AUDIO-S01-01`,
 `AUDIO-S02-01`, `AUDIO-S02-02`, `AUDIO-S03-01`, `AUDIO-S03-FB-01`, `AUDIO-S04-00`, `AUDIO-S04-01`, `AUDIO-S04-02`,

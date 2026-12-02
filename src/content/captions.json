@@ -983,202 +983,250 @@
     ]
   },
   "AUDIO-S06-REC1-01": {
-    "status": "machine-transcribed",
+    "status": "script-aligned",
+    "note": "Re-recorded 2026-12-02 for the rewritten case. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
     "cues": [
       {
         "start": 0.0,
-        "end": 2.84,
-        "text": "יוסי סיים את הטיפול וחזר לדלפק הקבלה."
+        "end": 1.53,
+        "text": "יוסי סיים את הטיפול,"
       },
       {
-        "start": 3.06,
-        "end": 6.92,
-        "text": "הוא מחזיק בידו כמה מסמכים ונראה מעט מבולבל."
+        "start": 1.53,
+        "end": 5.51,
+        "text": "והרופא הפנה אותו לדלפק הקבלה כדי לקבוע את המשך הטיפול."
       },
       {
-        "start": 7.2,
-        "end": 9.22,
-        "text": "הוא מתקרב ושואל שאלה."
+        "start": 5.9,
+        "end": 6.94,
+        "text": "הוא ניגש אליך."
       }
     ]
   },
   "AUDIO-S06-REC1-FB-A": {
-    "status": "machine-transcribed",
+    "status": "script-aligned",
+    "note": "Re-recorded 2026-12-02 for the rewritten case. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
     "cues": [
       {
         "start": 0.0,
-        "end": 3.0,
-        "text": "התשובה הזאת משאירה את המטופל בחוסר ודאות."
+        "end": 4.75,
+        "text": "השאלה מעבירה ליוסי את האחריות לזכור מה הרופא אמר ולהסביר את זה."
       },
       {
-        "start": 3.24,
-        "end": 5.78,
-        "text": "גם אם איננו יודעים מיד מה נדרש,"
+        "start": 5.19,
+        "end": 7.4,
+        "text": "המלצות הרופא מתועדות בתיק,"
       },
       {
-        "start": 5.9,
-        "end": 8.68,
-        "text": "אפשר לברר ולהכווין אותו לגורם המתאים."
+        "start": 7.44,
+        "end": 11.08,
+        "text": "ולכן נכון קודם להיכנס לתיק ולהציג לו אותן."
       },
       {
-        "start": 9.44,
-        "end": 13.52,
-        "text": "סגירת מעגל טובה מתחילה בכך שאנחנו לא משאירים שאלות פתוחות."
+        "start": 11.46,
+        "end": 14.32,
+        "text": "כך המטופל לא נשאר עם שאלות פתוחות."
       }
     ]
   },
   "AUDIO-S06-REC1-FB-B": {
-    "status": "machine-transcribed",
+    "status": "script-aligned",
+    "note": "Re-recorded 2026-12-02 for the rewritten case. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
     "cues": [
       {
         "start": 0.0,
-        "end": 0.56,
+        "end": 0.72,
         "text": "מצוין."
       },
       {
-        "start": 0.8,
-        "end": 4.92,
-        "text": "התגובה הזאת מבטאת את הערך מלווים אותך לאורך הדרך."
+        "start": 0.98,
+        "end": 2.22,
+        "text": "נכנסים לתיק,"
       },
       {
-        "start": 5.28,
-        "end": 7.12,
-        "text": "אנחנו בודקים מה נדרש,"
+        "start": 2.22,
+        "end": 5.97,
+        "text": "מציגים ליוסי את המלצות הרופא ומתאמים איתו את ההמשך."
       },
       {
-        "start": 7.24,
-        "end": 11.54,
-        "text": "מסבירים את המשך התהליך ומוודאים שהמטופל יודע מה לעשות."
+        "start": 6.38,
+        "end": 8.8,
+        "text": "הוא לא צריך לזכור או להסביר דבר,"
       },
       {
-        "start": 11.92,
-        "end": 16.1,
-        "text": "כך נוצרת רציפות בין הטיפול הרפואי לבין השירות במרפאה."
+        "start": 9.03,
+        "end": 12.49,
+        "text": "והמעבר מחדר הטיפולים לדלפק נשאר רציף."
+      },
+      {
+        "start": 12.91,
+        "end": 16.75,
+        "text": "כך מבטאים את העיקרון מלווים אותך לאורך הדרך."
       }
     ]
   },
   "AUDIO-S06-REC1-FB-C": {
-    "status": "machine-transcribed",
+    "status": "script-aligned",
+    "note": "Re-recorded 2026-12-02 for the rewritten case. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
     "cues": [
       {
         "start": 0.0,
-        "end": 2.56,
-        "text": "האפליקציה יכולה להיות כלי שימושי מאוד,"
+        "end": 1.73,
+        "text": "האפליקציה יכולה לעזור,"
       },
       {
-        "start": 3.22,
-        "end": 5.8,
-        "text": "אבל הפניה אליה לבדה לא תמיד מספיקה."
+        "start": 1.78,
+        "end": 4.51,
+        "text": "אבל הפניה אליה לבדה לא מספיקה."
       },
       {
-        "start": 6.14,
-        "end": 8.88,
-        "text": "חשוב קודם להבין מה המטופל צריך,"
+        "start": 4.83,
+        "end": 6.33,
+        "text": "ההמלצות כבר בתיק,"
       },
       {
-        "start": 8.88,
-        "end": 13.36,
-        "text": "להסביר לו את השלב הבא ולסייע לו להשתמש בערוץ המתאים."
+        "start": 6.34,
+        "end": 8.54,
+        "text": "ולכן נכון להציג אותן ליוסי,"
+      },
+      {
+        "start": 8.78,
+        "end": 11.99,
+        "text": "להסביר את השלב הבא ולתאם איתו את ההמשך."
       }
     ]
   },
   "AUDIO-S06-REC2-01": {
-    "status": "machine-transcribed",
+    "status": "script-aligned",
+    "note": "Re-recorded 2026-12-02 for the rewritten case. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
     "cues": [
       {
         "start": 0.0,
-        "end": 3.1,
-        "text": "במהלך העבודה את עוברת על משימות המעקב."
+        "end": 2.83,
+        "text": "לפני שבוע יוסי ביקש תור מוקדם יותר."
       },
       {
-        "start": 3.34,
-        "end": 6.62,
-        "text": "את מבחינה במטופל שלא הגיע לתור שנקבע לו."
+        "start": 3.13,
+        "end": 5.15,
+        "text": "רשמת אותו לרשימת ההמתנה,"
       },
       {
-        "start": 6.88,
-        "end": 11.38,
-        "text": "את יודעת שמעקב אחר מטופלים הוא חלק מהשמירה על רציפות השירות."
+        "start": 5.15,
+        "end": 7.54,
+        "text": "והבטחת לעדכן אותו אם יתפנה תור."
       },
       {
-        "start": 12.18,
-        "end": 13.18,
+        "start": 7.98,
+        "end": 8.59,
+        "text": "היום,"
+      },
+      {
+        "start": 8.59,
+        "end": 9.65,
+        "text": "במהלך העבודה,"
+      },
+      {
+        "start": 9.65,
+        "end": 12.13,
+        "text": "אתה רואה שהתפנה תור שמתאים לו."
+      },
+      {
+        "start": 12.48,
+        "end": 13.97,
         "text": "מה נכון לעשות עכשיו?"
       }
     ]
   },
   "AUDIO-S06-REC2-FB-A": {
-    "status": "machine-transcribed",
+    "status": "script-aligned",
+    "note": "Re-recorded 2026-12-02 for the rewritten case. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
     "cues": [
       {
         "start": 0.0,
-        "end": 3.82,
-        "text": "מעקב אחר מטופלים הוא חלק מתפיסת השירות של מכבידנט."
+        "end": 1.56,
+        "text": "הבטחנו לעדכן את יוסי,"
       },
       {
-        "start": 4.06,
-        "end": 7.84,
-        "text": "התעלמות ממשימה פתוחה עלולה לפגוע ברציפות השירות."
+        "start": 1.65,
+        "end": 4.37,
+        "text": "ולכן האחריות להמשך היא שלנו."
       },
       {
-        "start": 8.14,
-        "end": 12.72,
-        "text": "חשוב לבדוק מה נדרש במסגרת התפקיד ולפעול בהתאם לנהלים."
+        "start": 4.76,
+        "end": 6.5,
+        "text": "כשלא מקיימים הבטחה,"
+      },
+      {
+        "start": 6.5,
+        "end": 7.17,
+        "text": "גם קטנה,"
+      },
+      {
+        "start": 7.37,
+        "end": 10.75,
+        "text": "המטופל לומד שאי אפשר לסמוך על מה שנאמר לו."
       }
     ]
   },
   "AUDIO-S06-REC2-FB-B": {
-    "status": "machine-transcribed",
+    "status": "script-aligned",
+    "note": "Re-recorded 2026-12-02 for the rewritten case. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
     "cues": [
       {
         "start": 0.0,
-        "end": 0.42,
-        "text": "נכון,"
+        "end": 0.54,
+        "text": "נכון."
       },
       {
-        "start": 0.62,
-        "end": 4.66,
-        "text": "מעקב יזום יכול לעזור לשמור על רציפות הטיפול והשירות."
+        "start": 0.71,
+        "end": 2.32,
+        "text": "מקיימים את מה שהבטחנו:"
       },
       {
-        "start": 4.98,
-        "end": 6.02,
-        "text": "יחד עם זאת,"
+        "start": 2.6,
+        "end": 4.73,
+        "text": "יוצרים קשר בערוץ המאושר,"
       },
       {
-        "start": 6.02,
-        "end": 8.18,
-        "text": "חשוב להקפיד על נהלי הפניה,"
+        "start": 4.76,
+        "end": 7.43,
+        "text": "מציעים את התור ומתעדים את העדכון."
       },
       {
-        "start": 8.28,
-        "end": 13.72,
-        "text": "ההרשאות והפרטיות ולתעד את הטיפול במשימה בהתאם להנחיות הארגון."
+        "start": 7.76,
+        "end": 10.89,
+        "text": "כך יוסי יודע שכשאומרים לו נעדכן אותך,"
+      },
+      {
+        "start": 10.95,
+        "end": 12.17,
+        "text": "זה באמת קורה."
       }
     ]
   },
   "AUDIO-S06-REC2-FB-C": {
-    "status": "machine-transcribed",
+    "status": "script-aligned",
+    "note": "Re-recorded 2026-12-02 for the rewritten case. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
     "cues": [
       {
         "start": 0.0,
-        "end": 2.68,
-        "text": "גם כאשר אנחנו פועלים מתוך רצון לסייע,"
+        "end": 1.51,
+        "text": "הרצון לעזור מובן,"
       },
       {
-        "start": 2.86,
-        "end": 5.42,
-        "text": "אסור לנו להתעלם מפרטיות המטופל."
+        "start": 1.68,
+        "end": 5.16,
+        "text": "אבל שיבוץ בלי לשאול את יוסי עלול לא להתאים לו,"
       },
       {
-        "start": 5.72,
-        "end": 10.94,
-        "text": "יש להשתמש רק בערוצי תקשורת מאושרים ולמסור מידע בהתאם לנהלים."
+        "start": 5.48,
+        "end": 9.11,
+        "text": "ושליחת הודעות לכל מספר בתיק פוגעת בפרטיות."
       },
       {
-        "start": 11.36,
-        "end": 14.76,
-        "text": "שירות טוב משלב יוזמה עם אחריות מקצועית."
+        "start": 9.4,
+        "end": 13.06,
+        "text": "מציעים את התור בערוץ המאושר ומחכים לתשובה שלו."
       }
     ]
   },

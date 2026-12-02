@@ -26,11 +26,11 @@
               "text": "לפני שבוע: בקשה לתור מוקדם יותר"
             },
             {
-              "at": 3.34,
+              "at": 4.95,
               "text": "הבטחת לעדכן אם יתפנה תור"
             },
             {
-              "at": 6.88,
+              "at": 7.98,
               "text": "היום התפנה תור מתאים"
             }
           ]
@@ -54,16 +54,16 @@
             "props": {
               "verdict": "undesirable",
               "headline": {
-                "at": 4.06,
+                "at": 0.0,
                 "text": "הבטחנו לעדכן"
               },
               "points": [
                 {
-                  "at": 8.14,
+                  "at": 1.65,
                   "text": "האחריות שלנו"
                 },
                 {
-                  "at": 10.34,
+                  "at": 4.76,
                   "text": "לקיים את ההבטחה"
                 }
               ]
@@ -92,24 +92,24 @@
               },
               "points": [
                 {
-                  "at": 0.62,
+                  "at": 0.71,
                   "text": "מקיימים את מה שהבטחנו"
                 },
                 {
-                  "at": 6.02,
+                  "at": 2.6,
                   "text": "ערוץ מאושר"
                 },
                 {
-                  "at": 8.28,
+                  "at": 4.76,
                   "text": "מציעים את התור"
                 },
                 {
-                  "at": 10.48,
+                  "at": 5.89,
                   "text": "מתעדים את העדכון"
                 }
               ],
               "values": {
-                "at": 0.62,
+                "at": 0.71,
                 "names": [
                   "מלווים אותך לאורך הדרך"
                 ]
@@ -134,20 +134,20 @@
             "props": {
               "verdict": "undesirable",
               "headline": {
-                "at": 2.86,
+                "at": 0.0,
                 "text": "פרטיות המטופל קודמת"
               },
               "points": [
                 {
-                  "at": 5.72,
+                  "at": 1.68,
                   "text": "לא לשבץ בלי לשאול"
                 },
                 {
-                  "at": 7.92,
+                  "at": 9.4,
                   "text": "ערוץ מאושר בלבד"
                 },
                 {
-                  "at": 11.36,
+                  "at": 11.51,
                   "text": "מחכים לתשובה שלו"
                 }
               ]
@@ -166,5 +166,5 @@
   ],
   "approvalStatus": "DRAFT",
   "critical": true,
-  "notes": "Rewritten after the review of 2.12: the follow-up case is now about keeping a specific promise (the waiting list) instead of the follow-up task list. Its narration is still the earlier recording (docs/narration-changes.md). Proposed development content pending SME approval."
+  "notes": "Rewritten after the review of 2.12: the follow-up case is now about keeping a specific promise (the waiting list) instead of the follow-up task list. Its narration was re-recorded on 2.12 (captions script-aligned, docs/narration-changes.md). Proposed development content pending SME approval."
 }
