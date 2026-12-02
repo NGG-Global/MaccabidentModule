@@ -39,7 +39,7 @@ export const scenario = (scenarioId: string, extra: Record<string, unknown> = {}
   ...extra,
 });
 
-const question = (questionId: string, track?: string, extra: Record<string, unknown> = {}) => ({
+export const question = (questionId: string, track?: string, extra: Record<string, unknown> = {}) => ({
   questionId,
   ...(track ? { track } : {}),
   prompt: 'p',
@@ -59,7 +59,7 @@ const journeyStages = stageIds.map((id, i) => ({ id, number: i + 1, title: id })
 
 /**
  * A small course with a role-dependent branch:
- * S00 intro → S01 role → (reception: S02 | assistant: S03 | clinician: S04 practice) → S05 compare → S06 values
+ * S00 intro → S01 role → (reception: S02 | assistant: S03 | dentist and hygienist: S04 practice) → S05 compare → S06 values
  * → S07 journey → S08 assessment → S09 summary (end)
  */
 export const branchingRaw = (): RawContent => ({
@@ -74,7 +74,7 @@ export const branchingRaw = (): RawContent => ({
       end: 'S09',
       transitions: {
         S00: 'S01',
-        S01: { reception: 'S02', assistant: 'S03', clinician: 'S04' },
+        S01: { reception: 'S02', assistant: 'S03', dentist: 'S04', hygienist: 'S04' },
         S02: 'S05',
         S03: 'S05',
         S04: 'S05',
@@ -154,7 +154,7 @@ export const branchingRaw = (): RawContent => ({
       sourcePages: [],
       approvalStatus: 'DRAFT',
     },
-    // Assessment pool: 2 shared, 2 per role; question 1 is critical.
+    // Assessment pool: 2 shared, 2 per track; question 1 is critical.
     'Q-S08-01.json': question('Q-S08-01', 'common', { critical: true, skill: 'פרטיות' }),
     'Q-S08-02.json': question('Q-S08-02', 'common'),
     'Q-S08-03.json': question('Q-S08-03', 'reception'),
@@ -177,5 +177,27 @@ export const branchingRaw = (): RawContent => ({
     approvalStatus: 'DRAFT',
     values: ['v1', 'v2', 'v3'].map((id) => ({ id, name: id, description: id, subValues: ['a', 'b', 'c'] })),
   },
-  roles: ['reception', 'assistant', 'clinician'].map((id) => ({ id, label: id, description: id })),
+  // As shipped: dentists and hygienists share the "clinician" track for scenarios and for questions.
+  roles: [
+    { id: 'reception', label: 'reception', scenarioTrack: 'reception', questionTrack: 'reception' },
+    { id: 'assistant', label: 'assistant', scenarioTrack: 'assistant', questionTrack: 'assistant' },
+    { id: 'dentist', label: 'dentist', scenarioTrack: 'clinician', questionTrack: 'clinician' },
+    { id: 'hygienist', label: 'hygienist', scenarioTrack: 'clinician', questionTrack: 'clinician' },
+  ],
 });
+
+/**
+ * The same course after hygienists were given content of their own, by editing content only:
+ * a scenario and two questions on the "hygienist" track, listed where the clinician ones are,
+ * and the two track fields of the hygienist role in roles.json pointed at that track.
+ */
+export const hygienistTrackRaw = (): RawContent => {
+  const raw = branchingRaw();
+  raw.scenarios['SC-HYG-01.json'] = scenario('SC-HYG-01', { track: 'hygienist' });
+  raw.questions['Q-S08-09.json'] = question('Q-S08-09', 'hygienist');
+  raw.questions['Q-S08-10.json'] = question('Q-S08-10', 'hygienist');
+  (raw.screens['S04.json'] as { scenarioIds: Record<string, string[]> }).scenarioIds.hygienist = ['SC-HYG-01'];
+  (raw.screens['S08.json'] as { interaction: { questionIds: string[] } }).interaction.questionIds.push('Q-S08-09', 'Q-S08-10');
+  raw.roles = (raw.roles as { id: string }[]).map((r) => (r.id === 'hygienist' ? { ...r, scenarioTrack: 'hygienist', questionTrack: 'hygienist' } : r));
+  return raw;
+};

@@ -16,7 +16,7 @@ const envelope = {
   anonymousLearnerId: z.string().min(1),
   courseId: z.string().min(1),
   courseVersion: z.string().min(1),
-  /** null until the learner chooses a track. */
+  /** null until the learner chooses a role. */
   role: RoleSchema.nullable(),
   screenId: z.string().min(1),
   scenarioId: z.string().optional(),
@@ -44,6 +44,7 @@ const payloads = {
     mode: z.enum(['practice', 'assessment']).optional(),
   }),
   journey_stage_viewed: z.strictObject({ stageId: z.string(), visitedCount: z.number().int().positive() }),
+  /** One of the four roles of S01. The earlier "clinician" is no longer a role and is rejected. */
   role_selected: z.strictObject({ role: RoleSchema }),
   assessment_started: z.strictObject({ attemptNumber: z.number().int().positive(), questionIds: z.array(z.string()).min(1) }),
   assessment_completed: z.strictObject({

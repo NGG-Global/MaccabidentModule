@@ -36,7 +36,8 @@ export function NarrationPanel({ className = '' }: { className?: string }) {
           </button>
         )}
       </div>
-      <p className="mt-2 min-h-[3.25rem] font-display text-lg leading-snug sm:mt-3 sm:min-h-[4.5rem] sm:text-2xl" data-testid="narration-line" aria-hidden={!captions}>
+      {/* Room for two lines. On phones the line is set at 16px, so the longest caption of S01 stays within them and the role cards below do not move. */}
+      <p className="mt-2 min-h-[2.75rem] font-display text-base leading-snug sm:mt-3 sm:min-h-[4.5rem] sm:text-2xl" data-testid="narration-line" aria-hidden={!captions}>
         {captions ? text : ''}
       </p>
       {missing.length > 0 && (

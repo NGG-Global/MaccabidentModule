@@ -1,11 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { content } from '../../src/content';
+import { content, ui } from '../../src/content';
 import { buildContent, ContentValidationError } from '../../src/content/loader';
-import { ROLES, scenarioIdsFor } from '../../src/content/schema';
+import { ROLES, roleInfoOf, scenarioIdsFor } from '../../src/content/schema';
 import { resolvePath } from '../../src/engine/flow';
-import { branchingRaw, scenario } from './fixtures';
+import { branchingRaw, hygienistTrackRaw, scenario } from './fixtures';
 
 const problemsOf = (run: () => unknown): string[] => {
   try {
@@ -40,7 +40,7 @@ describe('shipped content', () => {
 
   it('gives each scenario answer its own feedback recording, matching the answer id', () => {
     for (const s of Object.values(content.scenarios)) {
-      const prefix = s.track === 'common' ? 'AUDIO-S05' : `AUDIO-S06-${{ reception: 'REC', assistant: 'AST', clinician: 'CLN' }[s.track]}${s.scenarioId.at(-1)}`;
+      const prefix = s.track === 'common' ? 'AUDIO-S05' : `AUDIO-S06-${{ reception: 'REC', assistant: 'AST', clinician: 'CLN', hygienist: 'HYG' }[s.track]}${s.scenarioId.at(-1)}`;
       for (const o of s.options) {
         const first = o.feedbackBeats[0]!;
         expect(first.kind === 'narration' && first.audioId, `${s.scenarioId} ${o.id}`).toBe(`${prefix}-FB-${o.id}`);
@@ -50,12 +50,24 @@ describe('shipped content', () => {
     }
   });
 
-  it('shows each role only its own S06 scenarios, two per role', () => {
-    for (const role of ROLES) {
+  it('shows each role the two S06 scenarios of its scenario track', () => {
+    for (const role of content.roles) {
       const ids = scenarioIdsFor(content.screens.S06!, role);
-      expect(ids).toHaveLength(2);
-      expect(ids.every((id) => content.scenarios[id]!.track === role)).toBe(true);
+      expect(ids, role.id).toHaveLength(2);
+      expect(ids.every((id) => content.scenarios[id]!.track === role.scenarioTrack), role.id).toBe(true);
     }
+  });
+
+  it('offers four roles; dentists and hygienists use the clinician scenarios and questions for now', () => {
+    expect(content.roles).toEqual([
+      { id: 'reception', label: 'נציג/ת שירות', scenarioTrack: 'reception', questionTrack: 'reception' },
+      { id: 'assistant', label: 'סייע/ת', scenarioTrack: 'assistant', questionTrack: 'assistant' },
+      { id: 'dentist', label: 'רופא/ה', scenarioTrack: 'clinician', questionTrack: 'clinician' },
+      { id: 'hygienist', label: 'שינן/ית', scenarioTrack: 'clinician', questionTrack: 'clinician' },
+    ]);
+    expect(content.roles.map((r) => r.id)).toEqual([...ROLES]);
+    for (const id of ['dentist', 'hygienist'] as const)
+      expect(scenarioIdsFor(content.screens.S06!, roleInfoOf(content.roles, id)), id).toEqual(['SC-CLN-01', 'SC-CLN-02']);
   });
 
   it('names S08–S09 narration as not supplied rather than inventing it', () => {
@@ -75,7 +87,7 @@ describe('shipped content', () => {
   });
 
   it('mentions the satisfaction survey once, in journey station 5, where the recording says it as the point appears', () => {
-    const sentence = 'בסיום הביקור נשלח למטופל סקר שביעות רצון, שעוזר לנו להמשיך ולשפר את השירות.';
+    const sentence = 'בסיום הביקור נשלח למטופל סקר שביעות רצון, שעוזר לנו להמשיך ולשפר את השירות';
     const journey = content.screens.S04!.interaction;
     if (journey?.type !== 'journey') throw new Error('S04 must be the journey');
     const mentions = journey.stages.flatMap((st) => st.points.filter((p) => p.text === sentence).map(() => st.id));
@@ -161,7 +173,41 @@ describe('content validation', () => {
     delete raw.questions['Q-S08-08.json'];
     const s08 = raw.screens['S08.json'] as { interaction: { questionIds: string[] } };
     s08.interaction.questionIds = s08.interaction.questionIds.filter((id) => id !== 'Q-S08-08');
-    expect(problemsOf(() => buildContent(raw)).join('\n')).toContain('needs at least 2 questions for role clinician');
+    const problems = problemsOf(() => buildContent(raw)).join('\n');
+    // Both roles that draw from the clinician questions are named.
+    expect(problems).toContain('needs at least 2 questions for role dentist (question track clinician)');
+    expect(problems).toContain('needs at least 2 questions for role hygienist (question track clinician)');
+  });
+
+  it('accepts hygienists on a track of their own when its scenarios and questions exist', () => {
+    expect(() => buildContent(hygienistTrackRaw())).not.toThrow();
+  });
+
+  it('rejects a role pointed at a track that has no scenarios or too few questions', () => {
+    const raw = hygienistTrackRaw();
+    delete (raw.screens['S04.json'] as { scenarioIds: Record<string, string[]> }).scenarioIds.hygienist;
+    delete (raw.screens['S04.json'] as { scenarioIds: Record<string, string[]> }).scenarioIds.common;
+    delete raw.questions['Q-S08-10.json'];
+    const s08 = raw.screens['S08.json'] as { interaction: { questionIds: string[] } };
+    s08.interaction.questionIds = s08.interaction.questionIds.filter((id) => id !== 'Q-S08-10');
+    const problems = problemsOf(() => buildContent(raw)).join('\n');
+    expect(problems).toContain('no scenarios for role hygienist (scenario track hygienist)');
+    expect(problems).toContain('needs at least 2 questions for role hygienist (question track hygienist)');
+    expect(problems).not.toContain('role dentist');
+  });
+
+  it('rejects a scenario listed under a track it does not belong to', () => {
+    const raw = branchingRaw();
+    (raw.screens['S04.json'] as { scenarioIds: Record<string, string[]> }).scenarioIds.clinician = ['SC-REC-01'];
+    expect(problemsOf(() => buildContent(raw)).join('\n')).toContain('scenario SC-REC-01 (track reception) is listed under track clinician');
+  });
+
+  it('rejects an unknown role, an unknown track, and a roles file that misses a role', () => {
+    const roles = () => branchingRaw().roles as Record<string, string>[];
+    const withRoles = (list: unknown) => problemsOf(() => buildContent({ ...branchingRaw(), roles: list })).join('\n');
+    expect(withRoles(roles().map((r) => (r.id === 'dentist' ? { ...r, id: 'clinician' } : r)))).toContain('roles.json');
+    expect(withRoles(roles().map((r) => (r.id === 'dentist' ? { ...r, questionTrack: 'dentist' } : r)))).toContain('roles.json');
+    expect(withRoles(roles().filter((r) => r.id !== 'hygienist'))).toContain('every role must appear exactly once');
   });
 
   it('rejects a scenario with two preferred options', () => {
@@ -230,9 +276,10 @@ describe('content validation', () => {
 });
 
 describe('scenarioIdsFor', () => {
-  const { screens } = buildContent(branchingRaw());
-  it('returns shared scenarios first, then the role scenarios', () => {
-    expect(scenarioIdsFor(screens.S04!, 'clinician')).toEqual(['SC-COM-01', 'SC-CLN-01']);
+  const { screens, roles } = buildContent(branchingRaw());
+  it('returns shared scenarios first, then those of the role\'s scenario track', () => {
+    for (const id of ['dentist', 'hygienist'] as const) expect(scenarioIdsFor(screens.S04!, roleInfoOf(roles, id)), id).toEqual(['SC-COM-01', 'SC-CLN-01']);
+    expect(scenarioIdsFor(screens.S04!, roleInfoOf(roles, 'reception'))).toEqual(['SC-COM-01']);
     expect(scenarioIdsFor(screens.S04!, null)).toEqual(['SC-COM-01']);
   });
 });
@@ -251,5 +298,140 @@ describe('values wording (client request)', () => {
     for (const id of Object.keys(content.screens)) expect(text(id)).not.toContain('מתבטא');
     expect(JSON.stringify(content.captions)).not.toContain('מתבטא');
     expect(text('S03')).toContain('בא לידי ביטוי');
+  });
+});
+
+describe('review of 2.12', () => {
+  const NOT_SHOWN = new Set(['notes', 'note', 'visualDescription', 'source', 'verification']);
+  /** Every Hebrew string a learner can meet in a content object, with its path. Captions are transcripts of the recordings and are checked elsewhere. */
+  const strings = (value: unknown, where: string): Array<[string, string]> =>
+    typeof value === 'string'
+      ? /[\u0590-\u05FF]/.test(value)
+        ? [[where, value]]
+        : []
+      : value && typeof value === 'object'
+        ? Object.entries(value).flatMap(([k, v]) => (NOT_SHOWN.has(k) ? [] : strings(v, `${where}.${k}`)))
+        : [];
+  const learnerText = [
+    ...strings(ui, 'ui'),
+    ...strings(content.values, 'values'),
+    ...strings(content.roles, 'roles'),
+    ...Object.values(content.screens).flatMap((s) => strings(s, s.screenId)),
+    ...Object.values(content.scenarios).flatMap((s) => strings(s, s.scenarioId)),
+    ...Object.values(content.questions).flatMap((q) => strings(q, q.questionId)),
+  ];
+  const word = (t: string) => new RegExp(`(?<![\\u0590-\\u05FF])${t}(?![\\u0590-\\u05FF])`);
+  const journey = () => {
+    const interaction = content.screens.S04!.interaction;
+    if (interaction?.type !== 'journey') throw new Error('S04 must be the journey');
+    return interaction.stages;
+  };
+  const points = (id: string) => journey().find((s) => s.id === id)!.points.map((p) => p.text);
+
+  it('ends no learner text with a full stop', () => {
+    expect(learnerText.length).toBeGreaterThan(400);
+    expect(learnerText.filter(([, text]) => /\.["”]?$/.test(text)).map(([where]) => where)).toEqual([]);
+  });
+
+  it('calls the three service principles "עקרונות", not "ערכים"', () => {
+    const old = word('[הלבמוש]*ערכ?[ךי]ם?');
+    expect(learnerText.filter(([, text]) => old.test(text)).map(([where]) => where)).toEqual([]);
+    expect(content.screens.S03!.title).toBe('שלושת עקרונות השירות');
+    expect(content.screens.S03!.chapter).toBe('שלושה עקרונות');
+    expect(ui.values.index).toBe('שלושת העקרונות');
+    expect(content.questions['Q-S08-02']!.prompt).toContain("מבטאת את העיקרון 'רואים אותך'");
+  });
+
+  it('addresses the learner in the masculine singular', () => {
+    const plural = ['אתם', 'שלכם', 'לכם', 'בחרו', 'צפו', 'לחצו', 'ענו', 'נסו', 'שימו', 'הכירו', 'בואו', 'התאימו', 'ברוכים', 'מוכנים', 'הייתם', 'תתרגלו', 'בחרתם', 'השלמתם', 'עברתם', 'ביקרתם', 'התאמתם', 'הגעתם', 'הצטרפתם'];
+    const feminine = ['אלייך', 'תפעלי', 'תעשי', 'תבררי', 'אינך בטוחה'];
+    for (const t of [...plural, ...feminine]) expect(learnerText.filter(([, text]) => word(t).test(text)).map(([where]) => where), t).toEqual([]);
+    expect(content.screens.S01!.onScreenText).toContain('* הלומדה כתובה בלשון זכר מטעמי נוחות ופונה לכל המגדרים');
+  });
+
+  it('opens without the line "תפיסת השירות של מכבידנט" and speaks of the experience, not the feeling', () => {
+    const s00 = content.screens.S00!;
+    expect(s00.eyebrow).toBeUndefined();
+    const text = JSON.stringify(s00);
+    expect(text).not.toContain('תפיסת השירות של מכבידנט');
+    expect(text).toContain('החוויה הזאת לא מתחילה בכיסא הטיפולים');
+    expect(text).not.toContain('התחושה הזאת');
+  });
+
+  it('lists the role titles alone, without descriptions', () => {
+    for (const role of content.roles) expect(Object.keys(role).sort(), role.id).toEqual(['id', 'label', 'questionTrack', 'scenarioTrack']);
+  });
+
+  it('gives journey stations 1, 2 and 5 the points agreed in the review', () => {
+    expect(points('prep')).toEqual(['דלפק וחדר מסודרים', 'תג שם גלוי', 'מערכות פועלות ומערכת ניהול התורים מוכנה', 'היכרות עם המידע הרלוונטי ועדכון על עיכובים צפויים']);
+    expect(points('contact')).toEqual(['קשר עין וחיוך', 'הצגה עצמית', 'פנייה למטופל בשמו']);
+    expect(points('followup')).toEqual([
+      'עמידה במה שהבטחנו למטופל, למשל עדכון כשמתפנה תור מרשימת ההמתנה',
+      'מעקב אחר המשך סדרת טיפולים',
+      'בירור לגבי תור שלא התקיים',
+      'יצירת קשר אחרי טיפול מורכב, בהתאם לתפקיד ולנהלים',
+      'בסיום הביקור נשלח למטופל סקר שביעות רצון, שעוזר לנו להמשיך ולשפר את השירות',
+    ]);
+  });
+
+  it('acknowledges the wait, not the feeling, in the feedback for the preferred answer to the delay', () => {
+    const b = content.scenarios['SC-COM-01']!.options.find((o) => o.id === 'B')!;
+    expect(b.feedback).toContain('מכירים בהמתנה של יוסי');
+    expect(JSON.stringify(b)).not.toContain('מכירים בתחושה');
+  });
+});
+
+describe('reception cases rewritten (2.12)', () => {
+  const rec = (id: string) => content.scenarios[id]!;
+  const option = (id: string, o: string) => rec(id).options.find((x) => x.id === o)!;
+  const onScreen = (id: string) => JSON.stringify({ ...rec(id), notes: undefined });
+
+  it('SC-REC-01 is the referral from the doctor: check the file, show the recommendations, arrange what comes next', () => {
+    const sc = rec('SC-REC-01');
+    expect(sc.scene).toBe('יוסי מגיע לדלפק אחרי שהרופא הפנה אותו לקבוע את המשך הטיפול');
+    expect(sc.patientLine).toEqual({ speaker: 'יוסי', text: 'שלום, הרופא אמר לי לגשת אליכם לקבוע את ההמשך', proposed: false }); // recorded in VID-REC-REFERRAL-01
+    expect(option('SC-REC-01', 'B').rating).toBe('preferred');
+    expect(option('SC-REC-01', 'B').text).toContain('אני נכנס/ת לתיק שלך');
+    expect(sc.principle).toBe('נכנסים לתיק, מציגים את המלצות הרופא ומתאמים את ההמשך');
+    expect(onScreen('SC-REC-01')).not.toContain('מסמכים');
+  });
+
+  it('SC-REC-02 is a promise to update from the waiting list, kept in the approved channel', () => {
+    const sc = rec('SC-REC-02');
+    expect(sc.place).toBe('רשימת ההמתנה');
+    expect(option('SC-REC-02', 'B').rating).toBe('preferred');
+    expect(option('SC-REC-02', 'B').text).toBe('ליצור קשר עם יוסי בערוץ המאושר, להציע לו את התור ולתעד את העדכון');
+    expect(sc.principle).toBe('מה שהבטחנו, אנחנו מקיימים: בערוץ מאושר, לפי הנהלים ועם תיעוד');
+    expect(sc.critical).toBe(true); // answer C still breaches privacy
+    expect(onScreen('SC-REC-02')).not.toContain('משימות המעקב');
+    expect(onScreen('SC-REC-02')).not.toContain('לא הגיע לתור');
+  });
+
+  it('plays the new clips, with every timed line inside its recording', () => {
+    expect(rec('SC-REC-01').situation.map((b) => (b.kind === 'video' ? b.mediaId : b.kind === 'narration' ? b.audioId : b.kind))).toEqual(['AUDIO-S06-REC1-01', 'VID-REC-REFERRAL-01']);
+    expect(content.media['VID-REC-DOCS-01']?.status).toBe('archived');
+    expect(option('SC-REC-01', 'B').feedbackBeats.map((b) => (b.kind === 'video' ? b.mediaId : b.kind === 'narration' ? b.audioId : b.kind))).toEqual(['AUDIO-S06-REC1-FB-B', 'VID-REC-CLOSING-01']);
+    for (const id of ['SC-REC-01', 'SC-REC-02'])
+      for (const beat of [...rec(id).situation, ...rec(id).options.flatMap((o) => o.feedbackBeats)]) {
+        if (beat.kind !== 'narration' || !beat.visual) continue;
+        const ats = JSON.stringify(beat.visual.props).match(/"at":([\d.]+)/g)!.map((m) => Number(m.slice(5)));
+        for (const at of ats) expect(at, `${id} ${beat.audioId}`).toBeLessThan(content.media[beat.audioId]!.durationSec!);
+      }
+  });
+
+  it('has the new recordings of both cases, with captions, and lists them as resolved', () => {
+    const ids = ['REC1-01', 'REC1-FB-A', 'REC1-FB-B', 'REC1-FB-C', 'REC2-01', 'REC2-FB-A', 'REC2-FB-B', 'REC2-FB-C'].map((x) => `AUDIO-S06-${x}`);
+    for (const id of ids) expect(content.captions[id]?.cues.length, id).toBeGreaterThan(0);
+    expect(content.captions['AUDIO-S06-REC1-01']!.cues.map((c) => c.text).join(' ')).toContain('הרופא הפנה אותו לדלפק הקבלה');
+    expect(content.captions['AUDIO-S06-REC2-01']!.cues.map((c) => c.text).join(' ')).toContain('רשימת ההמתנה');
+    const doc = fs.readFileSync(path.resolve(__dirname, '../../docs/narration-changes.md'), 'utf8');
+    const open = doc.slice(doc.indexOf('## Open'), doc.indexOf('## Resolved'));
+    for (const id of [...ids, 'VID-REC-DOCS-01', 'VID-REC-CLOSING-01']) expect(open, id).not.toContain(id);
+  });
+
+  it('asks reception to check the file before anything else in Q-S08-03, as SC-REC-01 does', () => {
+    const q = content.questions['Q-S08-03']!;
+    expect(q.options.find((o) => o.correct)!.text).toBe('לבדוק בתיק את המלצות הרופא, ואם צריך, לברר ולעדכן אותו');
+    expect(q.explanation).toMatch(/^קודם בודקים בתיק/);
   });
 });

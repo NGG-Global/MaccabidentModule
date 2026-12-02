@@ -1,4 +1,4 @@
-import type { Interaction, Question, Role } from '../content/schema';
+import type { Interaction, Question, RoleInfo } from '../content/schema';
 
 type AssessmentInteraction = Extract<Interaction, { type: 'assessment' }>;
 
@@ -32,14 +32,16 @@ export function shuffle<T>(items: readonly T[], seed: number): T[] {
 
 /**
  * The questions for one attempt: the configured number of shared questions and
- * role questions, drawn from the pool and presented in a seeded order. Option
+ * role questions, drawn from the pool and presented in a seeded order. The role
+ * questions are those of the role's question track (roles.json), so roles that
+ * share a track draw from the same questions, each in its own order. Option
  * ids stay stable; only their display order changes (see optionOrder).
  */
-export function drawAssessment(interaction: AssessmentInteraction, questions: Record<string, Question>, role: Role, attemptNumber: number): Question[] {
+export function drawAssessment(interaction: AssessmentInteraction, questions: Record<string, Question>, role: RoleInfo, attemptNumber: number): Question[] {
   const pool = interaction.questionIds.map((id) => questions[id]).filter((q): q is Question => Boolean(q));
-  const seed = hashSeed(`${role}:${attemptNumber}`);
+  const seed = hashSeed(`${role.id}:${attemptNumber}`);
   const common = shuffle(pool.filter((q) => q.track === 'common'), seed).slice(0, interaction.commonCount);
-  const own = shuffle(pool.filter((q) => q.track === role), seed + 1).slice(0, interaction.roleCount);
+  const own = shuffle(pool.filter((q) => q.track === role.questionTrack), seed + 1).slice(0, interaction.roleCount);
   // Shared questions first, as the course itself moves from the shared core to the role.
   return [...shuffle(common, seed + 2), ...shuffle(own, seed + 3)];
 }

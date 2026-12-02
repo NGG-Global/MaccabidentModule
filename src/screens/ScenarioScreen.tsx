@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { content, ui } from '../content';
-import { scenarioIdsFor, type Beat, type Scenario } from '../content/schema';
+import { roleInfoOf, scenarioIdsFor, type Beat, type Scenario } from '../content/schema';
 import { useTrack } from '../analytics/TrackContext';
 import { Icon } from '../components/Icon';
 import { useScreenNav } from '../components/ScreenNav';
@@ -27,12 +27,12 @@ const fill = (template: string, values: Record<string, string | number>) => temp
  * answer plays its own narrated feedback and, for the preferred response, a
  * clip of what it looks like. The preferred answer is never shown before the
  * learner answers, and another answer can always be tried.
- * S06 shows only the cases for the role chosen in S01.
+ * S06 shows only the cases of the scenario track of the role chosen in S01 (roles.json).
  */
 export function ScenarioScreen({ screen, state, dispatch, done }: ScreenProps) {
   const stage = useStage();
   const track = useTrack();
-  const ids = scenarioIdsFor(screen, state.role);
+  const ids = scenarioIdsFor(screen, roleInfoOf(content.roles, state.role));
   const cases = ids.map((id) => content.scenarios[id]).filter((s): s is Scenario => Boolean(s));
   const answeredCase = (s: Scenario) => (state.answers[s.scenarioId]?.length ?? 0) > 0;
   const firstOpen = cases.findIndex((s) => !answeredCase(s));
@@ -212,7 +212,15 @@ export function ScenarioScreen({ screen, state, dispatch, done }: ScreenProps) {
             </div>
             {sc.patientLine && (
               <blockquote className="rounded-xl border-s-4 border-violet bg-paper px-4 py-2.5" data-testid="patient-line">
-                <p className="text-sm text-ink/60">{fill(ui.scenario.patientSays, { speaker: sc.patientLine.speaker })}</p>
+                {/* A line not yet recorded is marked as such, on the same row, so the clip and the screen are not taken to say the same thing. */}
+                <p className="text-sm text-ink/60">
+                  {fill(ui.scenario.patientSays, { speaker: sc.patientLine.speaker })}
+                  {sc.patientLine.proposed && (
+                    <span className="ms-2 text-xs text-ink/50" data-testid="patient-line-proposed">
+                      ({ui.scenario.proposedLine})
+                    </span>
+                  )}
+                </p>
                 <p className="font-display text-lg leading-snug sm:text-xl">{sc.patientLine.text}</p>
               </blockquote>
             )}

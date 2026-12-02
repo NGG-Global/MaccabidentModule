@@ -89,7 +89,7 @@ export function Opening(props: OpeningPropsT & CommonProps) {
         </AbsoluteFill>
       )}
 
-      {/* 5 — the concept and the invitation */}
+      {/* 5 — what the learner's actions change, and the invitation */}
       {t >= tOutro && (
         <AbsoluteFill style={{ background: surface.night, opacity: c.enter(tOutro), color: color.white, justifyContent: 'center', paddingInline: 120 * u }}>
           <Outro {...props} c={c} />

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildContent } from '../../src/content/loader';
-import { createFlow, resolvePath, type AssessmentAttempt, type FlowAction, type FlowState } from '../../src/engine/flow';
-import { branchingRaw } from './fixtures';
+import { createFlow, migrateSavedState, resolvePath, type AssessmentAttempt, type FlowAction, type FlowState } from '../../src/engine/flow';
+import { branchingRaw, hygienistTrackRaw } from './fixtures';
 
 const content = buildContent(branchingRaw());
 const flow = createFlow(content);
@@ -24,12 +24,13 @@ const toJourney = () =>
 describe('role paths', () => {
   it('routes each role through its own screen and shares the rest', () => {
     expect(resolvePath(content.course, 'reception')).toEqual(['S00', 'S01', 'S02', 'S05', 'S06', 'S07', 'S08', 'S09']);
-    expect(resolvePath(content.course, 'clinician')).toEqual(['S00', 'S01', 'S04', 'S05', 'S06', 'S07', 'S08', 'S09']);
+    expect(resolvePath(content.course, 'dentist')).toEqual(['S00', 'S01', 'S04', 'S05', 'S06', 'S07', 'S08', 'S09']);
+    expect(resolvePath(content.course, 'hygienist')).toEqual(['S00', 'S01', 'S04', 'S05', 'S06', 'S07', 'S08', 'S09']);
     expect(resolvePath(content.course, null)).toEqual(['S00', 'S01']);
   });
 
   it('requires role scenarios only on the role that has them', () => {
-    const clinician = run([{ type: 'START', at }, { type: 'NEXT' }, { type: 'SELECT_ROLE', role: 'clinician' }, { type: 'NEXT' }]);
+    const clinician = run([{ type: 'START', at }, { type: 'NEXT' }, { type: 'SELECT_ROLE', role: 'dentist' }, { type: 'NEXT' }]);
     expect(clinician.currentScreenId).toBe('S04');
     expect(flow.canAdvance(clinician)).toBe(false);
     const answered = run(
@@ -42,6 +43,49 @@ describe('role paths', () => {
     );
     expect(answered.answers).toEqual({ 'SC-COM-01': ['A'], 'SC-CLN-01': ['C'] });
     expect(flow.canAdvance(answered)).toBe(true);
+  });
+});
+
+describe('roles and content tracks', () => {
+  const atPractice = (f: typeof flow, role: 'dentist' | 'hygienist') => [{ type: 'START', at } as const, { type: 'NEXT' } as const, { type: 'SELECT_ROLE', role } as const, { type: 'NEXT' } as const].reduce(f.reducer, f.initialState());
+  const practise = (f: typeof flow, state: FlowState, ids: string[]) => ids.map((scenarioId) => ({ type: 'ANSWER_PRACTICE', scenarioId, optionId: 'B' }) as const).reduce(f.reducer, state);
+
+  it('gives hygienists the clinician scenarios while they share that track', () => {
+    for (const role of ['dentist', 'hygienist'] as const) {
+      const done = practise(flow, atPractice(flow, role), ['SC-COM-01', 'SC-CLN-01']);
+      expect(done.answers, role).toEqual({ 'SC-COM-01': ['B'], 'SC-CLN-01': ['B'] });
+      expect(flow.canAdvance(done), role).toBe(true);
+    }
+  });
+
+  it('gives hygienists their own scenarios once roles.json points them at their own track', () => {
+    const own = createFlow(buildContent(hygienistTrackRaw()));
+    const hygienist = practise(own, atPractice(own, 'hygienist'), ['SC-COM-01', 'SC-CLN-01']);
+    expect(hygienist.answers).toEqual({ 'SC-COM-01': ['B'] }); // the clinician case is no longer theirs
+    expect(own.canAdvance(hygienist)).toBe(false);
+    expect(own.canAdvance(practise(own, hygienist, ['SC-HYG-01']))).toBe(true);
+    // Dentists are unaffected.
+    expect(own.canAdvance(practise(own, atPractice(own, 'dentist'), ['SC-COM-01', 'SC-CLN-01']))).toBe(true);
+  });
+});
+
+describe('state saved before the clinician role was split', () => {
+  const dentist = () => run([{ type: 'START', at }, { type: 'NEXT' }, { type: 'SELECT_ROLE', role: 'dentist' }, { type: 'NEXT' }, { type: 'ANSWER_PRACTICE', scenarioId: 'SC-CLN-01', optionId: 'B' }]);
+
+  it('resumes a saved "clinician" as a dentist, with the answers and position kept', () => {
+    const saved = { ...dentist(), role: 'clinician' };
+    expect(flow.restore(saved)).toEqual(dentist());
+  });
+
+  it('leaves current roles, an unchosen role and other fields as they are', () => {
+    for (const role of ['reception', 'assistant', 'dentist', 'hygienist', null]) expect(migrateSavedState({ role, x: 1 })).toEqual({ role, x: 1 });
+    expect(migrateSavedState({ role: 'clinician', x: 1 })).toEqual({ role: 'dentist', x: 1 });
+    for (const odd of [null, 'text', 7, ['clinician']]) expect(migrateSavedState(odd)).toEqual(odd);
+  });
+
+  it('still discards a role it does not know', () => {
+    expect(flow.restore({ ...dentist(), role: 'nurse' })).toBeNull();
+    expect(flow.restore({ ...dentist(), role: 'toString' })).toBeNull();
   });
 });
 

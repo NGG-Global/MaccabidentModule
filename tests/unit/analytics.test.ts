@@ -3,6 +3,7 @@ import type { AnalyticsAdapter } from '../../src/analytics/adapter';
 import { CompositeAdapter, ConsoleAdapter, createAdapter, MemoryAdapter, NoopAdapter } from '../../src/analytics/adapter';
 import { EVENT_NAMES, validateEvent, type AnalyticsEvent } from '../../src/analytics/events';
 import { createTracker } from '../../src/analytics/tracker';
+import { ROLES } from '../../src/content/schema';
 
 const recording = () => {
   const events: AnalyticsEvent[] = [];
@@ -73,6 +74,24 @@ describe('event schema', () => {
     expect(tracker.track('role_selected', { role: 'reception', employeeName: 'x' }, fields)).toBe(false);
     expect(events).toHaveLength(0);
     expect(onProblem).toHaveBeenCalledOnce();
+  });
+
+  it('reports role_selected for each of the four roles, and not for the earlier "clinician"', () => {
+    const { events, adapter } = recording();
+    const { tracker, onProblem } = make(adapter);
+    for (const role of ROLES) expect(tracker.track('role_selected', { role }, { role, screenId: 'S01' }), role).toBe(true);
+    expect(events.map((e) => [e.eventName, e.role, e.payload])).toEqual([
+      ['role_selected', 'reception', { role: 'reception' }],
+      ['role_selected', 'assistant', { role: 'assistant' }],
+      ['role_selected', 'dentist', { role: 'dentist' }],
+      ['role_selected', 'hygienist', { role: 'hygienist' }],
+    ]);
+    // @ts-expect-error "clinician" was split into "dentist" and "hygienist"
+    expect(tracker.track('role_selected', { role: 'clinician' }, { role: 'dentist', screenId: 'S01' })).toBe(false);
+    // @ts-expect-error the envelope carries the same roles
+    expect(tracker.track('course_started', {}, { role: 'clinician', screenId: 'S00' })).toBe(false);
+    expect(events).toHaveLength(4);
+    expect(onProblem).toHaveBeenCalledTimes(2);
   });
 });
 

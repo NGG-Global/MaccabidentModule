@@ -1,15 +1,15 @@
 {
   "scenarioId": "SC-REC-02",
-  "title": "מטופל שלא הגיע לתור",
+  "title": "הבטחה לעדכן",
   "track": "reception",
   "caseLabel": "מקרה 2",
-  "place": "משימות המעקב",
+  "place": "רשימת ההמתנה",
   "touchpoint": "מעקב, בקרה וקשר",
   "values": [
     "with-you"
   ],
-  "skill": "מעקב ופרטיות",
-  "scene": "ברשימת המעקב מופיע מטופל שלא הגיע לתור שנקבע לו.",
+  "skill": "עמידה בהבטחות",
+  "scene": "לפני שבוע יוסי ביקש תור מוקדם יותר. רשמת אותו לרשימת ההמתנה והבטחת לעדכן אותו אם יתפנה תור. היום התפנה תור מתאים",
   "question": "מה נכון לעשות עכשיו?",
   "situation": [
     {
@@ -19,19 +19,19 @@
         "id": "scenarioIntro",
         "props": {
           "caseLabel": "מקרה 2",
-          "place": "משימות המעקב",
+          "place": "רשימת ההמתנה",
           "lines": [
             {
               "at": 0.0,
-              "text": "במהלך העבודה השוטפת"
+              "text": "לפני שבוע: בקשה לתור מוקדם יותר"
             },
             {
-              "at": 3.34,
-              "text": "מטופל שלא הגיע לתור"
+              "at": 4.95,
+              "text": "הבטחת לעדכן אם יתפנה תור"
             },
             {
-              "at": 6.88,
-              "text": "מעקב שומר על רציפות השירות"
+              "at": 7.98,
+              "text": "היום התפנה תור מתאים"
             }
           ]
         }
@@ -42,9 +42,9 @@
   "options": [
     {
       "id": "A",
-      "text": "לא לעשות דבר: התור כבר עבר, והמשימה תיסגר מעצמה.",
+      "text": "לא לעשות דבר. אם יוסי ירצה, הוא יתקשר לברר",
       "rating": "undesirable",
-      "feedback": "התעלמות ממשימה פתוחה עלולה לפגוע ברציפות השירות. בודקים מה נדרש במסגרת התפקיד ופועלים לפי הנהלים.",
+      "feedback": "הבטחנו לעדכן, ולכן האחריות להמשך היא שלנו",
       "feedbackBeats": [
         {
           "kind": "narration",
@@ -54,17 +54,17 @@
             "props": {
               "verdict": "undesirable",
               "headline": {
-                "at": 4.06,
-                "text": "משימה פתוחה פוגעת ברציפות"
+                "at": 0.0,
+                "text": "הבטחנו לעדכן"
               },
               "points": [
                 {
-                  "at": 8.14,
-                  "text": "לבדוק מה נדרש"
+                  "at": 1.65,
+                  "text": "האחריות שלנו"
                 },
                 {
-                  "at": 10.34,
-                  "text": "לפעול לפי הנהלים"
+                  "at": 4.76,
+                  "text": "לקיים את ההבטחה"
                 }
               ]
             }
@@ -75,9 +75,9 @@
     },
     {
       "id": "B",
-      "text": "לבדוק מה נדרש לפי נוהל המעקב, ליצור קשר בערוץ המאושר ולתעד את הטיפול במשימה.",
+      "text": "ליצור קשר עם יוסי בערוץ המאושר, להציע לו את התור ולתעד את העדכון",
       "rating": "preferred",
-      "feedback": "מעקב יזום שומר על רציפות הטיפול והשירות, תוך הקפדה על נהלי הפנייה, ההרשאות, הפרטיות והתיעוד.",
+      "feedback": "מקיימים את מה שהבטחנו, בערוץ מאושר ולפי הנהלים, ומתעדים",
       "feedbackBeats": [
         {
           "kind": "narration",
@@ -92,24 +92,24 @@
               },
               "points": [
                 {
-                  "at": 0.62,
-                  "text": "מעקב יזום"
+                  "at": 0.71,
+                  "text": "מקיימים את מה שהבטחנו"
                 },
                 {
-                  "at": 6.02,
-                  "text": "נהלי הפנייה"
+                  "at": 2.6,
+                  "text": "ערוץ מאושר"
                 },
                 {
-                  "at": 8.28,
-                  "text": "הרשאות ופרטיות"
+                  "at": 4.76,
+                  "text": "מציעים את התור"
                 },
                 {
-                  "at": 10.48,
-                  "text": "תיעוד המשימה"
+                  "at": 5.89,
+                  "text": "מתעדים את העדכון"
                 }
               ],
               "values": {
-                "at": 0.62,
+                "at": 0.71,
                 "names": [
                   "מלווים אותך לאורך הדרך"
                 ]
@@ -122,9 +122,9 @@
     },
     {
       "id": "C",
-      "text": "לשלוח למטופל הודעה עם פרטי הטיפול לכל מספר טלפון שמופיע בתיק.",
+      "text": "לשבץ את יוסי לתור ולשלוח הודעה לכל מספר טלפון שמופיע בתיק",
       "rating": "undesirable",
-      "feedback": "גם מתוך רצון לעזור, אסור להתעלם מפרטיות המטופל. משתמשים רק בערוצים מאושרים ומוסרים מידע לפי הנהלים.",
+      "feedback": "שיבוץ בלי לשאול את יוסי עלול לא להתאים לו, ושליחה לכל מספר בתיק פוגעת בפרטיות",
       "feedbackBeats": [
         {
           "kind": "narration",
@@ -134,21 +134,21 @@
             "props": {
               "verdict": "undesirable",
               "headline": {
-                "at": 2.86,
+                "at": 0.0,
                 "text": "פרטיות המטופל קודמת"
               },
               "points": [
                 {
-                  "at": 5.72,
-                  "text": "ערוצים מאושרים בלבד"
+                  "at": 1.68,
+                  "text": "לא לשבץ בלי לשאול"
                 },
                 {
-                  "at": 7.92,
-                  "text": "מידע לפי הנהלים"
+                  "at": 9.4,
+                  "text": "ערוץ מאושר בלבד"
                 },
                 {
-                  "at": 11.36,
-                  "text": "יוזמה עם אחריות"
+                  "at": 11.51,
+                  "text": "מחכים לתשובה שלו"
                 }
               ]
             }
@@ -158,7 +158,7 @@
       ]
     }
   ],
-  "principle": "מעקב יזום, בערוצים מאושרים ובהתאם לנהלים.",
+  "principle": "מה שהבטחנו, אנחנו מקיימים: בערוץ מאושר, לפי הנהלים ועם תיעוד",
   "sourcePages": [
     13,
     21,
@@ -166,5 +166,5 @@
   ],
   "approvalStatus": "DRAFT",
   "critical": true,
-  "notes": "Narration supplied (S05-S09.zip). Answer wording follows 03-scenario-bank where it exists and the meaning of each feedback recording; it is proposed development content pending SME approval."
+  "notes": "Rewritten after the review of 2.12: the follow-up case is now about keeping a specific promise (the waiting list) instead of the follow-up task list. Its narration was re-recorded on 2.12 (captions script-aligned, docs/narration-changes.md). Proposed development content pending SME approval."
 }
