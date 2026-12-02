@@ -389,7 +389,7 @@ describe('reception cases rewritten (2.12)', () => {
   it('SC-REC-01 is the referral from the doctor: check the file, show the recommendations, arrange what comes next', () => {
     const sc = rec('SC-REC-01');
     expect(sc.scene).toBe('יוסי מגיע לדלפק אחרי שהרופא הפנה אותו לקבוע את המשך הטיפול');
-    expect(sc.patientLine).toEqual({ speaker: 'יוסי', text: 'שלום, הרופא אמר לי לגשת אליכם לקבוע את ההמשך', proposed: true });
+    expect(sc.patientLine).toEqual({ speaker: 'יוסי', text: 'שלום, הרופא אמר לי לגשת אליכם לקבוע את ההמשך', proposed: false }); // recorded in VID-REC-REFERRAL-01
     expect(option('SC-REC-01', 'B').rating).toBe('preferred');
     expect(option('SC-REC-01', 'B').text).toContain('אני נכנס/ת לתיק שלך');
     expect(sc.principle).toBe('נכנסים לתיק, מציגים את המלצות הרופא ומתאמים את ההמשך');
@@ -407,8 +407,9 @@ describe('reception cases rewritten (2.12)', () => {
     expect(onScreen('SC-REC-02')).not.toContain('לא הגיע לתור');
   });
 
-  it('keeps the earlier media until new media arrive, with every timed line inside the recording that plays', () => {
-    expect(rec('SC-REC-01').situation.map((b) => (b.kind === 'video' ? b.mediaId : b.kind === 'narration' ? b.audioId : b.kind))).toEqual(['AUDIO-S06-REC1-01', 'VID-REC-DOCS-01']);
+  it('plays the new clips, with every timed line inside its recording', () => {
+    expect(rec('SC-REC-01').situation.map((b) => (b.kind === 'video' ? b.mediaId : b.kind === 'narration' ? b.audioId : b.kind))).toEqual(['AUDIO-S06-REC1-01', 'VID-REC-REFERRAL-01']);
+    expect(content.media['VID-REC-DOCS-01']?.status).toBe('archived');
     expect(option('SC-REC-01', 'B').feedbackBeats.map((b) => (b.kind === 'video' ? b.mediaId : b.kind === 'narration' ? b.audioId : b.kind))).toEqual(['AUDIO-S06-REC1-FB-B', 'VID-REC-CLOSING-01']);
     for (const id of ['SC-REC-01', 'SC-REC-02'])
       for (const beat of [...rec(id).situation, ...rec(id).options.flatMap((o) => o.feedbackBeats)]) {
@@ -418,13 +419,14 @@ describe('reception cases rewritten (2.12)', () => {
       }
   });
 
-  it('lists every recording and clip of the two cases in the open narration changes, with its new script', () => {
+  it('has the new recordings of both cases, with captions, and lists them as resolved', () => {
+    const ids = ['REC1-01', 'REC1-FB-A', 'REC1-FB-B', 'REC1-FB-C', 'REC2-01', 'REC2-FB-A', 'REC2-FB-B', 'REC2-FB-C'].map((x) => `AUDIO-S06-${x}`);
+    for (const id of ids) expect(content.captions[id]?.cues.length, id).toBeGreaterThan(0);
+    expect(content.captions['AUDIO-S06-REC1-01']!.cues.map((c) => c.text).join(' ')).toContain('הרופא הפנה אותו לדלפק הקבלה');
+    expect(content.captions['AUDIO-S06-REC2-01']!.cues.map((c) => c.text).join(' ')).toContain('רשימת ההמתנה');
     const doc = fs.readFileSync(path.resolve(__dirname, '../../docs/narration-changes.md'), 'utf8');
     const open = doc.slice(doc.indexOf('## Open'), doc.indexOf('## Resolved'));
-    const ids = ['REC1-01', 'REC1-FB-A', 'REC1-FB-B', 'REC1-FB-C', 'REC2-01', 'REC2-FB-A', 'REC2-FB-B', 'REC2-FB-C'].map((x) => `AUDIO-S06-${x}`);
-    for (const id of [...ids, 'VID-REC-DOCS-01', 'VID-REC-CLOSING-01']) expect(open.split(`| \`${id}\``).length - 1, id).toBe(1);
-    expect(open).toContain('"יוסי סיים את הטיפול, והרופא הפנה אותו לדלפק הקבלה כדי לקבוע את המשך הטיפול. הוא ניגש אליך."');
-    expect(open).toContain('מציעים את התור בערוץ המאושר ומחכים לתשובה שלו."');
+    for (const id of [...ids, 'VID-REC-DOCS-01', 'VID-REC-CLOSING-01']) expect(open, id).not.toContain(id);
   });
 
   it('asks reception to check the file before anything else in Q-S08-03, as SC-REC-01 does', () => {

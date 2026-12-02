@@ -96,7 +96,7 @@ for (const role of ['reception', 'assistant', 'dentist', 'hygienist'] as Role[])
         await expect(page.getByTestId('case-counter')).toContainText(i === 0 ? 'אחרי הפניה מהרופא' : 'הבטחה לעדכן');
         if (i === 0) {
           await expect(page.getByTestId('patient-line')).toContainText('שלום, הרופא אמר לי לגשת אליכם לקבוע את ההמשך');
-          await expect(page.getByTestId('patient-line-proposed')).toBeVisible(); // the clip still has the earlier line
+          await expect(page.getByTestId('patient-line-proposed')).toHaveCount(0); // the line is recorded in VID-REC-REFERRAL-01
         } else await expect(page.getByTestId('decision')).toContainText('רשימת ההמתנה');
         // The card rises into place; measure once it has settled. Long cases may scroll inside the card, never the page.
         await expect.poll(() => page.evaluate(() => getComputedStyle(document.querySelector('[data-testid="decision"]')!).transform)).toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);

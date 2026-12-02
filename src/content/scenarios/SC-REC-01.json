@@ -8,7 +8,7 @@
   "values": [
     "with-you"
   ],
-  "skill": "המשך טיפול לפי המלצות הרופא",
+  "skill": "סגירת מעגל",
   "scene": "יוסי מגיע לדלפק אחרי שהרופא הפנה אותו לקבוע את המשך הטיפול",
   "question": "איך היית מגיב ליוסי?",
   "situation": [
@@ -23,14 +23,14 @@
           "lines": [
             {
               "at": 0.0,
-              "text": "אחרי הטיפול"
+              "text": "אחרי הטיפול, בדלפק הקבלה"
             },
             {
-              "at": 3.06,
+              "at": 1.33,
               "text": "הרופא הפנה אותו לקבוע את ההמשך"
             },
             {
-              "at": 7.2,
+              "at": 5.9,
               "text": "הוא ניגש אליך"
             }
           ],
@@ -41,8 +41,8 @@
     },
     {
       "kind": "video",
-      "mediaId": "VID-REC-DOCS-01",
-      "label": "יוסי שואל"
+      "mediaId": "VID-REC-REFERRAL-01",
+      "label": "יוסי פונה"
     }
   ],
   "options": [
@@ -61,20 +61,20 @@
               "verdict": "undesirable",
               "headline": {
                 "at": 0.0,
-                "text": "לא מעבירים את האחריות ליוסי"
+                "text": "האחריות עוברת ליוסי"
               },
               "points": [
                 {
-                  "at": 5.9,
-                  "text": "ההמלצות מתועדות בתיק"
+                  "at": 5.19,
+                  "text": "המידע נמצא בתיק"
                 },
                 {
-                  "at": 7.3,
-                  "text": "נכנסים לתיק קודם"
+                  "at": 7.44,
+                  "text": "להציג את המלצות הרופא"
                 },
                 {
-                  "at": 9.44,
-                  "text": "לא משאירים שאלות פתוחות"
+                  "at": 11.46,
+                  "text": "לא להשאיר שאלות פתוחות"
                 }
               ]
             }
@@ -102,20 +102,20 @@
               },
               "points": [
                 {
-                  "at": 5.28,
+                  "at": 0.98,
                   "text": "נכנסים לתיק"
                 },
                 {
-                  "at": 7.24,
+                  "at": 2.21,
                   "text": "מציגים את המלצות הרופא"
                 },
                 {
-                  "at": 9.04,
+                  "at": 4.23,
                   "text": "מתאמים את ההמשך"
                 }
               ],
               "values": {
-                "at": 0.8,
+                "at": 12.91,
                 "names": [
                   "מלווים אותך לאורך הדרך"
                 ]
@@ -145,21 +145,21 @@
             "props": {
               "verdict": "undesirable",
               "headline": {
-                "at": 3.22,
+                "at": 2.6,
                 "text": "האפליקציה לבדה לא מספיקה"
               },
               "points": [
                 {
-                  "at": 6.14,
+                  "at": 4.83,
                   "text": "ההמלצות כבר בתיק"
                 },
                 {
-                  "at": 8.88,
-                  "text": "מסבירים את השלב הבא"
+                  "at": 8.78,
+                  "text": "להסביר את השלב הבא"
                 },
                 {
-                  "at": 10.68,
-                  "text": "מתאמים את ההמשך"
+                  "at": 10.25,
+                  "text": "לתאם את ההמשך"
                 }
               ]
             }
@@ -179,7 +179,7 @@
   "patientLine": {
     "speaker": "יוסי",
     "text": "שלום, הרופא אמר לי לגשת אליכם לקבוע את ההמשך",
-    "proposed": true
+    "proposed": false
   },
   "ask": [
     {
@@ -188,5 +188,5 @@
       "label": "השאלה"
     }
   ],
-  "notes": "Rewritten at the client's request (2.12): after the doctor's referral, instead of Yossi with documents. Until the new media arrive, the earlier recordings and clips still play (VID-REC-DOCS-01, VID-REC-CLOSING-01) and the on-screen lines keep their timings; the new scripts and clips are listed in docs/narration-changes.md. Proposed development content pending SME approval."
+  "notes": "Rewritten after the review of 2.12: Yossi comes to the desk after a referral from the dentist, and the receptionist opens his file and presents the recommendations instead of asking him. The clips VID-REC-REFERRAL-01 and VID-REC-CLOSING-01 follow the new case; its narration was re-recorded on 2.12 (captions script-aligned, docs/narration-changes.md). Proposed development content pending SME approval."
 }

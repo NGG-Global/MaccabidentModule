@@ -8,7 +8,7 @@
   "values": [
     "with-you"
   ],
-  "skill": "עמידה בהבטחה ופרטיות",
+  "skill": "עמידה בהבטחות",
   "scene": "לפני שבוע יוסי ביקש תור מוקדם יותר. רשמת אותו לרשימת ההמתנה והבטחת לעדכן אותו אם יתפנה תור. היום התפנה תור מתאים",
   "question": "מה נכון לעשות עכשיו?",
   "situation": [
@@ -23,15 +23,15 @@
           "lines": [
             {
               "at": 0.0,
-              "text": "לפני שבוע ביקש תור מוקדם יותר"
+              "text": "לפני שבוע: בקשה לתור מוקדם יותר"
             },
             {
-              "at": 3.34,
+              "at": 4.95,
               "text": "הבטחת לעדכן אם יתפנה תור"
             },
             {
-              "at": 6.88,
-              "text": "היום התפנה תור שמתאים לו"
+              "at": 7.98,
+              "text": "היום התפנה תור מתאים"
             }
           ]
         }
@@ -54,17 +54,17 @@
             "props": {
               "verdict": "undesirable",
               "headline": {
-                "at": 4.06,
+                "at": 0.0,
                 "text": "הבטחנו לעדכן"
               },
               "points": [
                 {
-                  "at": 8.14,
-                  "text": "האחריות להמשך היא שלנו"
+                  "at": 1.65,
+                  "text": "האחריות שלנו"
                 },
                 {
-                  "at": 10.34,
-                  "text": "הבטחה שלא מתקיימת פוגעת באמון"
+                  "at": 4.76,
+                  "text": "לקיים את ההבטחה"
                 }
               ]
             }
@@ -92,22 +92,28 @@
               },
               "points": [
                 {
-                  "at": 0.62,
-                  "text": "מקיימים את ההבטחה"
+                  "at": 0.71,
+                  "text": "מקיימים את מה שהבטחנו"
                 },
                 {
-                  "at": 6.02,
-                  "text": "יוצרים קשר בערוץ המאושר"
+                  "at": 2.6,
+                  "text": "ערוץ מאושר"
                 },
                 {
-                  "at": 8.28,
+                  "at": 4.76,
                   "text": "מציעים את התור"
                 },
                 {
-                  "at": 10.48,
+                  "at": 5.89,
                   "text": "מתעדים את העדכון"
                 }
-              ]
+              ],
+              "values": {
+                "at": 0.71,
+                "names": [
+                  "מלווים אותך לאורך הדרך"
+                ]
+              }
             }
           },
           "label": "משוב"
@@ -128,24 +134,20 @@
             "props": {
               "verdict": "undesirable",
               "headline": {
-                "at": 2.86,
-                "text": "קודם שואלים את יוסי"
+                "at": 0.0,
+                "text": "פרטיות המטופל קודמת"
               },
               "points": [
                 {
-                  "at": 5.72,
-                  "text": "לא משבצים בלי לשאול"
+                  "at": 1.68,
+                  "text": "לא לשבץ בלי לשאול"
                 },
                 {
-                  "at": 7.92,
-                  "text": "שומרים על הפרטיות"
+                  "at": 9.4,
+                  "text": "ערוץ מאושר בלבד"
                 },
                 {
-                  "at": 11.36,
-                  "text": "מציעים בערוץ המאושר"
-                },
-                {
-                  "at": 12.6,
+                  "at": 11.51,
                   "text": "מחכים לתשובה שלו"
                 }
               ]
@@ -164,5 +166,5 @@
   ],
   "approvalStatus": "DRAFT",
   "critical": true,
-  "notes": "Rewritten at the client's request (2.12): a promise to update from the waiting list, instead of the follow-up task list. Until the new recordings arrive, the earlier ones still play and the on-screen lines keep their timings; the new scripts are listed in docs/narration-changes.md. Proposed development content pending SME approval."
+  "notes": "Rewritten after the review of 2.12: the follow-up case is now about keeping a specific promise (the waiting list) instead of the follow-up task list. Its narration was re-recorded on 2.12 (captions script-aligned, docs/narration-changes.md). Proposed development content pending SME approval."
 }
