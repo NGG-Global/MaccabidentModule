@@ -2,7 +2,7 @@
   "screenId": "S06",
   "chapter": "תרחישי תפקיד",
   "title": "תרחישים מהעבודה שלך",
-  "eyebrow": "פרק 5",
+  "eyebrow": "פרק 4",
   "targetMinutes": 8,
   "learningObjective": "לבחור תגובה שירותית מקצועית במצבים מהתפקיד, בגבולות האחריות של התפקיד",
   "onScreenText": [],
@@ -15,7 +15,7 @@
         "visual": {
           "id": "chapter",
           "props": {
-            "number": "05",
+            "number": "04",
             "title": "תרחישים מהשטח",
             "subtitle": "מצבים מתוך התפקיד שבחרת"
           }
@@ -27,6 +27,7 @@
   "interactionType": "scenario",
   "scenarioIds": {
     "reception": [
+      "SC-COM-01",
       "SC-REC-01",
       "SC-REC-02"
     ],
@@ -35,7 +36,6 @@
       "SC-AST-02"
     ],
     "clinician": [
-      "SC-CLN-01",
       "SC-CLN-02"
     ]
   },

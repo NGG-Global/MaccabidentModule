@@ -2,7 +2,7 @@
   "scenarioId": "SC-REC-02",
   "title": "הבטחה לעדכן",
   "track": "reception",
-  "caseLabel": "מקרה 2",
+  "caseLabel": "מקרה 3",
   "place": "רשימת ההמתנה",
   "touchpoint": "מעקב, בקרה וקשר",
   "values": [
@@ -18,7 +18,7 @@
       "visual": {
         "id": "scenarioIntro",
         "props": {
-          "caseLabel": "מקרה 2",
+          "caseLabel": "מקרה 3",
           "place": "רשימת ההמתנה",
           "lines": [
             {

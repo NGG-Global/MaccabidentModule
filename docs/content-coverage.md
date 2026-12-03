@@ -12,11 +12,11 @@ All learner-facing content is DRAFT until Maccabident approves it. This report s
 |---|---|---|---|---|
 | S00 Opening | — | Supplied | Narration; V01 arrival video | Kinetic on-screen lines (condensed from the narration) |
 | S01 Role | — | Supplied | Narration; three roles (01), now offered as four: dentists and hygienists are chosen separately | — |
-| S02 Two experiences | Identify how service behaviour changes the experience | Supplied | Narration; V02A and V02B; question wording (stakeholder brief) | Written feedback for each answer |
+| S02 Two experiences (reception) | Identify how service behaviour changes the experience | Supplied | Narration; V02A and V02B; question wording (stakeholder brief) | Written feedback for each answer |
+| S10–S12 Two experiences (assistant, dentist, hygienist) | As S02 | **Not supplied** for "Meet Yossi" (scripts in `docs/narration-changes.md`); the question and explanation reuse S02 | The clips (3.12) | Intro lines, the three questions and their feedback (`proposed`) |
 | S03 Values | 1. Identify the three values and link behaviours to them | Supplied | Narration; values and sub-values (01, p. 8); exercise items (stakeholder brief) | Written feedback for each item |
 | S04 Journey | 2. Order and identify the five touchpoints | Supplied (stations 3 and 5 re-recorded 2026-11-30) | Narration; touchpoints and behaviours (01, pp. 9–15) | Short key points condensed from the narration |
-| S05 Shared scenario | 3. Choose a fitting response, with empathy, initiative and expectation setting | **Supplied** (situation, question, three feedbacks) | Scenario SC-COM-01 (03); answer-specific feedback narration; V03 (cropped), V04B | — (answer wording is from the 03 scenario bank) |
-| S06 Role scenarios | 3 and 4 (handover, explanation, follow-up) | **Supplied** for all six cases | Scenarios SC-REC-01/02, SC-AST-01/02, SC-CLN-01/02 (03); feedback narration; V06, V07, V10 | Answer wording where 03 gives only an outline, worded to match each feedback recording; Yossi's question in SC-REC-01 and SC-CLN-01 |
+| S06 Role cases | 3 and 4 (handover, explanation, follow-up) | **Supplied** for all six cases | Scenarios SC-COM-01 (now the first reception case), SC-REC-01/02, SC-AST-01/02, SC-CLN-02 (03); SC-CLN-01 became the dentist's opening scene (S11) and is archived; feedback narration; V06, V07, V10 | Answer wording where 03 gives only an outline, worded to match each feedback recording; Yossi's question in SC-REC-01 and SC-CLN-01 |
 | S08 Assessment | All objectives, new situations | **Not supplied** (questions and results) | Structure: 5 decisions, 2 shared + 3 role, 20 points each, pass at 80 (02, a development target) | **All 11 questions** (2 shared + 3 per role), each grounded in a behaviour from 01 with its source pages, and marked `proposed: true` |
 | S09 Conclusion | — | **Not supplied** | Three values (01); V04 farewell video | On-screen wording of the closing sequence |
 
@@ -25,7 +25,7 @@ All learner-facing content is DRAFT until Maccabident approves it. This report s
 | Requirement (03) | Reception | Assistants | Clinicians |
 |---|---|---|---|
 | Receiving / opening | S04; S08 Q-S08-04 | S04; S08 Q-S08-06 | S04; S08 Q-S08-10 |
-| Empathy or personal adaptation | S05 | S05, SC-AST-01, Q-S08-07 | S05, SC-CLN-01 |
+| Empathy or personal adaptation | SC-COM-01, S02 | S10, SC-AST-01, Q-S08-07 | S11 (dentists), S12 (hygienists) |
 | Closing the loop | SC-REC-01 (after the doctor's referral), Q-S08-03, Q-S08-05 | S04 | SC-CLN-02 |
 | Follow-up / continuity | SC-REC-02 (keeping a promise to update from the waiting list) | Q-S08-08 | S04 (station 5) |
 | Privacy or expectation setting | SC-REC-02, Q-S08-01, Q-S08-03 | Q-S08-01, SC-AST-02 | Q-S08-01, Q-S08-11 |

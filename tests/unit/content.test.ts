@@ -18,15 +18,39 @@ const problemsOf = (run: () => unknown): string[] => {
 };
 
 describe('shipped content', () => {
-  it('passes validation and runs S00–S09 for every role', () => {
-    // S07 ("איך אנחנו לומדים ומשתפרים") was removed after the 24.11 feedback meeting; ids stay stable, so the path skips it.
-    expect(Object.keys(content.screens).sort()).toEqual(['S00', 'S01', 'S02', 'S03', 'S04', 'S05', 'S06', 'S08', 'S09']);
-    for (const role of ROLES) expect(resolvePath(content.course, role)).toEqual(['S00', 'S01', 'S02', 'S03', 'S04', 'S05', 'S06', 'S08', 'S09']);
+  it('passes validation, opens each role with its own two-version scene, then the shared core, the role cases and the assessment', () => {
+    // S07 was removed on 24.11 and S05 on 3.12; ids stay stable, so the paths skip them.
+    expect(Object.keys(content.screens).sort()).toEqual(['S00', 'S01', 'S02', 'S03', 'S04', 'S06', 'S08', 'S09', 'S10', 'S11', 'S12']);
+    const opening = { reception: 'S02', assistant: 'S10', dentist: 'S11', hygienist: 'S12' } as const;
+    for (const role of ROLES) expect(resolvePath(content.course, role), role).toEqual(['S00', 'S01', opening[role], 'S03', 'S04', 'S06', 'S08', 'S09']);
+  });
+
+  it('gives each opening scene two versions, the worse one first, and a question of its own', () => {
+    const scenes: Record<string, [string | null, string, string, string]> = {
+      S02: [null, 'VID-COMPARE-A-01', 'VID-COMPARE-B-01', 'Q-S02-01'],
+      S10: [null, 'VID-AST-COMPARE-A-01', 'VID-AST-COMPARE-B-01', 'Q-S10-01'],
+      S11: ['VID-CLN-QUESTION-01', 'VID-DEN-COMPARE-A-01', 'VID-CLN-EXPLAIN-01', 'Q-S11-01'],
+      S12: ['VID-AST-ANXIETY-01', 'VID-HYG-COMPARE-A-01', 'VID-HYG-COMPARE-B-01', 'Q-S12-01'],
+    };
+    for (const [id, [trigger, a, b, questionId]] of Object.entries(scenes)) {
+      const screen = content.screens[id]!;
+      const interaction = screen.interaction;
+      if (interaction?.type !== 'compare') throw new Error(`${id} must be a comparison`);
+      expect(interaction.versions.map((v) => [v.label, v.mediaId]), id).toEqual([['גרסה א', a], ['גרסה ב', b]]);
+      expect(interaction.questionId, id).toBe(questionId);
+      const videos = screen.sequences.enter!.filter((beat) => beat.kind === 'video').map((beat) => (beat.kind === 'video' ? beat.mediaId : ''));
+      expect(videos, id).toEqual(trigger ? [trigger, a, b] : [a, b]);
+      // The question is asked aloud right after the second version; the explanation is shared.
+      const enter = screen.sequences.enter!;
+      expect(enter.at(-1), id).toMatchObject({ kind: 'narration', audioId: 'AUDIO-S02-02' });
+      expect(screen.sequences.feedback, id).toEqual(content.screens.S02!.sequences.feedback);
+      expect(content.questions[questionId]!.options.filter((o) => o.correct).map((o) => o.id), id).toEqual(['A']);
+    }
   });
 
   it('gives every narration and video used in S00–S06 a measured duration and captions', () => {
     const beats = [
-      ...['S00', 'S01', 'S02', 'S03', 'S04'].flatMap((id) => Object.values(content.screens[id]!.sequences).flat()),
+      ...['S00', 'S01', 'S02', 'S10', 'S11', 'S12', 'S03', 'S04'].flatMap((id) => Object.values(content.screens[id]!.sequences).flat()),
       ...Object.values(content.scenarios).flatMap((s) => [...s.situation, ...(s.ask ?? []), ...s.options.flatMap((o) => o.feedbackBeats)]),
     ];
     for (const beat of beats) {
@@ -40,7 +64,8 @@ describe('shipped content', () => {
 
   it('gives each scenario answer its own feedback recording, matching the answer id', () => {
     for (const s of Object.values(content.scenarios)) {
-      const prefix = s.track === 'common' ? 'AUDIO-S05' : `AUDIO-S06-${{ reception: 'REC', assistant: 'AST', clinician: 'CLN', hygienist: 'HYG' }[s.track]}${s.scenarioId.at(-1)}`;
+      // The delay case kept the recordings it had as the shared chapter S05.
+      const prefix = s.scenarioId === 'SC-COM-01' ? 'AUDIO-S05' : `AUDIO-S06-${s.scenarioId.slice(3, 6)}${s.scenarioId.at(-1)}`;
       for (const o of s.options) {
         const first = o.feedbackBeats[0]!;
         expect(first.kind === 'narration' && first.audioId, `${s.scenarioId} ${o.id}`).toBe(`${prefix}-FB-${o.id}`);
@@ -50,12 +75,18 @@ describe('shipped content', () => {
     }
   });
 
-  it('shows each role the two S06 scenarios of its scenario track', () => {
-    for (const role of content.roles) {
-      const ids = scenarioIdsFor(content.screens.S06!, role);
-      expect(ids, role.id).toHaveLength(2);
-      expect(ids.every((id) => content.scenarios[id]!.track === role.scenarioTrack), role.id).toBe(true);
-    }
+  it('shows each role the S06 cases of its scenario track', () => {
+    const cases = Object.fromEntries(content.roles.map((role) => [role.id, scenarioIdsFor(content.screens.S06!, role)]));
+    expect(cases).toEqual({
+      reception: ['SC-COM-01', 'SC-REC-01', 'SC-REC-02'],
+      assistant: ['SC-AST-01', 'SC-AST-02'],
+      // SC-CLN-01 became the dentist's opening scene (S11) and is archived.
+      dentist: ['SC-CLN-02'],
+      hygienist: ['SC-CLN-02'],
+    });
+    for (const role of content.roles) for (const id of cases[role.id]!) expect(content.scenarios[id]!.track, id).toBe(role.scenarioTrack);
+    expect(content.scenarios['SC-CLN-01']).toBeUndefined();
+    expect(content.scenarios['SC-COM-01']!.caseLabel).toBe('מקרה 1');
   });
 
   it('offers four roles; dentists and hygienists use the clinician scenarios and questions for now', () => {
@@ -67,7 +98,7 @@ describe('shipped content', () => {
     ]);
     expect(content.roles.map((r) => r.id)).toEqual([...ROLES]);
     for (const id of ['dentist', 'hygienist'] as const)
-      expect(scenarioIdsFor(content.screens.S06!, roleInfoOf(content.roles, id)), id).toEqual(['SC-CLN-01', 'SC-CLN-02']);
+      expect(scenarioIdsFor(content.screens.S06!, roleInfoOf(content.roles, id)), id).toEqual(['SC-CLN-02']);
   });
 
   it('names S08–S09 narration as not supplied rather than inventing it', () => {
@@ -97,11 +128,13 @@ describe('shipped content', () => {
     expect(point.at).toBe(cue.start);
   });
 
-  it('numbers the assessment as chapter 6 now that S07 is gone', () => {
-    const s08 = content.screens.S08!;
-    expect(s08.eyebrow).toBe('פרק 6');
-    const card = s08.sequences.enter?.[0];
-    expect(card?.kind === 'composition' && card.visual.props.number).toBe('06');
+  it('numbers the role cases as chapter 4 and the assessment as chapter 5 now that S05 and S07 are gone', () => {
+    for (const [id, eyebrow, number] of [['S06', 'פרק 4', '04'], ['S08', 'פרק 5', '05']] as const) {
+      const screen = content.screens[id]!;
+      expect(screen.eyebrow, id).toBe(eyebrow);
+      const card = screen.sequences.enter?.[0];
+      expect(card?.kind === 'composition' && card.visual.props.number, id).toBe(number);
+    }
   });
 
   it('has every ready file in public/media and every archived file in archive/media', () => {

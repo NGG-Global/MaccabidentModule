@@ -2,19 +2,20 @@ import { expect, test, type Page } from '@playwright/test';
 import { collectEvents, DONE_S04, expectFitsWindow, expectNoBrokenLayout, finishBeat, finishSequence, footerForward, forward, heading, next, seedProgress, stageStatus, waitForStage } from './helpers';
 
 /**
- * S05–S09 in a real browser, for each role, on desktop and at 360px: the
- * scenarios with answer-specific narrated feedback, the scored assessment with review and retry, and the conclusion.
+ * S06–S09 in a real browser, for each role, on desktop and at 360px: the role's
+ * cases with answer-specific narrated feedback, the scored assessment with review and retry, and the conclusion.
  */
 
 type Role = 'reception' | 'assistant' | 'dentist' | 'hygienist';
 // Dentists and hygienists share the clinician scenarios and questions for now (src/content/roles.json).
 const CASES: Record<Role, string[]> = {
-  reception: ['SC-REC-01', 'SC-REC-02'],
+  reception: ['SC-COM-01', 'SC-REC-01', 'SC-REC-02'],
   assistant: ['SC-AST-01', 'SC-AST-02'],
-  dentist: ['SC-CLN-01', 'SC-CLN-02'],
-  hygienist: ['SC-CLN-01', 'SC-CLN-02'],
+  dentist: ['SC-CLN-02'],
+  hygienist: ['SC-CLN-02'],
 };
-const PREFIX: Record<Role, string> = { reception: 'AUDIO-S06-REC', assistant: 'AUDIO-S06-AST', dentist: 'AUDIO-S06-CLN', hygienist: 'AUDIO-S06-CLN' };
+/** The feedback recording of an answer. The delay case kept the recordings it had as the shared chapter S05. */
+const feedbackAudio = (id: string, option: string) => (id === 'SC-COM-01' ? `AUDIO-S05-FB-${option}` : `AUDIO-S06-${id.slice(3, 6)}${id.at(-1)}-FB-${option}`);
 
 /** Answer the open decision with `optionId` and wait until that answer's own feedback narration plays. */
 async function answer(page: Page, scenarioId: string, optionId: string, audioId: string, events: ReturnType<typeof collectEvents>) {
@@ -55,62 +56,59 @@ async function takeAssessment(page: Page, wrong: number[]) {
 }
 
 for (const role of ['reception', 'assistant', 'dentist', 'hygienist'] as Role[]) {
-  test(`${role}: S05 to S09 with answer-specific feedback, assessment and completion`, async ({ page }) => {
+  test(`${role}: S06 to S09 with answer-specific feedback, assessment and completion`, async ({ page }) => {
     test.setTimeout(150_000);
     const events = collectEvents(page);
     const failed: string[] = [];
     page.on('response', (r) => r.status() >= 400 && failed.push(`${r.status()} ${r.url()}`));
-    await seedProgress(page, { role, currentScreenId: 'S05', ...DONE_S04 });
+    await seedProgress(page, { role, currentScreenId: 'S06', ...DONE_S04 });
 
-    // S05 — the shared delay scenario: situation (narration, then Yossi's complaint on video), decision, feedback.
-    await expect(heading(page, 'תרחיש: עיכוב בתור')).toBeVisible();
-    await page.getByTestId('stage-play').click();
-    // Chapter card (may end by itself), then the situation narration, then the video.
-    await waitForStage(page, (s) => s.key === 'situation:SC-COM-01' && s.index >= 1);
-    if ((await stageStatus(page))?.beat !== 'video') {
-      await waitForStage(page, (s) => s.beat === 'narration');
-      await finishBeat(page);
-    }
-    await waitForStage(page, (s) => s.key === 'situation:SC-COM-01' && s.beat === 'video' && s.status === 'playing');
-    expect(await page.locator('video').count(), 'one video only').toBe(1);
-    await finishBeat(page);
-    await expect(page.getByTestId('decision')).toBeVisible(); // opens as the question is asked
-    await expect(page.getByTestId('decision').locator('[data-mark="correct"]')).toHaveCount(0); // nothing revealed before answering
-    await expectFitsWindow(page, 'S05 decision');
-    await answer(page, 'SC-COM-01', 'C', 'AUDIO-S05-FB-C', events);
-    await page.getByTestId('try-again').click();
-    await answer(page, 'SC-COM-01', 'B', 'AUDIO-S05-FB-B', events);
-    await finishBeat(page);
-    await waitForStage(page, (s) => s.beat === 'video' && s.status === 'playing'); // the consequence clip follows the preferred answer
-    await expectFitsWindow(page, 'S05 feedback');
-    await footerForward(page).click();
-
-    // S06 — only this role's two cases.
+    // S06 — only this role's cases; reception opens with the delay in the waiting room.
     await expect(heading(page, 'תרחישים מהעבודה שלך')).toBeVisible();
-    for (const [i, id] of CASES[role].entries()) {
+    const cases = CASES[role];
+    for (const [i, id] of cases.entries()) {
       await expect(page.getByTestId('scenario')).toHaveAttribute('data-scenario-id', id);
-      await expect(page.getByTestId('case-counter')).toContainText(`מקרה ${i + 1} מתוך 2`);
-      await toDecision(page);
-      if (role === 'reception') {
+      if (cases.length > 1) await expect(page.getByTestId('case-counter')).toContainText(`מקרה ${i + 1} מתוך ${cases.length}`);
+      else await expect(page.getByTestId('case-counter')).toHaveCount(0);
+      // After a refresh nothing plays until the learner presses play.
+      if (i === 0 && id !== 'SC-COM-01') await page.getByTestId('stage-play').click();
+      if (id === 'SC-COM-01') {
+        // Situation: narration, then Yossi's complaint on video; the decision opens as the question is asked.
+        await page.getByTestId('stage-play').click();
+        await waitForStage(page, (s) => s.key === 'situation:SC-COM-01' && s.index >= 1);
+        if ((await stageStatus(page))?.beat !== 'video') {
+          await waitForStage(page, (s) => s.beat === 'narration');
+          await finishBeat(page);
+        }
+        await waitForStage(page, (s) => s.key === 'situation:SC-COM-01' && s.beat === 'video' && s.status === 'playing');
+        expect(await page.locator('video').count(), 'one video only').toBe(1);
+        await finishBeat(page);
+        await expect(page.getByTestId('decision')).toBeVisible();
+        await expect(page.getByTestId('decision').locator('[data-mark="correct"]')).toHaveCount(0); // nothing revealed before answering
+      } else await toDecision(page);
+      if (role === 'reception' && id !== 'SC-COM-01') {
         // The two cases rewritten on 2.12: a referral from the doctor, and a promise to update from the waiting list.
-        await expect(page.getByTestId('case-counter')).toContainText(i === 0 ? 'אחרי הפניה מהרופא' : 'הבטחה לעדכן');
-        if (i === 0) {
+        await expect(page.getByTestId('case-counter')).toContainText(id === 'SC-REC-01' ? 'אחרי הפניה מהרופא' : 'הבטחה לעדכן');
+        if (id === 'SC-REC-01') {
           await expect(page.getByTestId('patient-line')).toContainText('שלום, הרופא אמר לי לגשת אליכם לקבוע את ההמשך');
           await expect(page.getByTestId('patient-line-proposed')).toHaveCount(0); // the line is recorded in VID-REC-REFERRAL-01
         } else await expect(page.getByTestId('decision')).toContainText('רשימת ההמתנה');
-        // The card rises into place; measure once it has settled. Long cases may scroll inside the card, never the page.
-        await expect.poll(() => page.evaluate(() => getComputedStyle(document.querySelector('[data-testid="decision"]')!).transform)).toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
-        await expectFitsWindow(page, `S06 ${id} decision`);
       }
+      // The card rises into place; measure once it has settled. Long cases may scroll inside the card, never the page.
+      await expect.poll(() => page.evaluate(() => getComputedStyle(document.querySelector('[data-testid="decision"]')!).transform)).toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
+      await expectFitsWindow(page, `S06 ${id} decision`);
       const wrong = i === 0 ? 'A' : 'C';
-      await answer(page, id, wrong, `${PREFIX[role]}${i + 1}-FB-${wrong}`, events);
+      await answer(page, id, wrong, feedbackAudio(id, wrong), events);
       await page.getByTestId('try-again').click();
-      await answer(page, id, 'B', `${PREFIX[role]}${i + 1}-FB-B`, events);
+      await answer(page, id, 'B', feedbackAudio(id, 'B'), events);
+      if (id === 'SC-COM-01') {
+        await finishBeat(page);
+        await waitForStage(page, (s) => s.beat === 'video' && s.status === 'playing'); // the consequence clip follows the preferred answer
+      }
       if (i === 0) await expectFitsWindow(page, 'S06 feedback');
       await footerForward(page).click();
     }
 
-    // S07 ("איך אנחנו לומדים ומשתפרים") was removed: S06 leads straight to the assessment.
     // S08 — fail first (3 of 5 = 60), review, retry and pass (4 of 5 = 80, the threshold).
     await expect(heading(page, 'האתגר המסכם')).toBeVisible();
     await takeAssessment(page, [0, 3]);
@@ -156,7 +154,7 @@ test('the end screen does not report completion without a passed assessment, and
     criticalMisses: ['Q-S08-01'],
     completedAt: '2026-11-24T09:00:00.000Z',
   };
-  await seedProgress(page, { role: 'dentist', currentScreenId: 'S09', ...DONE_S04, completed: [...DONE_S04.completed, 'S05', 'S06', 'S08'], answers: { ...DONE_S04.answers, 'SC-COM-01': ['B'], 'SC-CLN-01': ['B'], 'SC-CLN-02': ['B'] }, attempts: [failedAttempt] });
+  await seedProgress(page, { role: 'dentist', currentScreenId: 'S09', ...DONE_S04, completed: [...DONE_S04.completed, 'S06', 'S08'], answers: { ...DONE_S04.answers, 'SC-CLN-02': ['B'] }, attempts: [failedAttempt] });
   await expect(page.getByTestId('completion-status')).toHaveAttribute('data-complete', 'false');
   await page.getByTestId('back-to-assessment').click();
   await expect(heading(page, 'האתגר המסכם')).toBeVisible();
@@ -165,10 +163,10 @@ test('the end screen does not report completion without a passed assessment, and
 
 test('progress saved with the earlier role "clinician" resumes as a dentist, on the same cases', async ({ page }) => {
   const { events } = collectEvents(page);
-  await seedProgress(page, { role: 'clinician', currentScreenId: 'S06', ...DONE_S04, completed: [...DONE_S04.completed, 'S05'], answers: { ...DONE_S04.answers, 'SC-COM-01': ['B'], 'SC-CLN-01': ['B'] } });
+  await seedProgress(page, { role: 'clinician', currentScreenId: 'S06', ...DONE_S04 });
   await expect(heading(page, 'תרחישים מהעבודה שלך')).toBeVisible();
   await expect(page.getByTestId('resume-notice')).toBeVisible();
-  await expect(page.getByTestId('scenario')).toHaveAttribute('data-scenario-id', 'SC-CLN-02'); // the answered case stays answered
+  await expect(page.getByTestId('scenario')).toHaveAttribute('data-scenario-id', 'SC-CLN-02'); // the dentist's case
   // seedProgress opens the cover first (no role yet); the resumed screen is reported with the current role.
   await expect.poll(() => events.find((e) => e.eventName === 'screen_viewed' && e.screenId === 'S06')?.role).toBe('dentist');
   expect(events.some((e) => e.role === 'clinician')).toBe(false);
@@ -180,24 +178,24 @@ test('progress saved with the earlier role "clinician" resumes as a dentist, on 
 });
 
 test('progress inside S06 survives a refresh: answered cases stay answered', async ({ page }) => {
-  await seedProgress(page, { role: 'assistant', currentScreenId: 'S06', ...DONE_S04, completed: [...DONE_S04.completed, 'S05'], answers: { ...DONE_S04.answers, 'SC-COM-01': ['B'], 'SC-AST-01': ['A', 'B'] } });
+  await seedProgress(page, { role: 'assistant', currentScreenId: 'S06', ...DONE_S04, answers: { ...DONE_S04.answers, 'SC-AST-01': ['A', 'B'] } });
   await expect(page.getByTestId('scenario')).toHaveAttribute('data-scenario-id', 'SC-AST-02');
   await expect(page.getByTestId('case-counter')).toContainText('מקרה 2 מתוך 2');
   expect((await stageStatus(page))?.status).toBe('ready'); // nothing plays after a refresh until the learner presses play
 });
 
-/** A screen is not empty: it has its heading and real content, and the header shows the nine chapters. */
+/** A screen is not empty: it has its heading and real content, and the header shows the eight chapters. */
 async function expectFilledScreen(page: Page, title: string) {
   await expect(page.locator('#main h1').first()).toHaveText(title);
   const text = (await page.locator('#main').innerText()).replace(/\s+/g, ' ').trim();
   expect(text.length, `${title}: the screen has content`).toBeGreaterThan(60);
   await expect(page.getByTestId('stage-empty')).toHaveCount(0);
-  // Wide screens list the chapters; phones show "פרק X מתוך 9".
-  if ((page.viewportSize()?.width ?? 0) >= 768) await expect(page.getByRole('navigation', { name: 'התקדמות בפרקים' }).getByRole('listitem')).toHaveCount(9);
-  else await expect(page.getByTestId('progress-label')).toContainText('מתוך 9');
+  // Wide screens list the chapters; phones show "פרק X מתוך 8".
+  if ((page.viewportSize()?.width ?? 0) >= 768) await expect(page.getByRole('navigation', { name: 'התקדמות בפרקים' }).getByRole('listitem')).toHaveCount(8);
+  else await expect(page.getByTestId('progress-label')).toContainText('מתוך 8');
 }
 
-test('the whole course in one run, S00 to S09: nine chapters, no S07, assessment scored, no errors', async ({ page }) => {
+test('the whole course in one run, S00 to S09: eight chapters, no S05 or S07, assessment scored, no errors', async ({ page }) => {
   test.setTimeout(240_000);
   const events = collectEvents(page);
   const problems: string[] = [];
@@ -223,9 +221,9 @@ test('the whole course in one run, S00 to S09: nine chapters, no S07, assessment
   await page.getByText('סייע/ת', { exact: true }).click();
   await next(page).click();
 
-  await seen('שתי חוויות של אותו מטופל');
+  await seen('שתי חוויות של אותו מטופל'); // the assistant's scene: Yossi asks for a tissue
   await forward(page, 'לשאלה').click();
-  await page.getByText('יחס אישי, הכוונה ברורה').click();
+  await page.getByText('מגישה ליוסי את הטישו').click();
   await page.getByRole('button', { name: 'בדיקה' }).click();
   await forward(page, 'להסבר').click();
   await next(page).click();
@@ -246,12 +244,6 @@ test('the whole course in one run, S00 to S09: nine chapters, no S07, assessment
   await forward(page, 'לסיכום הפרק').click();
   await next(page).click();
 
-  await seen('תרחיש: עיכוב בתור');
-  await toDecision(page);
-  await page.getByTestId('decision').locator('[data-option="B"]').click();
-  await page.getByRole('button', { name: 'בדיקה' }).click();
-  await footerForward(page).click();
-
   await seen('תרחישים מהעבודה שלך');
   for (const id of CASES.assistant) {
     await expect(page.getByTestId('scenario')).toHaveAttribute('data-scenario-id', id);
@@ -261,10 +253,10 @@ test('the whole course in one run, S00 to S09: nine chapters, no S07, assessment
     await footerForward(page).click();
   }
 
-  // Straight from the role scenarios to the assessment: the removed chapter does not appear.
+  // Straight from the role scenarios to the assessment: the removed chapters do not appear.
   await seen('האתגר המסכם');
   await expect(page.locator('#main')).not.toContainText('איך אנחנו לומדים ומשתפרים');
-  await expect(page.locator('#main')).toContainText('פרק 6');
+  await expect(page.locator('#main')).toContainText('פרק 5');
   await takeAssessment(page, []);
   await expect(page.getByTestId('assessment-score')).toHaveAttribute('data-passed', 'true');
   await expect(page.getByTestId('assessment-score')).toContainText('100');
@@ -275,8 +267,9 @@ test('the whole course in one run, S00 to S09: nine chapters, no S07, assessment
   await expect(page.getByTestId('final-score')).toHaveText('100');
   await expectNoBrokenLayout(page);
 
-  expect(titles).toHaveLength(9);
-  expect(events.names().filter((n) => n === 'screen_viewed')).toHaveLength(9);
+  expect(titles).toHaveLength(8);
+  expect(events.names().filter((n) => n === 'screen_viewed')).toHaveLength(8);
+  expect(events.events.some((e) => e.screenId === 'S05'), 'no event from the removed shared chapter').toBe(false);
   expect(events.events.some((e) => e.screenId === 'S07'), 'no event from the removed screen').toBe(false);
   expect(events.names().filter((n) => n === 'course_completed')).toHaveLength(1);
   expect(events.dropped).toEqual([]);
