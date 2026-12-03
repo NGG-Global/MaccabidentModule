@@ -40,8 +40,9 @@ describe('shipped content', () => {
       expect(interaction.questionId, id).toBe(questionId);
       const videos = screen.sequences.enter!.filter((beat) => beat.kind === 'video').map((beat) => (beat.kind === 'video' ? beat.mediaId : ''));
       expect(videos, id).toEqual(trigger ? [trigger, a, b] : [a, b]);
-      // The question is asked aloud right after the second version; the explanation is shared.
+      // Each scene introduces Yossi with its own narration; the question is asked aloud right after the second version; the explanation is shared.
       const enter = screen.sequences.enter!;
+      expect(enter[1], id).toMatchObject({ kind: 'narration', audioId: id === 'S02' ? 'AUDIO-S02-01' : `AUDIO-${id}-01`, visual: { id: 'meetYossi' } });
       expect(enter.at(-1), id).toMatchObject({ kind: 'narration', audioId: 'AUDIO-S02-02' });
       expect(screen.sequences.feedback, id).toEqual(content.screens.S02!.sequences.feedback);
       expect(content.questions[questionId]!.options.filter((o) => o.correct).map((o) => o.id), id).toEqual(['A']);

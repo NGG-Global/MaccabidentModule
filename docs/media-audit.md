@@ -37,6 +37,9 @@ Generated from `src/content/media-manifest.json` and `src/content/captions.json`
 | `AUDIO-S02-01` | S02 | ready | 16.771 | S02_01_Introduction.mp3 |  |
 | `AUDIO-S02-02` | S02 | ready | 9.091 | S02_02_Comparison_Question.mp3 |  |
 | `AUDIO-S02-03` | S02 | ready | 20.349 | S02_03_Comparison_Feedback.mp3 |  |
+| `AUDIO-S10-01` | S10 | ready | 15.961 | ElevenLabs_2026-12-03T11_27_30________gen_s0_sim75_v4.mp3 | "Meet Yossi" for the assistant. Checked word for word by speech-to-text (item 15). |
+| `AUDIO-S11-01` | S11 | ready | 15.151 | ElevenLabs_2026-12-03T11_27_52________gen_s0_sim75_v4.mp3 | "Meet Yossi" for the dentist. Checked word for word by speech-to-text (item 15). |
+| `AUDIO-S12-01` | S12 | ready | 16.274 | ElevenLabs_2026-12-03T11_28_14________gen_s0_sim75_v4.mp3 | "Meet Yossi" for the hygienist. Checked word for word by speech-to-text (item 15). |
 | `AUDIO-S03-01` | S03 | ready | 17.554 | ElevenLabs_2026-11-30T21_04_25________gen_s0_sim75_v4.mp3 | Re-recorded 2026-11-30: "בא לידי ביטוי". |
 | `AUDIO-S03-02` | S03 | ready | 32.758 | ElevenLabs_2026-11-30T21_05_23________gen_s0_sim75_v4.mp3 | Re-recorded 2026-11-30: new definition, including "חמלה". |
 | `AUDIO-S03-03` | S03 | ready | 33.306 | S03_03_Going_Extra_Mile.mp3 |  |
@@ -78,3 +81,4 @@ The logo (`LOGO-MACCABIDENT-01.png`) was supplied directly. Interface colours ar
 12. **Regenerated clips (2026-11-25).** V02A, V02B, V03, V05, V10 and the farewell clip (VID-SERVICE-01) were replaced by regenerated versions with the same dialogue. V05 returned from the archive to SC-AST-01; its poster came back with it, and the old still `STILL-CORRIDOR-01.jpg` stays archived.
 13. **Re-recorded narration and new clips (2026-12-02, review of 2.12).** Fifteen recordings and two clips (`VID-REC-REFERRAL-01`, `VID-REC-CLOSING-01`) were added. Speech-to-text was not available in that session: the recordings were identified by comparing their sound with the ones they replace and by delivery order, the clips by visual review. Their captions are `script-aligned` and still need a word-for-word check (`docs/narration-changes.md`).
 14. **Opening scenes by role (2026-12-03).** Five clips added for the opening scenes of the assistant, the dentist and the hygienist (S10–S12). Their dialogue was checked by local speech-to-text (a Hebrew Whisper model) and their captions are that transcription. `VID-AST-COMPARE-A-01` is cropped to hide a burned-in subtitle. With S05 removed and SC-CLN-01 archived, the four feedback recordings of SC-CLN-01 (`AUDIO-S06-CLN1-*`) moved to `archive/media/`; its two clips stay in use in S11.
+15. **"Meet Yossi" for the opening scenes by role (2026-12-03).** `AUDIO-S10-01`, `AUDIO-S11-01` and `AUDIO-S12-01` added as delivered (MP3, 44.1 kHz mono, 128 kb/s, like the other recordings). Each matches its script word for word by local speech-to-text; captions are that transcription and the on-screen lines are timed to its words.
