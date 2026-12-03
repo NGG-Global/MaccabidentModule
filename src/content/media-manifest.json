@@ -573,6 +573,42 @@
     "approvalStatus": "DRAFT"
   },
   {
+    "id": "AUDIO-S10-01",
+    "kind": "audio",
+    "status": "ready",
+    "src": "AUDIO-S10-01.mp3",
+    "alt": "הכר את יוסי: הסייעת והטישו",
+    "source": "ElevenLabs_2026-12-03T11_27_30________gen_s0_sim75_v4.mp3",
+    "verification": "Recorded 2026-12-03 from the script in docs/narration-changes.md. Checked word for word by local speech-to-text (a Hebrew Whisper model); captions are that transcription, and the on-screen lines are timed to its word timings.",
+    "captionsId": "AUDIO-S10-01",
+    "durationSec": 15.961,
+    "approvalStatus": "DRAFT"
+  },
+  {
+    "id": "AUDIO-S11-01",
+    "kind": "audio",
+    "status": "ready",
+    "src": "AUDIO-S11-01.mp3",
+    "alt": "הכר את יוסי: השאלה לרופא",
+    "source": "ElevenLabs_2026-12-03T11_27_52________gen_s0_sim75_v4.mp3",
+    "verification": "Recorded 2026-12-03 from the script in docs/narration-changes.md. Checked word for word by local speech-to-text (a Hebrew Whisper model); captions are that transcription, and the on-screen lines are timed to its word timings.",
+    "captionsId": "AUDIO-S11-01",
+    "durationSec": 15.151,
+    "approvalStatus": "DRAFT"
+  },
+  {
+    "id": "AUDIO-S12-01",
+    "kind": "audio",
+    "status": "ready",
+    "src": "AUDIO-S12-01.mp3",
+    "alt": "הכר את יוסי: החשש לפני ניקוי האבנית",
+    "source": "ElevenLabs_2026-12-03T11_28_14________gen_s0_sim75_v4.mp3",
+    "verification": "Recorded 2026-12-03 from the script in docs/narration-changes.md. Checked word for word by local speech-to-text (a Hebrew Whisper model); captions are that transcription, and the on-screen lines are timed to its word timings.",
+    "captionsId": "AUDIO-S12-01",
+    "durationSec": 16.274,
+    "approvalStatus": "DRAFT"
+  },
+  {
     "id": "AUDIO-S03-01",
     "kind": "audio",
     "status": "ready",

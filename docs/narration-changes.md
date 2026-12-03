@@ -5,16 +5,10 @@ here until new media replaces the old.
 
 ## Open
 
-**Opening scenes by role (3.12).** The scenes of the assistant (S10), the dentist (S11) and the hygienist (S12)
-open with "Meet Yossi" on screen without narration. The question and the explanation use the S02 recordings, which
-fit every role. Until the three recordings arrive, each intro is a silent composition beat (12.5 s); once one
-arrives, make it a narration beat with that audio id, as in S02, and time its lines to the words.
+**Opening scenes by role (3.12).** The assistant's version A still needs a clean clip.
 
 | Media | Where | Now | Should be |
 |---|---|---|---|
-| `AUDIO-S10-01` (new) | S10, assistant, "Meet Yossi" | On screen only | "הכר את יוסי. הוא כבר יושב בכיסא הטיפולים, והסייעת מכינה את הכלים. יוסי מבקש טישו. בוא נראה שתי דרכים שבהן הרגע הזה יכול להתנהל. שים לב לא רק למה שאומרים לו, אלא גם למה שהוא עשוי להרגיש." |
-| `AUDIO-S11-01` (new) | S11, dentist, "Meet Yossi" | On screen only | "הכר את יוסי. הוא יושב בכיסא הטיפולים, והטיפול עוד לא התחיל. יש לו שאלה לרופא. בוא נראה שתי דרכים שבהן הרופא יכול לענות. שים לב לא רק למה שאומרים לו, אלא גם למה שהוא עשוי להרגיש." |
-| `AUDIO-S12-01` (new) | S12, hygienist, "Meet Yossi" | On screen only | "הכר את יוסי. הוא הגיע לניקוי אבנית אצל השיננית. לפני שמתחילים, הוא משתף במשהו שמטריד אותו. בוא נראה שתי דרכים שבהן השיננית יכולה להגיב. שים לב לא רק למה שאומרים לו, אלא גם למה שהוא עשוי להרגיש." |
 | `VID-AST-COMPARE-A-01` | S10, version A | The upload has a burned-in subtitle with misspelt Hebrew ("אתה לל לקחת") from 1.3 to 3.2 s; the web copy is cropped from the top centre to hide it | A clean regeneration without burned-in text, same dialogue: "כן, יש שם טישו, אתה יכול לקחת." |
 
 **Other open items.**
@@ -26,6 +20,11 @@ arrives, make it a narration beat with that audio id, as in S02, and time its li
 | All recordings and clips of 2.12 | | Captions are the scripts, timed to the pauses (`script-aligned`) | A word-for-word check by local speech-to-text, which was not available on 2.12 |
 
 ## Resolved
+
+**3.12, "Meet Yossi" in the opening scenes by role.** `AUDIO-S10-01` (assistant), `AUDIO-S11-01` (dentist) and
+`AUDIO-S12-01` (hygienist) were recorded from the scripts and checked word for word by local speech-to-text (a
+Hebrew Whisper model). Captions are that transcription; the on-screen lines of each intro are timed to its words, and
+the intros are now narration beats, as in S02.
 
 **2.12, narration of the rewritten reception cases.** The eight recordings of SC-REC-01 and SC-REC-02
 (`AUDIO-S06-REC1-01`, `-FB-A`, `-FB-B`, `-FB-C`, `AUDIO-S06-REC2-01`, `-FB-A`, `-FB-B`, `-FB-C`) were replaced.
