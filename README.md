@@ -2,16 +2,24 @@
 
 Hebrew (RTL) interactive learning experience for new clinic employees.
 **This build covers the whole course**, for stakeholder review: the
-introduction chapter (S00–S04), shared and role-specific practice scenarios
-(S05–S06), the scored assessment (S08) and the conclusion (S09). Narration for
-S08–S09 has not been supplied yet.
+opening, a scene in two versions for the learner's role (S02 or S10–S12), the
+shared core (S03–S04), the role's practice cases (S06), the scored assessment
+(S08) and the conclusion (S09). Narration for S08–S09 has not been supplied yet.
 
 **Scope change (feedback meeting, 24.11):** the course covers the service
 concept and behaviours only. The section "איך אנחנו לומדים ומשתפרים" (S07:
 satisfaction survey, mystery shopper, observations and feedback, traffic light)
 was removed from the flow and kept in `archive/` for restoring. Screen ids stay
-stable, so the flow goes S06 → S08; learners see nine chapters. The survey is
-now mentioned once, in journey station 5, on screen and in its narration.
+stable, so the flow goes S06 → S08. The survey is now mentioned once, in journey
+station 5, on screen and in its narration.
+
+**Structure by role (3.12):** each role opens with a scene of its own in two
+versions, the worse one first: reception at the desk (S02), the assistant and a
+tissue (S10), the dentist and Yossi's question (S11), the hygienist and Yossi's
+worry (S12). The shared chapter S05 (a delay in the waiting room) became the
+first reception case in S06 and its screen is in `archive/`. Every role sees
+eight chapters: opening, role, two experiences, principles, journey, cases,
+assessment, conclusion.
 
 All learner-facing text is DRAFT and has not been approved by Maccabident.
 The specification is in `docs/good_hands_spec/`; the media verification is in
@@ -24,11 +32,11 @@ is approved, proposed or missing is in `docs/content-coverage.md`.
 |---|---|---|---|
 | S00 Opening | Cover → film | Arrival film, then a narrated title sequence | V01, narration S00, Remotion `opening` |
 | S01 Role | — | Four roles, by title (נציג/ת שירות, סייע/ת, רופא/ה, שינן/ית); the choice is saved for later branching. A note says the course is written in the masculine and addresses everyone | Narration S01 with live captions |
-| S02 Two experiences | Watch → Question → Explanation | Chapter card, "Meet Yossi", version A then version B (each labelled while it plays), the question while its narration asks it, then the animated explanation | V02A, V02B, narration S02 ×3, `chapter`, `meetYossi`, `compareFeedback` |
+| S02 Two experiences (reception) | Watch → Question → Explanation | Chapter card, "Meet Yossi", version A then version B (each labelled while it plays), the question while its narration asks it, then the animated explanation | V02A, V02B, narration S02 ×3, `chapter`, `meetYossi`, `compareFeedback` |
+| S10 / S11 / S12 Two experiences (assistant / dentist / hygienist) | As S02 | The same pattern in the treatment room: Yossi asks for a tissue (S10); asks what is about to happen (S11, with his question on video); says the last time was unpleasant (S12, likewise). Each has its own question. "Meet Yossi" is on screen without narration until it is recorded; the question and the explanation use the S02 narration | New clips `VID-AST-COMPARE-A/B-01`, `VID-DEN-COMPARE-A-01`, `VID-HYG-COMPARE-A/B-01`; V06, V07 and `VID-CLN-QUESTION-01` |
 | S03 Three principles | Watch → Exercise | Introduction and one animation per service principle (with an index), then a matching exercise with spoken feedback | Narration S03 ×5, `valuesIntro`, `valueSeeing`, `valueAdapting`, `valueAccompanying` |
 | S04 Patient journey | Introduction → Touchpoints → Summary | Five touchpoints, up to five key points each, revealed as narrated; all must be explored; narrated chapter closing | Narration S04 ×7, `journey` |
-| S05 Shared scenario | Situation → Decision → Feedback | A delay in the waiting room: narrated situation and Yossi's complaint on video; the question opens as it is asked; each answer plays its own narrated feedback; the preferred answer is followed by a clip of what it looks like; retry at any time | Narration S05 ×5, V03 (cropped), V04B, `scenarioIntro`, `scenarioFeedback` |
-| S06 Role scenarios | Situation → Decision → Feedback, per case | Two cases for the role chosen in S01, same pattern. Dentists and hygienists share the clinician cases for now (see Roles and content tracks) | Narration S06 ×24, V05, V06, V07, V10, `VID-REC-DOCS-01`, `VID-CLN-QUESTION-01` |
+| S06 Role cases | Situation → Decision → Feedback, per case | The cases of the role's track: reception three (the delay in the waiting room, the referral from the doctor, the promise to update), assistants two, dentists and hygienists one (SC-CLN-02). Narrated situation, a clip where one exists, the question as it is asked, each answer's own narrated feedback, a clip of the preferred answer where one exists; retry at any time | Narration S05 ×5 and S06 ×20, V03 (cropped), V04B, V05, V06, `VID-REC-REFERRAL-01`, `VID-REC-CLOSING-01`, `scenarioIntro`, `scenarioFeedback` |
 | S08 Assessment | Instructions → Questions → Result | 2 shared + 3 role questions (from the role's question track), 20 points each, pass at 80 (configurable in `course.json`); no feedback until submission; then score, pass/fail, review with explanations, areas to strengthen, retry when failed | `assessmentResult` (narration not supplied) |
 | S09 Conclusion | — | Yossi's farewell, the closing sequence, and the completion status (complete only with a passed assessment) | V04, `closing` (narration not supplied) |
 
@@ -42,7 +50,10 @@ The learner chooses one of four roles: `reception`, `assistant`, `dentist`, `hyg
 assessment questions belong to content tracks: `reception`, `assistant`, `clinician`, `hygienist`. A role is not a
 track: `src/content/roles.json` says which track each role takes its scenarios (`scenarioTrack`) and its
 assessment questions (`questionTrack`) from. Dentists and hygienists both point at `clinician` for now, so they
-see SC-CLN-01, SC-CLN-02 and the clinician questions. The `hygienist` track is declared and empty.
+see SC-CLN-02 and the clinician questions. The `hygienist` track is declared and empty.
+
+The opening scene is chosen by role, not by track, in the flow (`course.json`: `S01` leads to `S02`, `S10`, `S11`
+or `S12`), so dentists and hygienists open differently while sharing their cases.
 
 To give hygienists content of their own, edit content only:
 

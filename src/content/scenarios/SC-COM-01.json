@@ -1,8 +1,8 @@
 {
   "scenarioId": "SC-COM-01",
   "title": "עיכוב בתור",
-  "track": "common",
-  "caseLabel": "מקרה משותף",
+  "track": "reception",
+  "caseLabel": "מקרה 1",
   "place": "אזור ההמתנה",
   "touchpoint": "היערכות / תקשורת",
   "values": [
@@ -19,7 +19,7 @@
       "visual": {
         "id": "scenarioIntro",
         "props": {
-          "caseLabel": "מקרה משותף",
+          "caseLabel": "מקרה 1",
           "place": "אזור ההמתנה",
           "lines": [
             {
@@ -188,5 +188,5 @@
       "label": "השאלה"
     }
   ],
-  "notes": "Narration supplied (S05-S09.zip). Answers B and C were reworded after the review of 30.11; VID-CARE-01 and the feedback recording for answer A were replaced to match, so the word \"תסכול\" is no longer used. Proposed development content pending SME approval."
+  "notes": "Narration supplied (S05-S09.zip). Answers B and C were reworded after the review of 30.11; VID-CARE-01 and the feedback recording for answer A were replaced to match, so the word \"תסכול\" is no longer used. Proposed development content pending SME approval. Moved to the reception cases on 2026-12-03: the shared chapter S05 was removed and each role now opens with its own two-version scene."
 }

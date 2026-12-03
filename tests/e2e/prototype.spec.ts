@@ -61,30 +61,33 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
   await expect(next(page)).toBeEnabled();
   await next(page).click();
 
-  // S02 — step 1: chapter card, meet Yossi, then both versions in the frame, each labelled while it plays
+  // S11, the dentist's opening scene — step 1: chapter card, meet Yossi, his question, then both versions, each labelled while it plays
   await expect(heading(page, 'שתי חוויות של אותו מטופל')).toBeVisible();
+  await expect(page.locator('#main')).not.toContainText('הכוונה ברורה'); // not the reception scene
   await expect(page.getByTestId('question')).toHaveCount(0);
   await expect(forward(page, 'לשאלה')).toBeEnabled();
-  // The 2.8 s chapter card may finish on its own; then "Meet Yossi" narration, then version A.
+  // The 2.8 s chapter card may finish on its own; then "Meet Yossi", then Yossi's question, version A and version B.
   await waitForStage(page, (s) => s.key === 'enter' && s.index >= 1);
-  if ((await stageStatus(page))?.index === 1) await finishBeat(page);
-  await waitForStage(page, (s) => s.index === 2 && s.beat === 'video');
-  await expect(page.getByTestId('video-label')).toHaveText('גרסה א');
-  await finishBeat(page);
-  await waitForStage(page, (s) => s.index === 3 && s.beat === 'video');
-  await expect(page.getByTestId('video-label')).toHaveText('גרסה ב');
-  await finishBeat(page);
+  if ((await stageStatus(page))?.index === 1) {
+    await expect(page.getByTestId('composition')).toHaveAttribute('data-composition', 'meetYossi');
+    await finishBeat(page);
+  }
+  for (const [index, label] of [[2, 'יוסי שואל'], [3, 'גרסה א'], [4, 'גרסה ב']] as const) {
+    await waitForStage(page, (s) => s.index === index && s.beat === 'video');
+    await expect(page.getByTestId('video-label')).toHaveText(label);
+    await finishBeat(page);
+  }
   // Step 2 opens by itself when the narration asks the question.
   await expect(page.getByTestId('question')).toBeVisible();
-  await waitForStage(page, (s) => s.key === 'enter' && s.index === 4 && s.beat === 'narration');
+  await waitForStage(page, (s) => s.key === 'enter' && s.index === 5 && s.beat === 'narration');
   await expect(page.getByTestId('step-tracker').getByRole('listitem').nth(1)).toHaveAttribute('aria-current', 'step');
   await expect(forward(page, 'להסבר')).toBeDisabled();
-  await expectFitsWindow(page, 'S02 question');
-  await page.getByText('הטיפול הרפואי יהיה בהכרח מהיר יותר').click();
+  await expectFitsWindow(page, 'S11 question');
+  await page.getByText('הטיפול יהיה בהכרח מהיר יותר').click();
   await page.getByRole('button', { name: 'בדיקה' }).click();
   await expect(page.getByTestId('feedback')).toHaveAttribute('data-correct', 'false');
   await page.getByRole('button', { name: 'ניסיון נוסף' }).click();
-  await page.getByText('יחס אישי, הכוונה ברורה').click();
+  await page.getByText('מסביר מה ייעשה ומזמין את יוסי לשאול').click();
   await page.getByRole('button', { name: 'בדיקה' }).click();
   await expect(page.getByTestId('feedback')).toHaveAttribute('data-correct', 'true');
   // Step 3: the narrated, animated explanation.
@@ -157,7 +160,7 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
   expect(count('course_completed')).toBe(0);
   expect(new Set(events.map((e) => e.eventId)).size, 'event ids are unique').toBe(events.length);
   expect(events.find((e) => e.eventName === 'role_selected')?.payload).toEqual({ role: 'dentist' });
-  const answers = events.filter((e) => e.eventName === 'question_answered' && e.payload.questionId === 'Q-S02-01');
+  const answers = events.filter((e) => e.eventName === 'question_answered' && e.payload.questionId === 'Q-S11-01');
   expect(answers.map((e) => [e.payload.answerId, e.payload.isCorrect, e.payload.attemptNumber])).toEqual([
     ['B', false, 1],
     ['A', true, 2],
@@ -168,7 +171,7 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
 test('progress survives a refresh: same screen, nothing plays until the learner presses play', async ({ page }) => {
   const { events } = collectEvents(page);
   await countPlayCalls(page);
-  await seedProgress(page, { currentScreenId: 'S03', completed: ['S00', 'S01', 'S02'], answers: { 'Q-S02-01': ['A'] } });
+  await seedProgress(page, { currentScreenId: 'S03', completed: ['S00', 'S01', 'S10'], answers: { 'Q-S10-01': ['A'] } });
   await expect(heading(page, 'שלושת עקרונות השירות')).toBeVisible();
   await expect(page.getByTestId('stage-play')).toBeVisible();
   await page.waitForTimeout(600);
@@ -276,9 +279,15 @@ test('restart clears progress only after confirmation', async ({ page }) => {
 test('every screen and step fits the window without scrolling', async ({ page }) => {
   const steps: Array<[string, Record<string, unknown>, ((p: typeof page) => Promise<void>)?]> = [
     ['S01', { currentScreenId: 'S01', completed: ['S00'], role: null }],
-    ['S02 watch', { currentScreenId: 'S02', completed: ['S00', 'S01'] }],
-    ['S02 answered', { currentScreenId: 'S02', completed: ['S00', 'S01'], answers: { 'Q-S02-01': ['B'] } }],
-    ['S03 watch', { currentScreenId: 'S03', completed: ['S00', 'S01', 'S02'], answers: { 'Q-S02-01': ['A'] } }],
+    ['S02 watch', { role: 'reception', currentScreenId: 'S02', completed: ['S00', 'S01'] }],
+    ['S02 answered', { role: 'reception', currentScreenId: 'S02', completed: ['S00', 'S01'], answers: { 'Q-S02-01': ['B'] } }],
+    ['S10 watch', { role: 'assistant', currentScreenId: 'S10', completed: ['S00', 'S01'] }],
+    ['S10 answered', { role: 'assistant', currentScreenId: 'S10', completed: ['S00', 'S01'], answers: { 'Q-S10-01': ['B'] } }],
+    ['S11 watch', { role: 'dentist', currentScreenId: 'S11', completed: ['S00', 'S01'] }],
+    ['S11 answered', { role: 'dentist', currentScreenId: 'S11', completed: ['S00', 'S01'], answers: { 'Q-S11-01': ['A'] } }],
+    ['S12 watch', { role: 'hygienist', currentScreenId: 'S12', completed: ['S00', 'S01'] }],
+    ['S12 answered', { role: 'hygienist', currentScreenId: 'S12', completed: ['S00', 'S01'], answers: { 'Q-S12-01': ['C'] } }],
+    ['S03 watch', { currentScreenId: 'S03', completed: ['S00', 'S01', 'S10'], answers: { 'Q-S10-01': ['A'] } }],
     ['S03 exercise', { currentScreenId: 'S03', completed: ['S00', 'S01', 'S02'], answers: DONE_S03 }],
     ['S04 intro', { currentScreenId: 'S04', completed: ['S00', 'S01', 'S02', 'S03'], answers: DONE_S03 }],
     [
@@ -353,8 +362,30 @@ test('S01 shows the four role titles and the note on the form of address; statio
   await expectFitsWindow(page, 'S04 station 5');
 });
 
+test('each role opens with its own scene in two versions, the worse one first; reception keeps the scene at the desk', async ({ page }) => {
+  const scenes = [
+    { role: 'reception', screen: 'S02', clips: ['גרסה א', 'גרסה ב'], answer: 'יחס אישי, הכוונה ברורה' },
+    { role: 'assistant', screen: 'S10', clips: ['גרסה א', 'גרסה ב'], answer: 'מגישה ליוסי את הטישו' },
+    { role: 'dentist', screen: 'S11', clips: ['יוסי שואל', 'גרסה א', 'גרסה ב'], answer: 'מסביר מה ייעשה' },
+    { role: 'hygienist', screen: 'S12', clips: ['יוסי משתף', 'גרסה א', 'גרסה ב'], answer: 'מכירה בחשש של יוסי' },
+  ];
+  for (const scene of scenes) {
+    await seedProgress(page, { role: scene.role, currentScreenId: 'S01', completed: ['S00'] });
+    await next(page).click();
+    await expect(heading(page, 'שתי חוויות של אותו מטופל')).toBeVisible();
+    const segments = page.getByTestId('timeline').getByRole('button');
+    // Chapter card, meet Yossi, the clips, the question.
+    await expect(segments).toHaveCount(3 + scene.clips.length);
+    for (const [i, label] of scene.clips.entries()) await expect(segments.nth(2 + i)).toHaveAccessibleName(new RegExp(`^${label} `));
+    await forward(page, 'לשאלה').click();
+    await expect(page.getByTestId('question')).toContainText(scene.answer);
+    await expectFitsWindow(page, `${scene.screen} question`);
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('good-hands:progress:v1')!).state.currentScreenId), scene.role).toBe(scene.screen);
+  }
+});
+
 test('the S02 question can be reached at any time, and each version can be watched again from it', async ({ page }) => {
-  await seedProgress(page, { currentScreenId: 'S02', completed: ['S00', 'S01'] });
+  await seedProgress(page, { role: 'reception', currentScreenId: 'S02', completed: ['S00', 'S01'] });
   await forward(page, 'לשאלה').click();
   await expect(page.getByTestId('question')).toBeVisible();
   await waitForStage(page, (s) => s.key === 'enter' && s.index === 4 && s.status === 'playing'); // the question is asked aloud

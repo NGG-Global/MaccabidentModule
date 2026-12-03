@@ -120,8 +120,11 @@ export async function seedProgress(page: Page, state: Record<string, unknown>) {
   await page.reload();
 }
 
+/** Answers for the opening scene of every role (S02, S10–S12), so a seed is valid whatever the role. */
+export const DONE_OPENING = { 'Q-S02-01': ['A'], 'Q-S10-01': ['A'], 'Q-S11-01': ['A'], 'Q-S12-01': ['A'] };
+
 export const DONE_S03 = {
-  'Q-S02-01': ['A'],
+  ...DONE_OPENING,
   'S03:delay-update': ['see-you'],
   'S03:adapt-explanation': ['effort-for-you'],
   'S03:next-step': ['with-you'],

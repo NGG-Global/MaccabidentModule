@@ -2,7 +2,7 @@
   "scenarioId": "SC-REC-01",
   "title": "אחרי הפניה מהרופא",
   "track": "reception",
-  "caseLabel": "מקרה 1",
+  "caseLabel": "מקרה 2",
   "place": "דלפק הקבלה",
   "touchpoint": "סגירת מעגל",
   "values": [
@@ -18,7 +18,7 @@
       "visual": {
         "id": "scenarioIntro",
         "props": {
-          "caseLabel": "מקרה 1",
+          "caseLabel": "מקרה 2",
           "place": "דלפק הקבלה",
           "lines": [
             {

@@ -11,6 +11,9 @@ so it does not enter the deployed site or a packaged zip.
 | `content/screens/S07.json` | Screen S07 "איך אנחנו לומדים ומשתפרים": chapter card, measurement explainer (satisfaction survey, mystery shopper, observations and feedback, traffic light, improvement loop) | Removed at the client's request (feedback meeting, 24.11): the course covers the service concept and behaviours only |
 | `content/questions/Q-S07-01.json` | Knowledge check: purpose of the satisfaction survey | Part of S07 |
 | `content/questions/Q-S07-02.json` | Knowledge check: the traffic light | Part of S07 |
+| `content/screens/S05.json` | Screen S05, the shared chapter "מתרגלים שירות" with the delay case SC-COM-01 | Removed on 2026-12-03 when each role got its own opening scene: the delay case moved to the reception cases in S06 |
+| `content/scenarios/SC-CLN-01.json` | Clinician case 1, "הסבר לפני טיפול" | Its situation and its preferred answer became the dentist's opening scene (S11), 2026-12-03 |
+| `media/AUDIO-S06-CLN1-01.mp3`, `media/AUDIO-S06-CLN1-FB-A.mp3`, `-FB-B.mp3`, `-FB-C.mp3` | The situation and feedback narration of SC-CLN-01 | Part of SC-CLN-01. Its two clips (`VID-CLN-QUESTION-01`, `VID-CLN-EXPLAIN-01`) stay in use in S11 |
 | `media/STILL-CORRIDOR-01.jpg` | Still from the first V05 (Yossi in a different outfit) | Not used by any screen. V05 itself was regenerated and restored to the course (SC-AST-01) on 2026-11-25. |
 
 The code that rendered S07 is kept in place and still compiles: `src/screens/MeasurementScreen.tsx`
@@ -22,5 +25,10 @@ and the `measurement` composition in `src/remotion/compositions/Course.tsx`. No 
   `src/content/questions/`; in `src/content/course.json` set the transitions back to `"S06": "S07"` and
   `"S07": "S08"`; restore the assessment's chapter number (`S08.json`: eyebrow "פרק 7", chapter card "07");
   raise `courseVersion`.
+- **S05:** move `content/screens/S05.json` back; in `course.json` set `"S04": "S05"` and `"S05": "S06"`; take
+  `SC-COM-01` out of the reception list in `S06.json` and set its `track` back to `"common"` and its case label to
+  "מקרה משותף"; renumber S06 and S08 (chapters 5 and 6).
+- **SC-CLN-01:** move the scenario back to `src/content/scenarios/` and its four recordings to `public/media/` (status
+  `"ready"`), and list it under `"clinician"` in `S06.json`.
 - **A media file:** move it back to `public/media/` and set its manifest entry's `status` to `"ready"`.
   Content validation refuses any screen that refers to an archived file, so nothing can use one by mistake.
