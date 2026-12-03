@@ -28,7 +28,7 @@ describe('shipped content', () => {
   it('gives each opening scene two versions, the worse one first, and a question of its own', () => {
     const scenes: Record<string, [string | null, string, string, string]> = {
       S02: [null, 'VID-COMPARE-A-01', 'VID-COMPARE-B-01', 'Q-S02-01'],
-      S10: [null, 'VID-AST-COMPARE-A-01', 'VID-AST-COMPARE-B-01', 'Q-S10-01'],
+      S10: ['VID-AST-REQUEST-01', 'VID-AST-COMPARE-A-01', 'VID-AST-COMPARE-B-01', 'Q-S10-01'],
       S11: ['VID-CLN-QUESTION-01', 'VID-DEN-COMPARE-A-01', 'VID-CLN-EXPLAIN-01', 'Q-S11-01'],
       S12: ['VID-AST-ANXIETY-01', 'VID-HYG-COMPARE-A-01', 'VID-HYG-COMPARE-B-01', 'Q-S12-01'],
     };

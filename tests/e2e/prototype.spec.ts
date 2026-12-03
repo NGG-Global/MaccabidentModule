@@ -365,7 +365,7 @@ test('S01 shows the four role titles and the note on the form of address; statio
 test('each role opens with its own scene in two versions, the worse one first; reception keeps the scene at the desk', async ({ page }) => {
   const scenes = [
     { role: 'reception', screen: 'S02', clips: ['גרסה א', 'גרסה ב'], answer: 'יחס אישי, הכוונה ברורה' },
-    { role: 'assistant', screen: 'S10', clips: ['גרסה א', 'גרסה ב'], answer: 'מגישה ליוסי את הטישו' },
+    { role: 'assistant', screen: 'S10', clips: ['יוסי מבקש', 'גרסה א', 'גרסה ב'], answer: 'מגישה ליוסי את הטישו' },
     { role: 'dentist', screen: 'S11', clips: ['יוסי שואל', 'גרסה א', 'גרסה ב'], answer: 'מסביר מה ייעשה' },
     { role: 'hygienist', screen: 'S12', clips: ['יוסי משתף', 'גרסה א', 'גרסה ב'], answer: 'מכירה בחשש של יוסי' },
   ];
