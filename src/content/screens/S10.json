@@ -62,6 +62,11 @@
       },
       {
         "kind": "video",
+        "mediaId": "VID-AST-REQUEST-01",
+        "label": "יוסי מבקש"
+      },
+      {
+        "kind": "video",
         "mediaId": "VID-AST-COMPARE-A-01",
         "label": "גרסה א"
       },

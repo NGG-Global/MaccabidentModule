@@ -311,6 +311,30 @@
     "approvalStatus": "DRAFT"
   },
   {
+    "id": "VID-AST-REQUEST-01",
+    "kind": "video",
+    "status": "ready",
+    "alt": "יוסי בכיסא הטיפולים מבקש מהסייעת טישו",
+    "source": "871922506_1796293611219594_1.mp4",
+    "verification": "Added 2026-12-03. Checked by local speech-to-text (a Hebrew Whisper model); captions are that transcription. Web copy encoded to 720p H.264 (High), keyframe every second, AAC 160 kb/s; the original upload is unchanged.",
+    "src": "VID-AST-REQUEST-01.mp4",
+    "posterId": "POSTER-VID-AST-REQUEST-01",
+    "captionsId": "VID-AST-REQUEST-01",
+    "durationSec": 4.83,
+    "approvalStatus": "DRAFT",
+    "notes": "Yossi's request, \"סליחה, אפשר לקבל טישו?\", before the two versions of the assistant's opening scene (S10). Cut from the first version B."
+  },
+  {
+    "id": "POSTER-VID-AST-REQUEST-01",
+    "kind": "image",
+    "status": "ready",
+    "src": "POSTER-VID-AST-REQUEST-01.jpg",
+    "alt": "יוסי בכיסא הטיפולים מבקש מהסייעת טישו",
+    "source": "Frame at 0.6 s from 871922506_1796293611219594_1.mp4",
+    "verification": "Extracted frame",
+    "approvalStatus": "DRAFT"
+  },
+  {
     "id": "VID-AST-COMPARE-A-01",
     "kind": "video",
     "status": "ready",
@@ -338,23 +362,23 @@
     "id": "VID-AST-COMPARE-B-01",
     "kind": "video",
     "status": "ready",
-    "alt": "גרסה ב: יוסי מבקש טישו, והסייעת מגישה לו אותו",
-    "source": "871922506_1796293611219594.mp4",
-    "verification": "Added 2026-12-03. Dialogue checked by local speech-to-text (Hebrew Whisper model); captions are that transcription, corrected by hand where needed. Web copy encoded to 720p H.264 (High), keyframe every second, AAC 160 kb/s; the original upload is unchanged.",
+    "alt": "גרסה ב: הסייעת מביאה ליוסי טישו ובודקת שהוא מרגיש בסדר",
+    "source": "64254083_1796304603751180.mp4",
+    "verification": "Replaced 2026-12-03. Checked by local speech-to-text (a Hebrew Whisper model); captions are that transcription. Web copy encoded to 720p H.264 (High), keyframe every second, AAC 160 kb/s; the original upload is unchanged.",
     "src": "VID-AST-COMPARE-B-01.mp4",
     "posterId": "POSTER-VID-AST-COMPARE-B-01",
     "captionsId": "VID-AST-COMPARE-B-01",
-    "durationSec": 10,
+    "durationSec": 10.0,
     "approvalStatus": "DRAFT",
-    "notes": "Yossi asks for a tissue and the assistant stops and hands it to him (version B, the preferred response)."
+    "notes": "The assistant brings Yossi a tissue: \"בטח, הנה, אתה מרגיש בסדר? צריך עוד משהו?\" (version B, the preferred response). Replaces the first version B, which also held Yossi's request; the request is now its own clip, VID-AST-REQUEST-01."
   },
   {
     "id": "POSTER-VID-AST-COMPARE-B-01",
     "kind": "image",
     "status": "ready",
     "src": "POSTER-VID-AST-COMPARE-B-01.jpg",
-    "alt": "גרסה ב: יוסי מבקש טישו, והסייעת מגישה לו אותו",
-    "source": "Frame at 0.6 s from 871922506_1796293611219594.mp4",
+    "alt": "גרסה ב: הסייעת מביאה ליוסי טישו ובודקת שהוא מרגיש בסדר",
+    "source": "Frame at 0.6 s from 64254083_1796304603751180.mp4",
     "verification": "Extracted frame",
     "approvalStatus": "DRAFT"
   },
