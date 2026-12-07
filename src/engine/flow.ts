@@ -226,13 +226,14 @@ export function createFlow(content: Content) {
     }
   };
 
-  /** The course is complete on reaching the end screen with the latest assessment attempt passed. */
-  const meetsCompletion = (state: FlowState) => state.currentScreenId === course.flow.end && state.attempts.at(-1)?.passed === true;
+  /** The course is complete when an assessment attempt passes (passThreshold in course.json). Viewing every screen is not enough. */
+  const meetsCompletion = (state: FlowState) => state.attempts.some((a) => a.passed);
 
   const reducer = (state: FlowState, action: FlowAction): FlowState => {
     const next = step(state, action);
     if (next !== state && !next.completedAt && meetsCompletion(next)) {
-      return { ...next, completedAt: ('at' in action && action.at) || new Date().toISOString() };
+      const at = ('at' in action && action.at) || (action.type === 'RECORD_ATTEMPT' ? action.attempt.completedAt : null);
+      return { ...next, completedAt: at || new Date().toISOString() };
     }
     return next;
   };

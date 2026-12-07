@@ -68,7 +68,7 @@ export const branchingRaw = (): RawContent => ({
     courseVersion: '9.9.9',
     title: 'test',
     assessment: { passThreshold: 80, pointsPerDecision: 20, partialCreditRatio: 0, maxAttempts: null, note: '' },
-    completionRule: 'end-reached-and-assessment-passed',
+    completionRule: 'assessment-passed',
     flow: {
       start: 'S00',
       end: 'S09',

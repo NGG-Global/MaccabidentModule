@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { content, ui } from '../content';
 import { Icon } from '../components/Icon';
 import { useScreenNav } from '../components/ScreenNav';
+import { useLmsStatus } from '../lms/LmsContext';
 import { StageViewport } from '../stage/StageViewport';
 import { ScreenFrame, ScreenHeading } from './ScreenHeading';
 import { sidePane, split, stagePane } from './layout';
@@ -20,7 +21,8 @@ export function ConclusionScreen({ screen, state, dispatch }: ScreenProps) {
   const passed = latest?.passed === true;
   const complete = Boolean(state.completedAt);
   const role = content.roles.find((r) => r.id === state.role);
-  useScreenNav(screen.screenId, { ready: complete, hint: ui.conclusion.localNote });
+  const { reportsToLms } = useLmsStatus();
+  useScreenNav(screen.screenId, { ready: complete, hint: reportsToLms ? ui.lms.savedNote : ui.conclusion.localNote });
 
   return (
     <ScreenFrame heading={<ScreenHeading screen={screen} lead={screen.onScreenText[0]} />}>

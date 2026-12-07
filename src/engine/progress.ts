@@ -29,6 +29,29 @@ const defaultStorage = () => {
   }
 };
 
+/**
+ * Progress kept by the LMS (SCORM cmi.suspend_data) instead of the browser. It reads what the LMS
+ * handed over at start-up; saving goes through the LMS adapter (App calls setProgress on every change),
+ * so save and clear do nothing here and localStorage is never touched.
+ */
+export function createLmsProgressStore(options: { courseVersion: string; restore: Options['restore']; resumeData: string | null }): ProgressStore {
+  return {
+    load() {
+      if (!options.resumeData) return null;
+      try {
+        const saved = JSON.parse(options.resumeData) as { v?: unknown; state?: unknown };
+        // Progress from another content version is discarded rather than mapped onto changed screens.
+        if (saved.v !== options.courseVersion) return null;
+        return options.restore(saved.state);
+      } catch {
+        return null;
+      }
+    },
+    save() {},
+    clear() {},
+  };
+}
+
 export function createLocalProgressStore(options: Options): ProgressStore {
   const { courseId, courseVersion, restore } = options;
   const storage = options.storage === undefined ? defaultStorage() : options.storage;

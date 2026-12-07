@@ -40,7 +40,7 @@ is approved, proposed or missing is in `docs/content-coverage.md`.
 | S08 Assessment | Instructions → Questions → Result | 2 shared + 3 role questions (from the role's question track), 20 points each, pass at 80 (configurable in `course.json`); no feedback until submission; then score, pass/fail, review with explanations, areas to strengthen, retry when failed | `assessmentResult` (narration not supplied) |
 | S09 Conclusion | — | Yossi's farewell, the closing sequence, and the completion status (complete only with a passed assessment) | V04, `closing` (narration not supplied) |
 
-**Completion rule:** the course is complete when the learner reaches S09 with the latest assessment attempt passed. Only then is `course_completed` reported (and the LMS seam told). Finishing S04 or failing the assessment does not complete the course.
+**Completion rule:** the course is complete when an assessment attempt passes (80, `passThreshold` in `course.json`; `completionRule: "assessment-passed"`). Viewing every screen is not enough. Only then is `course_completed` reported and, inside an LMS, "completed" and "passed" with the score. A failed attempt is not reported to the LMS; the learner tries again inside the course.
 
 **Randomisation:** answers in scenarios, checks and the assessment are shown in a seeded order; option ids stay stable, so feedback and scoring always follow the answer actually chosen. A retry of the assessment reorders its questions and answers.
 
@@ -89,6 +89,14 @@ npm run preview      # serve the last build locally
 ```
 
 `npm run build` (without `:demo`) hides DRAFT content, as a production build should.
+
+```bash
+npm run build:scorm        # SCORM 2004 3rd Edition zip for Cornerstone, approved content only → release/
+npm run build:scorm:demo   # the same with DRAFT content shown, named …-DRAFT.zip
+```
+
+The SCORM package is built from the same code; how it works and what to check before uploading it are in
+[`docs/scorm-cornerstone.md`](docs/scorm-cornerstone.md).
 The build is static with relative paths and can be served from any web server or folder.
 
 ## Deploying to Vercel
@@ -108,10 +116,11 @@ do not restrict access. **Turn on Deployment Protection before sharing any link.
 npm run typecheck
 npm run lint
 npm test             # unit tests (Vitest)
-npm run e2e          # browser tests (Playwright; desktop and 360px)
+npm run e2e          # browser tests (Playwright; desktop and 360px), including the SCORM package in a mock LMS
 ```
 
-`npm run e2e` needs Chromium for Playwright (`npx playwright install chromium`).
+`npm run e2e` needs Chromium for Playwright (`npx playwright install chromium`). It builds the SCORM demo package
+into `dist-scorm/` before the SCORM tests (`tests/e2e/scorm.spec.ts`).
 
 ## Architecture
 
@@ -123,7 +132,7 @@ npm run e2e          # browser tests (Playwright; desktop and 360px)
 | Playback | `src/stage/` | One active media beat at a time; narration drives its composition frame by frame |
 | Presentation | `src/screens/`, `src/components/`, `src/remotion/` | React + Tailwind + Motion; Remotion compositions in `@remotion/player`. Screens set the footer's behaviour per step through `useScreenNav` (`src/components/ScreenNav.tsx`) |
 | Assessment | `src/engine/assessment.ts`, `src/engine/scoring.ts` | Seeded draw of shared questions and the questions of the role's track (`roles.json`), option order, scoring against `course.json` |
-| LMS seam | `src/lms/adapter.ts` | `setProgress` (location + compact versioned suspend data), `setScore`, `setCompleted`; the default does nothing, so the course stays a plain static site. A SCORM or xAPI implementation plugs in here |
+| LMS seam | `src/lms/adapter.ts`, `src/lms/scorm.ts` | `setProgress` (location + versioned suspend data), `setScore`, `setCompleted`, `terminate`. Without an LMS the default does nothing, so the course stays a plain static site. Inside an LMS, `ScormLms` reports to SCORM 2004 (`API_1484_11`) and the progress comes from `cmi.suspend_data` instead of `localStorage` (`docs/scorm-cornerstone.md`) |
 | Analytics | `src/analytics/` | Typed, validated, local only (memory buffer, console in development) |
 
 Narration timing: every animated line has an `at` time in seconds taken from
@@ -151,7 +160,7 @@ data is collected. To connect a destination later, implement
 - The 11 assessment questions were written for the build (`proposed: true`) and need SME approval. See `docs/content-coverage.md`.
 - V03's burned-in subtitle is cropped out of the web copy; a clean regeneration is preferable. The clinic logo in the videos is AI-generated and needs Maccabident's confirmation. See `docs/media-audit.md`.
 - Captions are a hand-corrected machine transcription pending comparison with the approved scripts.
-- Progress and the learner id are stored in this browser only; they are not an organisational record.
+- In the web version, progress and the learner id are stored in this browser only; they are not an organisational record. Inside an LMS the progress and the result are kept by the LMS.
 - In development, React StrictMode makes the Remotion Player log `Cannot suspend a closed AudioContext`; this does not occur in the production build.
 - An assessment in progress is not saved; after a refresh it starts again. Submitted attempts are saved.
-- Not verified here: testing with a real screen reader, measured completion time with learners, SCORM/xAPI packaging (only the adapter seam exists).
+- Not verified here: testing with a real screen reader, measured completion time with learners, and the SCORM package inside Cornerstone itself (it was tested against a mock SCORM 2004 API; see the checklist in `docs/scorm-cornerstone.md`).

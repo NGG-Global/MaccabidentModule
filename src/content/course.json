@@ -1,6 +1,6 @@
 {
   "courseId": "good-hands",
-  "courseVersion": "0.4.0",
+  "courseVersion": "0.5.0",
   "title": "בידיים טובות",
   "assessment": {
     "passThreshold": 80,
@@ -9,7 +9,7 @@
     "maxAttempts": null,
     "note": "Development targets from 02-learning-design (5 decisions × 20 points, pass at 80). Not a Maccabident requirement; pass threshold, attempts and partial credit await a product-owner decision."
   },
-  "completionRule": "end-reached-and-assessment-passed",
+  "completionRule": "assessment-passed",
   "flow": {
     "start": "S00",
     "end": "S09",
