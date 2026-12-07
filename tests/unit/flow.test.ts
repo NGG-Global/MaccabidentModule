@@ -185,20 +185,23 @@ describe('assessment and course completion', () => {
     expect(flow.canAdvance(run([{ type: 'RECORD_ATTEMPT', attempt: attempt(1, false) }], state))).toBe(true);
   });
 
-  it('does not complete the course at the end without a passed assessment', () => {
+  it('does not complete the course without a passed assessment, even at the end', () => {
     const failed = run([{ type: 'RECORD_ATTEMPT', attempt: attempt(1, false) }, { type: 'NEXT', at }], toAssessment());
     expect(failed.currentScreenId).toBe('S09');
     expect(failed.completedAt).toBeNull();
   });
 
-  it('completes once, on reaching the end with the latest attempt passed', () => {
-    let state = run([{ type: 'RECORD_ATTEMPT', attempt: attempt(1, false) }, { type: 'NEXT', at }], toAssessment());
-    // Back to the assessment, pass it, return to the end.
-    state = run([{ type: 'GOTO', screenId: 'S08' }, { type: 'RECORD_ATTEMPT', attempt: attempt(2, true) }, { type: 'NEXT', at: '2026-11-11T12:00:00.000Z' }], state);
+  it('completes once, when an attempt passes, before the end screen is reached', () => {
+    let state = run([{ type: 'RECORD_ATTEMPT', attempt: attempt(1, false) }], toAssessment());
+    expect(state.completedAt).toBeNull();
+    // The second attempt passes: complete there and then, on the assessment screen.
+    state = run([{ type: 'RECORD_ATTEMPT', attempt: { ...attempt(2, true), completedAt: '2026-11-11T12:00:00.000Z' } }], state);
+    expect(state.currentScreenId).toBe('S08');
     expect(state.completedAt).toBe('2026-11-11T12:00:00.000Z');
-    state = run([{ type: 'BACK' }, { type: 'NEXT', at: '2026-11-11T13:00:00.000Z' }], state);
-    expect(state.completedAt).toBe('2026-11-11T12:00:00.000Z');
-    expect(flow.canAdvance(state)).toBe(false);
+    const completedAt = state.completedAt;
+    // Moving on, or a later failed attempt, does not change it.
+    state = run([{ type: 'RECORD_ATTEMPT', attempt: attempt(3, false) }, { type: 'NEXT', at: '2026-11-11T13:00:00.000Z' }, { type: 'BACK' }], state);
+    expect(state.completedAt).toBe(completedAt);
   });
 });
 

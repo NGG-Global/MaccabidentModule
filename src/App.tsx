@@ -9,6 +9,7 @@ import { ScreenNavProvider, type ScreenNav } from './components/ScreenNav';
 import { Shell } from './components/Shell';
 import { createFlow } from './engine/flow';
 import { NoopLms, type LmsAdapter } from './lms/adapter';
+import { LmsStatusContext } from './lms/LmsContext';
 import { prefetchScreen } from './media/prefetch';
 import type { ProgressStore } from './engine/progress';
 import { ScreenRenderer } from './screens/ScreenRenderer';
@@ -41,6 +42,9 @@ export function App({ store, tracker, lms = noLms }: Props) {
   // A value left by a screen that is still animating out does not apply to the new one.
   const screenNav = nav?.owner === screen.screenId ? nav : null;
   const [resumeNotice, setResumeNotice] = useState(boot.resumed && boot.initial.currentScreenId !== content.course.flow.start);
+  const [lmsStatus] = useState(() => ({ reportsToLms: lms.reportsToLms, review: lms.review }));
+  // After the learner leaves through the exit button the LMS session is over; the page only says so.
+  const [exited, setExited] = useState(false);
   useEffect(() => {
     if (!resumeNotice) return;
     const timer = setTimeout(() => setResumeNotice(false), 7000);
@@ -120,6 +124,21 @@ export function App({ store, tracker, lms = noLms }: Props) {
     dispatch({ type: 'RESET' });
   };
 
+  const exit = () => {
+    lms.terminate();
+    setExited(true);
+    // A course opened in its own window (an LMS pop-up) can close it; inside a frame the LMS closes the player.
+    if (window.opener) window.close();
+  };
+
+  if (exited) {
+    return (
+      <main className="grid h-dvh place-items-center bg-paper p-6 text-center font-sans text-ink" data-testid="lms-exited">
+        <p className="max-w-md text-lg font-semibold">{ui.lms.exited}</p>
+      </main>
+    );
+  }
+
   const isEnd = state.currentScreenId === content.course.flow.end;
   const done = flow.isScreenComplete(state, screen.screenId);
   const canGoNext = screenNav?.next ? screenNav.next.enabled : isEnd ? null : flow.canAdvance(state);
@@ -129,6 +148,7 @@ export function App({ store, tracker, lms = noLms }: Props) {
   return (
     <ErrorBoundary onError={() => undefined}>
       <MotionConfig reducedMotion="user">
+        <LmsStatusContext.Provider value={lmsStatus}>
         <TrackContext.Provider value={track}>
           <MediaPrefsProvider>
             <ScreenNavProvider value={setNav}>
@@ -141,11 +161,17 @@ export function App({ store, tracker, lms = noLms }: Props) {
               hint={hint}
               ready={Boolean(screenNav?.ready)}
               hideFooter={Boolean(screenNav?.hidden)}
+              version={content.course.courseVersion}
+              onExit={lms.reportsToLms ? exit : undefined}
               onBack={back}
               onNext={next}
               onRestart={restart}
               notice={
-                resumeNotice && (
+                lmsStatus.review ? (
+                  <div role="status" className="pointer-events-none absolute inset-x-0 top-2 z-20 flex justify-center px-4" data-testid="review-notice">
+                    <p className="rounded-full bg-ink px-4 py-1.5 text-sm text-white shadow-lg">{ui.lms.review}</p>
+                  </div>
+                ) : resumeNotice && (
                   <div role="status" className="pointer-events-none absolute inset-x-0 top-2 z-20 flex justify-center px-4" data-testid="resume-notice">
                     <p className="pointer-events-auto flex items-center gap-3 rounded-full bg-ink py-1.5 ps-4 pe-1.5 text-sm text-white shadow-lg">
                       {ui.resumeNote}
@@ -176,6 +202,7 @@ export function App({ store, tracker, lms = noLms }: Props) {
             </ScreenNavProvider>
           </MediaPrefsProvider>
         </TrackContext.Provider>
+        </LmsStatusContext.Provider>
       </MotionConfig>
     </ErrorBoundary>
   );

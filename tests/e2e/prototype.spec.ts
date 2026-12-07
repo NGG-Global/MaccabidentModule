@@ -51,6 +51,9 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
   await expect(page.getByTestId('composition')).toHaveAttribute('data-composition', 'opening');
   expect(await page.locator('video').count(), 'the video is gone while narration plays').toBe(0);
   await expect(next(page)).toBeEnabled();
+  // The web version: no LMS, so no exit button; the version is in the footer.
+  await expect(page.getByTestId('lms-exit')).toHaveCount(0);
+  await expect(page.getByTestId('course-version')).toHaveText(/^גרסה \d+\.\d+\.\d+$/);
   await next(page).click();
 
   // S01 — role selection gates progress
@@ -165,7 +168,7 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
     ['B', false, 1],
     ['A', true, 2],
   ]);
-  for (const event of events) expect(event).toMatchObject({ courseVersion: '0.4.0', schemaVersion: '1' });
+  for (const event of events) expect(event).toMatchObject({ courseVersion: '0.5.0', schemaVersion: '1' });
 });
 
 test('progress survives a refresh: same screen, nothing plays until the learner presses play', async ({ page }) => {

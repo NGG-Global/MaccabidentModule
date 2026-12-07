@@ -25,6 +25,10 @@ interface Props {
   /** The step is finished: the forward button draws attention to itself. */
   ready: boolean;
   hideFooter: boolean;
+  /** Course version, shown small in the footer. */
+  version: string;
+  /** Present inside an LMS: ends the session there. */
+  onExit?: () => void;
   onBack: () => void;
   onNext: () => void;
   onRestart: () => void;
@@ -41,8 +45,9 @@ const fill = (template: string, values: Record<string, number>) => template.repl
  * page: header with chapter progress, the screen, and a footer whose forward
  * button is always in the same place and says where it leads.
  */
-export function Shell({ screen, chapters, canGoBack, canGoNext, nextLabel, hint, ready, hideFooter, onBack, onNext, onRestart, notice, children }: Props) {
+export function Shell({ screen, chapters, canGoBack, canGoNext, nextLabel, hint, ready, hideFooter, version, onExit, onBack, onNext, onRestart, notice, children }: Props) {
   const [confirming, setConfirming] = useState(false);
+  const [confirmingExit, setConfirmingExit] = useState(false);
   const restartButton = useRef<HTMLButtonElement>(null);
   const currentIndex = Math.max(0, chapters.findIndex((c) => c.current));
   const current = chapters[currentIndex];
@@ -104,6 +109,18 @@ export function Shell({ screen, chapters, canGoBack, canGoNext, nextLabel, hint,
 
           <div className="ms-auto flex shrink-0 items-center gap-2 md:ms-0">
             <DraftBadge status={screen.approvalStatus} />
+            {onExit && (
+              <button
+                type="button"
+                onClick={() => setConfirmingExit(true)}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm text-ink/70 hover:bg-ink/5 hover:text-ink"
+                data-testid="lms-exit"
+              >
+                <Icon name="close" className="size-4" />
+                <span className="hidden sm:inline">{ui.lms.exit}</span>
+                <span className="sr-only sm:hidden">{ui.lms.exit}</span>
+              </button>
+            )}
             <button
               ref={restartButton}
               type="button"
@@ -137,7 +154,11 @@ export function Shell({ screen, chapters, canGoBack, canGoNext, nextLabel, hint,
 
       {!hideFooter && (
         <footer className="shrink-0 border-t border-ink/10 bg-paper">
-          <div className="mx-auto flex min-h-16 w-full max-w-6xl min-[1600px]:max-w-[88rem] items-center gap-3 px-4 py-2.5 sm:px-6">
+          <div className="relative mx-auto flex min-h-16 w-full max-w-6xl min-[1600px]:max-w-[88rem] items-center gap-3 px-4 py-2.5 sm:px-6">
+            {/* The version, small, in the corner under the back button, so it adds no height. */}
+            <span className="pointer-events-none absolute bottom-0.5 start-4 text-[10px] leading-none text-ink/45 sm:start-6" data-testid="course-version">
+              {ui.version.replace('{version}', version)}
+            </span>
             <button
               type="button"
               onClick={onBack}
@@ -167,6 +188,32 @@ export function Shell({ screen, chapters, canGoBack, canGoNext, nextLabel, hint,
             )}
           </div>
         </footer>
+      )}
+
+      {confirmingExit && onExit && (
+        <div role="alertdialog" aria-modal="true" aria-labelledby="exit-q" className="fixed inset-0 z-50 grid place-items-center bg-ink/50 p-4" onClick={() => setConfirmingExit(false)}>
+          <div className="w-full max-w-md space-y-4 rounded-2xl bg-white p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <p id="exit-q" className="text-lg font-semibold">
+              {ui.lms.exitConfirm}
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <button
+                type="button"
+                className="min-h-11 rounded-full bg-navy px-5 font-semibold text-white"
+                data-testid="lms-exit-yes"
+                onClick={() => {
+                  setConfirmingExit(false);
+                  onExit();
+                }}
+              >
+                {ui.lms.exitYes}
+              </button>
+              <button type="button" autoFocus className="min-h-11 rounded-full border border-ink/20 px-5" onClick={() => setConfirmingExit(false)}>
+                {ui.lms.exitNo}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {confirming && (

@@ -342,8 +342,8 @@ export const CourseConfigSchema = z.strictObject({
     maxAttempts: z.number().int().positive().nullable(),
     note: z.string(),
   }),
-  /** Business rule behind the course_completed event: reach the end screen with a passed assessment. */
-  completionRule: z.literal('end-reached-and-assessment-passed'),
+  /** Business rule behind course completion (course_completed, and "completed" in the LMS): passing the assessment. Viewing every screen is not enough. */
+  completionRule: z.literal('assessment-passed'),
   /** Explicit navigation graph: each screen names its successor, optionally per role. */
   flow: z.strictObject({
     start: ScreenIdSchema,

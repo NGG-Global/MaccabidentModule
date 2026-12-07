@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { content, ui } from '../content';
 import { useTrack } from '../analytics/TrackContext';
+import { useLmsStatus } from '../lms/LmsContext';
 import { Icon } from '../components/Icon';
 import { useScreenNav } from '../components/ScreenNav';
 import { itemKey } from '../engine/flow';
@@ -42,6 +43,7 @@ export function JourneyScreen({ screen, state, dispatch, done }: ScreenProps) {
   const stage = useStage();
   const track = useTrack();
   const isWide = useWide();
+  const { reportsToLms } = useLmsStatus();
   const interaction = screen.interaction?.type === 'journey' ? screen.interaction : null;
   const stages = interaction?.stages ?? [];
   const visitedIds = stages.filter((s) => state.visited.includes(itemKey(screen.screenId, s.id))).map((s) => s.id);
@@ -245,7 +247,7 @@ export function JourneyScreen({ screen, state, dispatch, done }: ScreenProps) {
                 {ui.journey.listen}
               </button>
             )}
-            <p className="relative mt-6 max-w-xl text-sm text-white/60">{ui.journey.savedNote}</p>
+            <p className="relative mt-6 max-w-xl text-sm text-white/60">{reportsToLms ? ui.lms.savedNote : ui.journey.savedNote}</p>
           </section>
           {isWide && <StageViewport label={screen.title} fallback={<JourneyPrompt />} />}
         </motion.div>
