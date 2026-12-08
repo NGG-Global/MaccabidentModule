@@ -15,6 +15,7 @@ import { StageViewport } from '../stage/StageViewport';
 import { unlockPlayback } from '../stage/session';
 import { useStageTime } from '../stage/useStageTime';
 import { JourneyCycle } from './JourneyCycle';
+import { JourneyHotspots } from './JourneyHotspots';
 import { ScreenFrame, ScreenHeading, type StepInfo } from './ScreenHeading';
 import { useEnterSequence } from './useEnterSequence';
 import { useSteps } from './useSteps';
@@ -38,6 +39,10 @@ const useWide = () => useSyncExternalStore(subscribeWide, () => Boolean(window.m
  * choosing one moves the animated camera to it, plays its narration and
  * reveals its key points; and the chapter summary with its closing narration.
  * All five must be explored; this ends the introduction chapter.
+ *
+ * The introduction's narration ends with "choose a station in the circle" over the animated ring,
+ * so the stations of that ring are buttons too (JourneyHotspots): choosing one there moves to the
+ * touchpoints step and opens it, through the same `open` as the navigator.
  */
 export function JourneyScreen({ screen, state, dispatch, done }: ScreenProps) {
   const stage = useStage();
@@ -70,6 +75,12 @@ export function JourneyScreen({ screen, state, dispatch, done }: ScreenProps) {
     if (!already) track('journey_stage_viewed', { stageId, visitedCount: visitedIds.length + 1 });
     stage.run(s.sequence, { autoplay: true, visualProps: { visited: already ? visitedIds : [...visitedIds, stageId] } });
   };
+  /** A station chosen on the animated ring (introduction or summary): the touchpoints step, with that station open. */
+  const openFromRing = (stageId: string) => {
+    setStep('explore');
+    open(stageId);
+  };
+  const ringOverlay = (visual: { id: string }) => (visual.id === 'journey' ? <JourneyHotspots stages={stages} visitedIds={visitedIds} onOpen={openFromRing} /> : null);
   const playClosing = (autoplay: boolean) => {
     if (closingKey) stage.run(closingKey, { autoplay, visualProps: { visited: stages.map((s) => s.id) } });
   };
@@ -137,7 +148,7 @@ export function JourneyScreen({ screen, state, dispatch, done }: ScreenProps) {
 
       {step === 'intro' && (
         <motion.div key="intro" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex min-h-0 flex-1 flex-col">
-          <StageViewport label={screen.title} />
+          <StageViewport label={screen.title} overlay={ringOverlay} />
         </motion.div>
       )}
 
@@ -249,7 +260,7 @@ export function JourneyScreen({ screen, state, dispatch, done }: ScreenProps) {
             )}
             <p className="relative mt-6 max-w-xl text-sm text-white/60">{reportsToLms ? ui.lms.savedNote : ui.journey.savedNote}</p>
           </section>
-          {isWide && <StageViewport label={screen.title} fallback={<JourneyPrompt />} />}
+          {isWide && <StageViewport label={screen.title} fallback={<JourneyPrompt />} overlay={ringOverlay} />}
         </motion.div>
       )}
     </ScreenFrame>

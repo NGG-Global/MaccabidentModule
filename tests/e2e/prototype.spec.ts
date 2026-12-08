@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import {
   collectEvents,
   countPlayCalls,
+  DONE_OPENING,
   DONE_S03,
   expectFitsWindow,
   expectNoBrokenLayout,
@@ -221,7 +222,11 @@ test('controls: mute, captions and transcript', async ({ page }) => {
   await page.getByRole('button', { name: 'כתוביות' }).click();
   await expect(page.getByTestId('narration-line')).toHaveText('');
   await page.getByRole('button', { name: 'תמלול' }).click();
+  // The transcript reads as sentences: a full stop between them, none at the end, and no note about how it was produced.
   await expect(page.getByTestId('transcript')).toContainText('לפני שנתחיל, נשמח להכיר את התפקיד שלך במרפאה.');
+  await expect(page.getByTestId('transcript').locator('li').first()).not.toHaveText(/\.$/);
+  await expect(page.getByTestId('transcript')).not.toContainText('תמלול אוטומטי');
+  await expect(page.getByTestId('transcript')).not.toContainText('ממתין להשוואה');
   await page.reload();
   await expect(page.getByRole('button', { name: 'ביטול השתקה' })).toBeVisible(); // preference remembered on this device
 });
@@ -318,7 +323,7 @@ test('every screen and step fits the window without scrolling', async ({ page })
   }
 });
 
-test('S01 shows the four role titles and the note on the form of address; station 5 shows its five points in full', async ({ page }) => {
+test('S01 shows the four role titles and the note on the form of address; station 5 shows its three points in full', async ({ page }) => {
   await seedProgress(page, { currentScreenId: 'S01', completed: ['S00'], role: null });
   const note = page.getByTestId('role-note');
   await expect(note).toHaveText('* הלומדה כתובה בלשון זכר מטעמי נוחות ופונה לכל המגדרים');
@@ -351,17 +356,18 @@ test('S01 shows the four role titles and the note on the form of address; statio
         scroll: list.scrollHeight - list.clientHeight,
       };
     });
-  // While the longest caption of the station is on, with every point already revealed.
+  // While the longest caption of the station is on, with every point already revealed (three since the review of 7.12).
   await waitForStage(page, (s) => Boolean(s.started));
-  await page.evaluate(() => (window as unknown as { __goodHandsStage: { seek(sec: number): void } }).__goodHandsStage.seek(27.5));
-  await expect(card.getByRole('listitem')).toHaveCount(5);
-  await expect.poll(measure).toEqual({ points: 5, cut: 0, scroll: 0 });
+  await page.evaluate(() => (window as unknown as { __goodHandsStage: { seek(sec: number): void } }).__goodHandsStage.seek(35.5));
+  await expect(card.getByRole('listitem')).toHaveCount(3);
+  await expect.poll(measure).toEqual({ points: 3, cut: 0, scroll: 0 });
   await expectFitsWindow(page, 'S04 station 5, narrated');
   // And once the narration has ended.
   await finishBeat(page);
   await waitForStage(page, (s) => s.status === 'ended');
   await expect(card).toContainText('עמידה במה שהבטחנו למטופל, למשל עדכון כשמתפנה תור מרשימת ההמתנה');
-  await expect.poll(measure).toEqual({ points: 5, cut: 0, scroll: 0 });
+  await expect(card).not.toContainText('סדרת טיפולים');
+  await expect.poll(measure).toEqual({ points: 3, cut: 0, scroll: 0 });
   await expectFitsWindow(page, 'S04 station 5');
 });
 
@@ -439,4 +445,75 @@ test('the journey touchpoints form a clockwise cycle: numbered 1–5 on one ring
   await expect(page.getByTestId('stage-contact')).toHaveAttribute('aria-current', 'step');
   await expect(page.getByTestId('stage-prep')).not.toHaveAttribute('aria-current', 'step');
   await expect(page.getByTestId('stage-detail')).toBeVisible();
+});
+
+test('the stations of the animated ring are buttons: a click or the keyboard opens the touchpoint, as the navigator does', async ({ page }) => {
+  const { events } = collectEvents(page);
+  await seedProgress(page, { currentScreenId: 'S04', completed: ['S00', 'S01', 'S02', 'S03'], answers: DONE_S03 });
+  // Behind the play button the ring is not drawn yet, so there is nothing to choose.
+  await expect(page.getByTestId('journey-hotspots')).toHaveCount(0);
+  await page.getByTestId('stage-play').click();
+  // The chapter card comes first: no stations over it.
+  await waitForStage(page, (s) => s.key === 'enter' && s.status === 'playing');
+  await expect(page.getByTestId('composition')).toHaveAttribute('data-composition', 'chapter');
+  await expect(page.getByTestId('journey-hotspots')).toHaveCount(0);
+  await finishBeat(page);
+  // The introduction, whose narration ends with "בחר תחנה במעגל כדי לגלות מה קורה בה".
+  await waitForStage(page, (s) => s.index === 1 && s.beat === 'narration');
+  await expect(page.getByTestId('composition')).toHaveAttribute('data-composition', 'journey');
+  const ring = page.getByRole('navigation', { name: 'מסלול נקודות המגע' });
+  await expect(ring.getByRole('button')).toHaveCount(5);
+  await expect(ring.getByRole('button', { name: '3. תקשורת עם המטופל – טרם נצפה' })).toBeVisible();
+  // Every button is at least 44px in both directions and lies inside the frame.
+  const frame = (await page.getByTestId('composition').boundingBox())!;
+  for (const id of ['prep', 'contact', 'communication', 'closing', 'followup']) {
+    const b = (await page.getByTestId(`ring-${id}`).boundingBox())!;
+    expect(Math.min(b.width, b.height), id).toBeGreaterThanOrEqual(44);
+    expect(b.x, id).toBeGreaterThanOrEqual(frame.x - 1);
+    expect(b.y, id).toBeGreaterThanOrEqual(frame.y - 1);
+    expect(b.x + b.width, id).toBeLessThanOrEqual(frame.x + frame.width + 1);
+    expect(b.y + b.height, id).toBeLessThanOrEqual(frame.y + frame.height + 1);
+  }
+
+  // A click on station 3 in the ring: the touchpoints step, that station open, its own narration, counted as visited.
+  await page.getByTestId('ring-communication').click();
+  await waitForStage(page, (s) => s.key === 'stage:communication' && s.beat === 'narration' && s.status === 'playing');
+  await expect(page.getByTestId('stage-detail')).toContainText('תקשורת עם המטופל');
+  await expect(page.getByTestId('stage-communication')).toHaveAttribute('aria-current', 'step');
+  await expect(page.getByTestId('stage-communication')).toHaveAttribute('data-visited', 'true');
+  await expect(page.getByTestId('journey-progress')).toHaveText('1 מתוך 5 נקודות מגע');
+  await expect(page.getByTestId('step-tracker').locator('[aria-current="step"]')).toContainText('נקודות המגע');
+
+  // Back on the introduction, the keyboard does the same: focus a station and press Enter.
+  await page.getByTestId('step-0').click();
+  await page.getByTestId('stage-play').click();
+  await waitForStage(page, (s) => s.key === 'enter' && s.status === 'playing');
+  await finishBeat(page); // past the chapter card
+  await waitForStage(page, (s) => s.key === 'enter' && s.index === 1);
+  await expect(ring.getByRole('button', { name: '3. תקשורת עם המטופל – נצפה' })).toBeVisible(); // the ring's button says it was visited
+  await page.getByTestId('ring-prep').focus();
+  await expect(page.getByTestId('ring-prep')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await waitForStage(page, (s) => s.key === 'stage:prep' && s.status === 'playing');
+  await expect(page.getByTestId('stage-detail')).toContainText('היערכות לקבלת המטופל');
+  await expect(page.getByTestId('journey-progress')).toHaveText('2 מתוך 5 נקודות מגע');
+  // The same analytics as the navigator: one event per station first opened.
+  const viewed = events.filter((e) => e.eventName === 'journey_stage_viewed').map((e) => [e.payload.stageId, e.payload.visitedCount]);
+  expect(viewed).toEqual([['communication', 1], ['prep', 2]]);
+  // Progress is saved as it is from the navigator.
+  await page.reload();
+  await expect(page.getByTestId('journey-progress')).toHaveText('2 מתוך 5 נקודות מגע');
+});
+
+test('chapters are not numbered: no "פרק N" over a title and no number on a chapter card', async ({ page }) => {
+  await seedProgress(page, { role: 'reception', currentScreenId: 'S03', completed: ['S00', 'S01', 'S02'], answers: DONE_OPENING });
+  await expect(heading(page, 'שלושת עקרונות השירות')).toBeVisible();
+  await expect(page.locator('#main')).not.toContainText(/פרק\s*\d/);
+  await page.getByTestId('stage-play').click();
+  await waitForStage(page, (s) => s.key === 'enter' && s.status === 'playing');
+  const card = page.getByTestId('composition');
+  await expect(card).toHaveAttribute('data-composition', 'chapter');
+  await expect(card).toContainText('שלושה עקרונות');
+  await expect(card).not.toContainText(/\d/);
+  await expectFitsWindow(page, 'S03 chapter card');
 });

@@ -49,3 +49,28 @@ export function labelSide(i: number, n: number): 'top' | 'bottom' | 'left' | 'ri
   if (Math.abs(x - 0.5) < 0.05) return y < 0.5 ? 'top' : 'bottom';
   return x < 0.5 ? 'left' : 'right';
 }
+
+/**
+ * Layout of the animated ring (Journey.tsx) inside its frame, shared with the buttons laid over it
+ * (src/screens/JourneyHotspots.tsx) so that each button sits exactly on the station it opens.
+ * Lengths are in frame pixels; `u` is one unit of the frame (see useClock).
+ */
+export const RING_NODE = 0.15;
+
+export function ringLayout(width: number, height: number) {
+  const portrait = height > width;
+  const u = (portrait ? width : height) / 1080;
+  // Portrait frames are shown small on phones: a smaller ring leaves room for larger labels.
+  const box = portrait ? width * 0.52 : Math.min(width, height) * 0.86;
+  return {
+    portrait,
+    u,
+    box,
+    left: (width - box) / 2,
+    top: (height - box) / 2,
+    /** Width of a station's title beside its node, the space between the two, and the title's type size. */
+    labelWidth: (portrait ? 270 : 300) * u,
+    labelGap: 22 * u,
+    labelSize: (portrait ? 42 : 30) * u,
+  };
+}

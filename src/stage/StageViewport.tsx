@@ -23,6 +23,12 @@ interface Props {
   label: string;
   /** Media controls under the frame (default). */
   controls?: boolean;
+  /**
+   * Interactive elements laid over the composition on show, in the frame's own coordinates
+   * (e.g. the journey's stations as buttons). Called with the composition; return null for none.
+   * Not shown while the frame waits behind its play button.
+   */
+  overlay?: (visual: CompositionRef) => ReactNode;
 }
 
 function durationFrames(beat: Beat): number {
@@ -82,7 +88,7 @@ const BAR = '3rem';
  * It fills the space its parent gives it and keeps the frame's aspect ratio,
  * so the whole screen fits the window without scrolling.
  */
-export function StageViewport({ fallback, externalVideos = [], className = '', label, controls = true }: Props) {
+export function StageViewport({ fallback, externalVideos = [], className = '', label, controls = true, overlay }: Props) {
   const stage = useStage();
   const orientation = useFrameOrientation();
   const { state } = stage;
@@ -115,6 +121,7 @@ export function StageViewport({ fallback, externalVideos = [], className = '', l
           ) : (
             (fallback ?? <div className="grid h-full place-items-center bg-paper-deep text-sm text-ink/50">{ui.stage.stageEmpty}</div>)
           )}
+          {vBeat && vBeat.kind !== 'video' && vBeat.visual && state.status !== 'ready' && overlay?.(vBeat.visual)}
           {state.status === 'ready' && (
             <button
               type="button"

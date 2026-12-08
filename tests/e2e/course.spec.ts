@@ -212,12 +212,22 @@ test('the whole course in one run, S00 to S09: eight chapters, no S05 or S07, as
   };
 
   await page.goto('/');
+  // On the first entry nothing is done yet: step 6, the role cases, used to show as done before a role was chosen.
+  const chapters = page.getByRole('navigation', { name: 'התקדמות בפרקים', includeHidden: true }).locator('li');
+  await expect(chapters).toHaveCount(8);
+  await expect(chapters.nth(5)).toContainText('תרחישי תפקיד – טרם הושלם');
+  await expect(chapters.filter({ hasText: '– הושלם' })).toHaveCount(0);
+  // No development markers for the learner (review of 7.12), although the content is still DRAFT.
+  await expect(page.getByTestId('draft-badge')).toHaveCount(0);
+  await expect(page.locator('body')).not.toContainText('טעון אישור');
   await page.getByRole('button', { name: 'התחלה', exact: true }).click();
   await waitForStage(page, (s) => s.status === 'playing');
   await seen('בידיים טובות');
   await next(page).click();
 
   await seen('מה התפקיד שלך במרפאה?');
+  await expect(chapters.nth(5)).toContainText('תרחישי תפקיד – טרם הושלם');
+  await expect(chapters.filter({ hasText: '– הושלם' })).toHaveCount(1); // the opening only
   await page.getByText('סייע/ת', { exact: true }).click();
   await next(page).click();
 
@@ -245,6 +255,9 @@ test('the whole course in one run, S00 to S09: eight chapters, no S05 or S07, as
   await next(page).click();
 
   await seen('תרחישים מהעבודה שלך');
+  // Arriving at the role cases, the chapter is the current one, not a finished one.
+  await expect(chapters.nth(5)).toContainText('תרחישי תפקיד – פרק נוכחי');
+  await expect(page.locator('body')).not.toContainText('טעון אישור');
   for (const id of CASES.assistant) {
     await expect(page.getByTestId('scenario')).toHaveAttribute('data-scenario-id', id);
     await toDecision(page);
@@ -256,7 +269,8 @@ test('the whole course in one run, S00 to S09: eight chapters, no S05 or S07, as
   // Straight from the role scenarios to the assessment: the removed chapters do not appear.
   await seen('האתגר המסכם');
   await expect(page.locator('#main')).not.toContainText('איך אנחנו לומדים ומשתפרים');
-  await expect(page.locator('#main')).toContainText('פרק 5');
+  // Chapters carry no number of their own (review of 7.12): the header's steps are the only count.
+  await expect(page.locator('#main')).not.toContainText(/פרק\s*\d/);
   await takeAssessment(page, []);
   await expect(page.getByTestId('assessment-score')).toHaveAttribute('data-passed', 'true');
   await expect(page.getByTestId('assessment-score')).toContainText('100');

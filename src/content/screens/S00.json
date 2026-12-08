@@ -27,6 +27,9 @@
               "STILL-CHAIR-01",
               "STILL-EXPLAIN-01"
             ],
+            "focus": {
+              "STILL-PREP-01": "19% 50%"
+            },
             "lines": [
               {
                 "at": 0.0,

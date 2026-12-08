@@ -37,7 +37,8 @@ Generated from `src/content/media-manifest.json` and `src/content/captions.json`
 | `AUDIO-S01-01` | S01 | ready | 24.189 | S01_01_Role_Selection.mp3 |  |
 | `AUDIO-S02-01` | S02 | ready | 16.771 | S02_01_Introduction.mp3 |  |
 | `AUDIO-S02-02` | S02 | ready | 9.091 | S02_02_Comparison_Question.mp3 |  |
-| `AUDIO-S02-03` | S02 | ready | 20.349 | S02_03_Comparison_Feedback.mp3 |  |
+| `AUDIO-S02-03` | S02, S10–S12 | ready | 20.349 | S02_03_Comparison_Feedback.mp3 |  |
+| `AUDIO-S02-03-REC` | S02 | missing |  |  | Requested in the review of 7.12: the explanation of S02 alone, reduced to what the receptionist does in the clip. Script in `narration-changes.md`. Not played until it is supplied. |
 | `AUDIO-S10-01` | S10 | ready | 15.961 | ElevenLabs_2026-12-03T11_27_30________gen_s0_sim75_v4.mp3 | "Meet Yossi" for the assistant. Checked word for word by speech-to-text (item 15). |
 | `AUDIO-S11-01` | S11 | ready | 15.151 | ElevenLabs_2026-12-03T11_27_52________gen_s0_sim75_v4.mp3 | "Meet Yossi" for the dentist. Checked word for word by speech-to-text (item 15). |
 | `AUDIO-S12-01` | S12 | ready | 16.274 | ElevenLabs_2026-12-03T11_28_14________gen_s0_sim75_v4.mp3 | "Meet Yossi" for the hygienist. Checked word for word by speech-to-text (item 15). |

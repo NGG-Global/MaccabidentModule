@@ -10,7 +10,7 @@ export interface StepInfo {
   done: boolean;
 }
 
-/** Compact heading block: eyebrow and title, the screen's steps beside it, an optional lead under it. */
+/** Compact heading block: an optional eyebrow and the title, the screen's steps beside it, an optional lead under it. */
 export function ScreenHeading({
   screen,
   lead,
@@ -29,10 +29,15 @@ export function ScreenHeading({
   brand?: ReactNode;
   className?: string;
 }) {
-  // Phones: the steps share the first row with the eyebrow, so the heading stays two rows tall.
+  // Phones: the steps sit on the first row, beside the eyebrow where the screen has one, so the heading stays two rows tall.
   return (
     <div className={`grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 sm:gap-x-6 ${className}`}>
-      <p className="col-start-1 row-start-1 min-h-5 whitespace-nowrap text-xs font-semibold tracking-wide text-violet-ink sm:text-sm">{screen.eyebrow}</p>
+      {screen.eyebrow ? (
+        <p className="col-start-1 row-start-1 min-h-5 whitespace-nowrap text-xs font-semibold tracking-wide text-violet-ink sm:text-sm">{screen.eyebrow}</p>
+      ) : (
+        // No eyebrow (chapters are not numbered): the row keeps its height, so the title sits where it does on the other screens.
+        <span aria-hidden className="col-start-1 row-start-1 min-h-5" />
+      )}
       <div className="col-span-2 row-start-2 flex items-center gap-3 sm:col-span-1 sm:gap-4">
         {brand}
         <h1 tabIndex={-1} className="min-w-0 font-display text-2xl font-bold leading-tight text-navy outline-none sm:text-3xl lg:text-4xl lg:[@media(max-height:42rem)]:text-3xl">

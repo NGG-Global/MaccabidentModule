@@ -106,13 +106,14 @@ function Montage({ photos, c, ...props }: WithClock) {
   const cols = portrait ? 1 : photos.length;
   // Photos arrive one by one with the narration's opening lines and then hold still. A slow drift, zoom or
   // colour change on photographs this small is resampled a fraction of a pixel per frame, which shows as shimmer.
+  // Each column shows about a quarter of a wide photograph, so `focus` says which part (the person, not the room).
   return (
     <AbsoluteFill style={{ display: 'grid', gridTemplateColumns: `repeat(${cols}, 1fr)`, gridAutoRows: '1fr', gap: 10 * u, padding: 10 * u }}>
       {photos.map((id, i) => {
         const at = 0.4 + i * 1.5;
         return (
           <div key={id} style={{ position: 'relative', overflow: 'hidden', borderRadius: 6 * u, opacity: c.enter(at) * (portrait && i > 1 ? 0 : 1) }}>
-            <Photo src={url(props as unknown as CommonProps, id)} clock={c} from={1.04} to={1.04} style={{ inset: 0 }} />
+            <Photo src={url(props as unknown as CommonProps, id)} clock={c} from={1.04} to={1.04} focus={props.focus[id]} style={{ inset: 0 }} />
           </div>
         );
       })}
@@ -168,7 +169,7 @@ function Moments({ moments, c, ...rest }: WithClock) {
           return (
             <div key={m.at} style={{ opacity: shown }}>
               <div style={{ position: 'relative', aspectRatio: portrait ? '4 / 5' : '3 / 4', borderRadius: 8 * u, overflow: 'hidden', boxShadow: `0 ${18 * u}px ${44 * u}px rgba(11,31,58,0.16)` }}>
-                <Photo src={url(rest as unknown as CommonProps, m.photoId)} clock={c} from={1.04} to={1.04} style={{ inset: 0 }} />
+                <Photo src={url(rest as unknown as CommonProps, m.photoId)} clock={c} from={1.04} to={1.04} focus={rest.focus[m.photoId]} style={{ inset: 0 }} />
               </div>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 * u, marginTop: 22 * u }}>
                 <span style={{ fontFamily: font.display, fontSize: 40 * u, color: color.violet }}>{String(i + 1).padStart(2, '0')}</span>

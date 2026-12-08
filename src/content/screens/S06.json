@@ -2,7 +2,6 @@
   "screenId": "S06",
   "chapter": "תרחישי תפקיד",
   "title": "תרחישים מהעבודה שלך",
-  "eyebrow": "פרק 4",
   "targetMinutes": 8,
   "learningObjective": "לבחור תגובה שירותית מקצועית במצבים מהתפקיד, בגבולות האחריות של התפקיד",
   "onScreenText": [],
@@ -15,9 +14,7 @@
         "visual": {
           "id": "chapter",
           "props": {
-            "number": "04",
-            "title": "תרחישים מהשטח",
-            "subtitle": "מצבים מתוך התפקיד שבחרת"
+            "title": "תרחישים מהשטח"
           }
         },
         "label": "פתיחת פרק"

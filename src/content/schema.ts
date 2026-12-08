@@ -310,7 +310,12 @@ export const MediaAssetSchema = z
   });
 export type MediaAsset = z.infer<typeof MediaAssetSchema>;
 
-export const CueSchema = z.strictObject({ start: z.number().nonnegative(), end: z.number().positive(), text: z.string().min(1) });
+/**
+ * One caption line. Learner text carries no full stop at its end (review of 7.12), so `text` ends
+ * without one. A cue that ends on a word is therefore read as the end of a sentence; `runsOn` marks
+ * the rare cue that stops mid-sentence, with the next cue carrying on (see transcriptOf).
+ */
+export const CueSchema = z.strictObject({ start: z.number().nonnegative(), end: z.number().positive(), text: z.string().min(1), runsOn: z.boolean().optional() });
 export type Cue = z.infer<typeof CueSchema>;
 export const CaptionsFileSchema = z.record(
   MediaIdSchema,

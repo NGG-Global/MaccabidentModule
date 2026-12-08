@@ -184,7 +184,6 @@ function TranscriptDialog() {
             </li>
           ))}
         </ol>
-        <p className="border-t border-ink/10 px-5 py-3 text-xs text-ink/55">{ui.stage.machineTranscript}</p>
       </div>
     </div>,
     document.body,

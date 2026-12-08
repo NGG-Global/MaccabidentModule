@@ -5,6 +5,9 @@ import { content, ui } from '../../src/content';
 import { buildContent, ContentValidationError } from '../../src/content/loader';
 import { ROLES, roleInfoOf, scenarioIdsFor } from '../../src/content/schema';
 import { resolvePath } from '../../src/engine/flow';
+import { RING_NODE, cyclePoint, labelSide, ringLayout } from '../../src/remotion/cycle';
+import { FRAME } from '../../src/remotion/registry';
+import { joinCues } from '../../src/stage/captions';
 import { branchingRaw, hygienistTrackRaw, scenario } from './fixtures';
 
 const problemsOf = (run: () => unknown): string[] => {
@@ -40,13 +43,33 @@ describe('shipped content', () => {
       expect(interaction.questionId, id).toBe(questionId);
       const videos = screen.sequences.enter!.filter((beat) => beat.kind === 'video').map((beat) => (beat.kind === 'video' ? beat.mediaId : ''));
       expect(videos, id).toEqual(trigger ? [trigger, a, b] : [a, b]);
-      // Each scene introduces Yossi with its own narration; the question is asked aloud right after the second version; the explanation is shared.
+      // Each scene introduces Yossi with its own narration; the question is asked aloud right after the second version.
       const enter = screen.sequences.enter!;
       expect(enter[1], id).toMatchObject({ kind: 'narration', audioId: id === 'S02' ? 'AUDIO-S02-01' : `AUDIO-${id}-01`, visual: { id: 'meetYossi' } });
       expect(enter.at(-1), id).toMatchObject({ kind: 'narration', audioId: 'AUDIO-S02-02' });
-      expect(screen.sequences.feedback, id).toEqual(content.screens.S02!.sequences.feedback);
+      // The treatment-room scenes share one explanation. S02 has a block of its own (review of 7.12), checked below.
+      if (id !== 'S02') expect(screen.sequences.feedback, id).toEqual(content.screens.S10!.sequences.feedback);
       expect(content.questions[questionId]!.options.filter((o) => o.correct).map((o) => o.id), id).toEqual(['A']);
     }
+  });
+
+  it('keeps the explanation of S02 as a block of its own: the current recording and visual until AUDIO-S02-03-REC arrives', () => {
+    const [beat, ...rest] = content.screens.S02!.sequences.feedback!;
+    expect(rest).toEqual([]);
+    if (beat?.kind !== 'narration' || beat.visual?.id !== 'compareFeedback') throw new Error('the S02 explanation must be narration over compareFeedback');
+    // Sound and picture still say the same thing: the recording S10–S12 use, with the practices it names.
+    expect(beat.audioId).toBe('AUDIO-S02-03');
+    const spoken = content.captions['AUDIO-S02-03']!.cues.map((c) => c.text).join(' ');
+    expect(spoken).toContain('מקשיבים ומסבירים מה עומד לקרות');
+    expect((beat.visual.props as { practices: { text: string }[] }).practices.map((p) => p.text)).toEqual(['קשר אישי', 'הקשבה', 'הסבר מה עומד לקרות']);
+    // The new recording is asked for, not supplied, and no screen plays it yet.
+    expect(content.media['AUDIO-S02-03-REC']).toMatchObject({ kind: 'audio', status: 'missing' });
+    expect(JSON.stringify(content.screens)).not.toContain('AUDIO-S02-03-REC');
+    const doc = fs.readFileSync(path.resolve(__dirname, '../../docs/narration-changes.md'), 'utf8');
+    const open = doc.slice(doc.indexOf('## Open'), doc.indexOf('## Resolved'));
+    expect(open).toContain('`AUDIO-S02-03-REC`');
+    expect(open).toContain('כשאנחנו עוצרים, מקבלים את המטופל בקשר עין, בחיוך ובברכה, ולוקחים על עצמנו את הבירור');
+    for (const practice of ['קשר עין וחיוך', 'ברכה אישית', 'לוקחים את הבירור']) expect(open, practice).toContain(`"${practice}"`);
   });
 
   it('gives every narration and video used in S00–S06 a measured duration and captions', () => {
@@ -129,13 +152,18 @@ describe('shipped content', () => {
     expect(point.at).toBe(cue.start);
   });
 
-  it('numbers the role cases as chapter 4 and the assessment as chapter 5 now that S05 and S07 are gone', () => {
-    for (const [id, eyebrow, number] of [['S06', 'פרק 4', '04'], ['S08', 'פרק 5', '05']] as const) {
-      const screen = content.screens[id]!;
-      expect(screen.eyebrow, id).toBe(eyebrow);
-      const card = screen.sequences.enter?.[0];
-      expect(card?.kind === 'composition' && card.visual.props.number, id).toBe(number);
-    }
+  it('numbers no chapter: no "פרק N" above a title and no number on a chapter card (review of 7.12)', () => {
+    // The header's steps count eight chapters per role; a second numbering beside them ("פרק 1" at step 3) contradicted it.
+    const cards = Object.values(content.screens).flatMap((screen) => {
+      expect(screen.eyebrow ?? '', screen.screenId).not.toMatch(/פרק\s*\d/);
+      return Object.values(screen.sequences).flat().filter((beat) => beat.kind !== 'video' && beat.visual?.id === 'chapter');
+    });
+    expect(cards.length).toBe(8); // S02, S03, S04, S06, S08, S10, S11, S12
+    for (const card of cards) expect(Object.keys(card.kind !== 'video' && card.visual ? card.visual.props : {}).sort()).not.toContain('number');
+    for (const id of ['S02', 'S03', 'S04', 'S06', 'S08', 'S10', 'S11', 'S12']) expect(content.screens[id]!.eyebrow, id).toBeUndefined();
+    // The eyebrows that are not chapter numbers stay.
+    expect(content.screens.S01!.eyebrow).toBe('לפני שמתחילים');
+    expect(content.screens.S09!.eyebrow).toBe('סיום');
   });
 
   it('has every ready file in public/media and every archived file in archive/media', () => {
@@ -267,8 +295,11 @@ describe('content validation', () => {
   it('rejects composition props that do not fit the composition', () => {
     const raw = branchingRaw();
     const s06 = raw.screens['S06.json'] as { sequences: { enter: { visual: { props: Record<string, unknown> } }[] } };
-    s06.sequences.enter[0]!.visual.props = { number: '02' };
+    s06.sequences.enter[0]!.visual.props = { subtitle: 'בלי כותרת' };
     expect(problemsOf(() => buildContent(raw)).join('\n')).toContain('composition chapter props at title');
+    // A chapter card takes no number any more.
+    s06.sequences.enter[0]!.visual.props = { number: '02', title: 't' };
+    expect(problemsOf(() => buildContent(raw)).join('\n')).toContain('composition chapter props');
   });
 
   it('rejects references to unknown media, sequences and questions', () => {
@@ -337,7 +368,7 @@ describe('values wording (client request)', () => {
 
 describe('review of 2.12', () => {
   const NOT_SHOWN = new Set(['notes', 'note', 'visualDescription', 'source', 'verification']);
-  /** Every Hebrew string a learner can meet in a content object, with its path. Captions are transcripts of the recordings and are checked elsewhere. */
+  /** Every Hebrew string a learner can meet in a content object, with its path. */
   const strings = (value: unknown, where: string): Array<[string, string]> =>
     typeof value === 'string'
       ? /[\u0590-\u05FF]/.test(value)
@@ -354,6 +385,10 @@ describe('review of 2.12', () => {
     ...Object.values(content.scenarios).flatMap((s) => strings(s, s.scenarioId)),
     ...Object.values(content.questions).flatMap((q) => strings(q, q.questionId)),
   ];
+  /** Text of the media manifest that reaches the learner: the description shown or read out in place of a file. */
+  const mediaText = Object.values(content.media).map((asset): [string, string] => [`media.${asset.id}.alt`, asset.alt]);
+  /** Captions are shown on screen line by line, so each cue is learner text too. Their wording is the recordings'. */
+  const cueText = Object.entries(content.captions).flatMap(([id, file]) => file.cues.map((cue, i): [string, string] => [`captions.${id}[${i}]`, cue.text]));
   const word = (t: string) => new RegExp(`(?<![\\u0590-\\u05FF])${t}(?![\\u0590-\\u05FF])`);
   const journey = () => {
     const interaction = content.screens.S04!.interaction;
@@ -362,14 +397,31 @@ describe('review of 2.12', () => {
   };
   const points = (id: string) => journey().find((s) => s.id === id)!.points.map((p) => p.text);
 
-  it('ends no learner text with a full stop', () => {
+  it('ends no learner text with a full stop, captions included', () => {
     expect(learnerText.length).toBeGreaterThan(400);
-    expect(learnerText.filter(([, text]) => /\.["”]?$/.test(text)).map(([where]) => where)).toEqual([]);
+    expect(cueText.length).toBeGreaterThan(300);
+    expect([...learnerText, ...mediaText, ...cueText].filter(([, text]) => /\.["”]?$/.test(text)).map(([where]) => where)).toEqual([]);
+    // Only the last full stop went: sentences inside one string keep theirs, and questions keep their mark.
+    expect(content.captions['VID-REC-CLOSING-01']!.cues.map((c) => c.text)).toContain('הרופא המליץ על המשך טיפול. בוא נקבע את זה יחד');
+    expect(content.captions['AUDIO-S02-02']!.cues[0]!.text).toBe('ראית את שתי הגרסאות?');
+  });
+
+  it('still reads as sentences in the transcript: a full stop between cues that end a sentence, none after the last', () => {
+    const cues = content.captions['AUDIO-S04-01']!.cues;
+    const transcript = joinCues(cues);
+    expect(transcript).toMatch(/^התחנה הראשונה היא ההיערכות לקבלת המטופל\. עוד לפני שהמטופל נכנס, אנחנו יכולים/);
+    expect(transcript).toMatch(/שירות טוב מתחיל בהכנה טובה$/);
+    expect(joinCues(content.captions['AUDIO-S02-02']!.cues)).toBe('ראית את שתי הגרסאות? עכשיו תחשוב רגע: מה היה ההבדל המשמעותי ביותר ביניהן? בחר את התשובה המתאימה ביותר');
+    // A cue that stops mid-sentence is marked, so no full stop is put in the middle of the sentence.
+    expect(joinCues(content.captions['AUDIO-S03-03']!.cues)).toContain('זה אומר לעשות את המיטב במסגרת התפקיד והאפשרויות שלנו כדי למצוא מענה מתאים');
+    const midSentence = Object.entries(content.captions).flatMap(([id, file]) => file.cues.filter((c) => c.runsOn).map(() => id));
+    expect(midSentence).toEqual(['AUDIO-S03-03', 'AUDIO-S06-CLN1-FB-B']);
+    for (const [id, file] of Object.entries(content.captions)) expect(joinCues(file.cues), id).not.toMatch(/[,:]\.|\.\.|\.$/);
   });
 
   it('calls the three service principles "עקרונות", not "ערכים"', () => {
     const old = word('[הלבמוש]*ערכ?[ךי]ם?');
-    expect(learnerText.filter(([, text]) => old.test(text)).map(([where]) => where)).toEqual([]);
+    expect([...learnerText, ...mediaText].filter(([, text]) => old.test(text)).map(([where]) => where)).toEqual([]);
     expect(content.screens.S03!.title).toBe('שלושת עקרונות השירות');
     expect(content.screens.S03!.chapter).toBe('שלושה עקרונות');
     expect(ui.values.index).toBe('שלושת העקרונות');
@@ -396,13 +448,11 @@ describe('review of 2.12', () => {
     for (const role of content.roles) expect(Object.keys(role).sort(), role.id).toEqual(['id', 'label', 'questionTrack', 'scenarioTrack']);
   });
 
-  it('gives journey stations 1, 2 and 5 the points agreed in the review', () => {
-    expect(points('prep')).toEqual(['דלפק וחדר מסודרים', 'תג שם גלוי', 'מערכות פועלות ומערכת ניהול התורים מוכנה', 'היכרות עם המידע הרלוונטי ועדכון על עיכובים צפויים']);
+  it('gives journey stations 1, 2 and 5 the points agreed in the reviews of 2.12 and 7.12', () => {
+    expect(points('prep')).toEqual(['סביבת עבודה מסודרת', 'תג שם גלוי', 'מערכות פועלות ומערכת ניהול התורים מוכנה', 'היכרות עם המידע הרלוונטי ועדכון על עיכובים צפויים']);
     expect(points('contact')).toEqual(['קשר עין וחיוך', 'הצגה עצמית', 'פנייה למטופל בשמו']);
     expect(points('followup')).toEqual([
       'עמידה במה שהבטחנו למטופל, למשל עדכון כשמתפנה תור מרשימת ההמתנה',
-      'מעקב אחר המשך סדרת טיפולים',
-      'בירור לגבי תור שלא התקיים',
       'יצירת קשר אחרי טיפול מורכב, בהתאם לתפקיד ולנהלים',
       'בסיום הביקור נשלח למטופל סקר שביעות רצון, שעוזר לנו להמשיך ולשפר את השירות',
     ]);
@@ -412,6 +462,67 @@ describe('review of 2.12', () => {
     const b = content.scenarios['SC-COM-01']!.options.find((o) => o.id === 'B')!;
     expect(b.feedback).toContain('מכירים בהמתנה של יוסי');
     expect(JSON.stringify(b)).not.toContain('מכירים בתחושה');
+  });
+});
+
+describe('review of 7.12', () => {
+  const journey = () => {
+    const interaction = content.screens.S04!.interaction;
+    if (interaction?.type !== 'journey') throw new Error('S04 must be the journey');
+    return interaction.stages;
+  };
+  const stage = (id: string) => journey().find((s) => s.id === id)!;
+  const text = (id: string) => JSON.stringify(content.screens[id]);
+
+  it('shows the agreed wording in S03, S04 and S06', () => {
+    expect(text('S03')).toContain('מבררים אם יש צורך נוסף');
+    expect(text('S03')).not.toContain('לא משאירים סימני שאלה');
+    expect(stage('prep').points[0]!.text).toBe('סביבת עבודה מסודרת');
+    expect(stage('contact').summary).toBe('כאן נבנה הקשר עם המטופל');
+    expect(stage('closing').points.at(-1)!.text).toBe('וידוא שהמטופל יודע מה עליו לעשות בהמשך');
+    expect(stage('followup').points).toHaveLength(3);
+    expect(text('S04')).not.toMatch(/סדרת טיפולים|תור שלא התקיים|לסדר ולזהות/);
+    expect(content.screens.S04!.learningObjective).toBe('להכיר ולזהות חמש נקודות מגע בדיאלוג השירותי');
+    const card = content.screens.S06!.sequences.enter![0]!;
+    expect(card.kind === 'composition' && card.visual.props).toEqual({ title: 'תרחישים מהשטח' });
+  });
+
+  it('lists every recording that now differs from the screen under Open, in the table format', () => {
+    const doc = fs.readFileSync(path.resolve(__dirname, '../../docs/narration-changes.md'), 'utf8');
+    const open = doc.slice(doc.indexOf('## Open'), doc.indexOf('## Resolved'));
+    const section = open.slice(open.indexOf('**Review of 7.12'));
+    expect(section).toContain('| Media | Where | Now | Should be |');
+    for (const id of ['AUDIO-S03-04', 'AUDIO-S04-01', 'AUDIO-S04-02', 'AUDIO-S04-04', 'AUDIO-S04-05', 'AUDIO-S02-03-REC'])
+      expect(section.split('\n').filter((line) => line.startsWith(`| \`${id}\``)), id).toHaveLength(1);
+    // The recordings themselves were not touched: the captions still carry what is said.
+    const said = (id: string) => content.captions[id]!.cues.map((c) => c.text).join(' ');
+    expect(said('AUDIO-S03-04')).toContain('סימני שאלה');
+    expect(said('AUDIO-S04-01')).toContain('דלפק וחדר מסודרים');
+    expect(said('AUDIO-S04-02')).toContain('כאן נוצר הרושם האישי הראשון');
+    expect(said('AUDIO-S04-04')).toContain('מה מצופה ממנו');
+    expect(said('AUDIO-S04-05')).toContain('סדרת טיפולים');
+  });
+
+  it('anchors the crop of STILL-PREP-01 in the opening on the person, and of nothing else', () => {
+    const opening = content.screens.S00!.sequences.enter!.find((beat) => beat.kind !== 'video' && beat.visual?.id === 'opening')!;
+    const props = (opening.kind !== 'video' && opening.visual ? opening.visual.props : {}) as { photos: string[]; focus?: Record<string, string> };
+    expect(props.photos[0]).toBe('STILL-PREP-01');
+    expect(props.focus).toEqual({ 'STILL-PREP-01': '19% 50%' });
+  });
+
+  it('lays a button over every station of the animated ring, on the node the composition draws', () => {
+    for (const frame of [FRAME.landscape, FRAME.portrait]) {
+      const { box, left, top, labelWidth, labelGap } = ringLayout(frame.width, frame.height);
+      const d = box * RING_NODE;
+      for (let i = 0; i < 5; i++) {
+        const p = cyclePoint(i, 5);
+        // Node and title stay inside the frame, so the button over them is reachable in full.
+        expect(left + p.x * box - d / 2 - (labelSide(i, 5) === 'left' ? labelGap + labelWidth : 0)).toBeGreaterThanOrEqual(0);
+        expect(left + p.x * box + d / 2 + (labelSide(i, 5) === 'right' ? labelGap + labelWidth : 0)).toBeLessThanOrEqual(frame.width);
+        expect(top + p.y * box - d / 2).toBeGreaterThanOrEqual(0);
+        expect(top + p.y * box + d / 2).toBeLessThanOrEqual(frame.height);
+      }
+    }
   });
 });
 

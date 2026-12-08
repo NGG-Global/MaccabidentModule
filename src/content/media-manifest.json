@@ -597,6 +597,14 @@
     "approvalStatus": "DRAFT"
   },
   {
+    "id": "AUDIO-S02-03-REC",
+    "kind": "audio",
+    "status": "missing",
+    "alt": "משוב ההשוואה בדלפק הקבלה",
+    "notes": "Requested in the review of 7.12; not recorded yet. The explanation of S02 alone, reduced to what the receptionist does in VID-COMPARE-B-01. The script and what to change in S02 when the file arrives are in docs/narration-changes.md. Until then S02 plays AUDIO-S02-03.",
+    "approvalStatus": "DRAFT"
+  },
+  {
     "id": "AUDIO-S10-01",
     "kind": "audio",
     "status": "ready",
@@ -637,7 +645,7 @@
     "kind": "audio",
     "status": "ready",
     "src": "AUDIO-S03-01.mp3",
-    "alt": "פתיח שלושת הערכים",
+    "alt": "פתיח שלושת העקרונות",
     "source": "md5.mp3 (re-recorded 2026-12-02, review of 2.12)",
     "verification": "Re-recorded 2026-12-02 with the script of the review of 2.12. Identified by comparing its sound with the earlier recording and by its place in the delivered order (speech-to-text was not available in this session). Not yet checked word for word.",
     "captionsId": "AUDIO-S03-01",
@@ -769,7 +777,7 @@
     "kind": "audio",
     "status": "ready",
     "src": "AUDIO-S03-FB-01.mp3",
-    "alt": "קריינות משוב לתרגיל הערכים",
+    "alt": "קריינות משוב לתרגיל העקרונות",
     "source": "md6.mp3 (re-recorded 2026-12-02, review of 2.12)",
     "verification": "Re-recorded 2026-12-02 with the script of the review of 2.12. Identified by comparing its sound with the earlier recording and by its place in the delivered order (speech-to-text was not available in this session). Not yet checked word for word.",
     "captionsId": "AUDIO-S03-FB-01",
@@ -1164,7 +1172,7 @@
     "id": "ANIM-VALUES-01",
     "kind": "animation",
     "status": "missing",
-    "alt": "שלושת ערכי השירות",
+    "alt": "שלושת עקרונות השירות",
     "notes": "Superseded by the Remotion value compositions.",
     "approvalStatus": "DRAFT"
   }

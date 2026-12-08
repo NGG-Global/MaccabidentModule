@@ -153,7 +153,6 @@ export function App({ store, tracker, lms = noLms }: Props) {
           <MediaPrefsProvider>
             <ScreenNavProvider value={setNav}>
             <Shell
-              screen={screen}
               chapters={flow.chapters(state)}
               canGoBack={canGoBack}
               canGoNext={canGoNext}
