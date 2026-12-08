@@ -1,0 +1,114 @@
+{
+  "_comment": "Where the badge sits on the receptionist in each clip. anchor: badge centre in the first frame (px, 1280x720); roi: the region whose motion carries the badge; width: badge width in the first frame (px); turn: how far the badge faces away from the camera (deg, rotateY); corrections: [frame, dx, dy] nudges in first-frame pixels, interpolated, for slow drift of the tracker",
+  "VID-COMPARE-A-01": {
+    "anchor": [
+      1072,
+      470
+    ],
+    "roi": [
+      990,
+      380,
+      1170,
+      560
+    ],
+    "width": 42,
+    "turn": -18,
+    "corrections": []
+  },
+  "VID-COMPARE-B-01": {
+    "anchor": [
+      440,
+      455
+    ],
+    "roi": [
+      290,
+      380,
+      470,
+      520
+    ],
+    "width": 36,
+    "turn": 30,
+    "corrections": []
+  },
+  "VID-CARE-01": {
+    "anchor": [
+      905,
+      432
+    ],
+    "roi": [
+      830,
+      350,
+      1010,
+      520
+    ],
+    "width": 40,
+    "turn": -20,
+    "corrections": []
+  },
+  "VID-REC-CLOSING-01": {
+    "anchor": [
+      1018,
+      450
+    ],
+    "roi": [
+      900,
+      360,
+      1100,
+      560
+    ],
+    "width": 40,
+    "turn": -15,
+    "corrections": []
+  },
+  "VID-SERVICE-01": {
+    "anchor": [
+      972,
+      388
+    ],
+    "roi": [
+      890,
+      240,
+      1030,
+      400
+    ],
+    "width": 20,
+    "turn": -15,
+    "corrections": [
+      [
+        96,
+        0,
+        0
+      ],
+      [
+        144,
+        1,
+        4
+      ],
+      [
+        192,
+        1,
+        5
+      ],
+      [
+        239,
+        1,
+        5
+      ]
+    ]
+  },
+  "VID-REC-REFERRAL-01": {
+    "anchor": [
+      1050,
+      392
+    ],
+    "roi": [
+      950,
+      220,
+      1110,
+      405
+    ],
+    "width": 22,
+    "turn": -15,
+    "corrections": []
+  }
+}
