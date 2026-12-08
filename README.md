@@ -144,6 +144,9 @@ Narration timing: every animated line has an `at` time in seconds taken from
 word timings of the actual narration, so animation follows the voice and never
 cuts it off. Compositions render 16:9 on wide screens and 4:5 on phones.
 
+Video tooling: `video-tools/name-tag/` adds the receptionist's name badge to the reception clips (tracking with
+OpenCV, render with Remotion through `scripts/render-name-tag.mjs`). It is not part of the app or the build; see its README.
+
 ## Analytics
 
 Events: `course_started`, `screen_viewed`, `narration_started`,
