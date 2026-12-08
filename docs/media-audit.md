@@ -36,27 +36,27 @@ Generated from `src/content/media-manifest.json` and `src/content/captions.json`
 | `AUDIO-S00-01` | S00 | ready | 50.678 | S00_01_Welcome.mp3 |  |
 | `AUDIO-S01-01` | S01 | ready | 24.189 | S01_01_Role_Selection.mp3 |  |
 | `AUDIO-S02-01` | S02 | ready | 16.771 | S02_01_Introduction.mp3 |  |
-| `AUDIO-S02-02` | S02 | ready | 9.091 | S02_02_Comparison_Question.mp3 |  |
-| `AUDIO-S02-03` | S02, S10–S12 | ready | 20.349 | S02_03_Comparison_Feedback.mp3 |  |
-| `AUDIO-S02-03-REC` | S02 | missing |  |  | Requested in the review of 7.12: the explanation of S02 alone, reduced to what the receptionist does in the clip. Script in `narration-changes.md`. Not played until it is supplied. |
+| `AUDIO-S02-02` | S02, S10–S12 | ready | 10.188 | ElevenLabs_2026-12-08T10_48_26________gen_s0_sim75_v4.mp3 | Re-recorded 2026-12-08: one wording for every role ("מה נעשה אחרת בגרסה השנייה, ואיך זה השפיע על יוסי?"). Checked word for word by speech-to-text (item 17). |
+| `AUDIO-S02-03` | S10–S12 | ready | 20.349 | S02_03_Comparison_Feedback.mp3 | S02 moved to `AUDIO-S02-03-REC` on 2026-12-08; S10–S12 keep this recording. |
+| `AUDIO-S02-03-REC` | S02 | ready | 22.439 | ElevenLabs_2026-12-08T10_46_36________gen_s0_sim75_v4.mp3 | The explanation of S02 alone, reduced to what the receptionist does in the clip (review of 7.12). Checked word for word by speech-to-text (item 17). |
 | `AUDIO-S10-01` | S10 | ready | 15.961 | ElevenLabs_2026-12-03T11_27_30________gen_s0_sim75_v4.mp3 | "Meet Yossi" for the assistant. Checked word for word by speech-to-text (item 15). |
 | `AUDIO-S11-01` | S11 | ready | 15.151 | ElevenLabs_2026-12-03T11_27_52________gen_s0_sim75_v4.mp3 | "Meet Yossi" for the dentist. Checked word for word by speech-to-text (item 15). |
 | `AUDIO-S12-01` | S12 | ready | 16.274 | ElevenLabs_2026-12-03T11_28_14________gen_s0_sim75_v4.mp3 | "Meet Yossi" for the hygienist. Checked word for word by speech-to-text (item 15). |
 | `AUDIO-S03-01` | S03 | ready | 17.554 | ElevenLabs_2026-11-30T21_04_25________gen_s0_sim75_v4.mp3 | Re-recorded 2026-11-30: "בא לידי ביטוי". |
 | `AUDIO-S03-02` | S03 | ready | 32.758 | ElevenLabs_2026-11-30T21_05_23________gen_s0_sim75_v4.mp3 | Re-recorded 2026-11-30: new definition, including "חמלה". |
 | `AUDIO-S03-03` | S03 | ready | 33.306 | S03_03_Going_Extra_Mile.mp3 |  |
-| `AUDIO-S03-04` | S03 | ready | 31.321 | S03_04_Accompanying_You.mp3 |  |
+| `AUDIO-S03-04` | S03 | ready | 33.489 | ElevenLabs_2026-12-08T10_40_41________gen_s0_sim75_v4.mp3 | Re-recorded 2026-12-08: "בכל שלב אנחנו מבררים אם יש למטופל צורך נוסף". Checked word for word by speech-to-text (item 17). |
 | `AUDIO-S04-00` | S04 | ready | 27.246 | ElevenLabs upload 2f39a0c0 |  |
-| `AUDIO-S04-01` | S04 | ready | 25.626 | ElevenLabs upload f22e5d6e |  |
-| `AUDIO-S04-02` | S04 | ready | 23.406 | ElevenLabs upload 98c955cd |  |
+| `AUDIO-S04-01` | S04 | ready | 26.514 | ElevenLabs_2026-12-08T10_42_53________gen_s0_sim75_v4.mp3 | Re-recorded 2026-12-08: "סביבת עבודה מסודרת". Checked word for word by speech-to-text (item 17). |
+| `AUDIO-S04-02` | S04 | ready | 22.674 | ElevenLabs_2026-12-08T10_43_55________gen_s0_sim75_v4.mp3 | Re-recorded 2026-12-08: "כאן נבנה הקשר עם המטופל". Checked word for word by speech-to-text (item 17). |
 | `AUDIO-S04-03` | S04 | ready | 27.402 | ElevenLabs_2026-11-30T21_06_25________gen_s0_sim75_v4.mp3 | Re-recorded 2026-11-30: "התחנה השלישית"; "אמפתיה וחמלה". |
-| `AUDIO-S04-04` | S04 | ready | 29.309 | ElevenLabs upload 3fa15816 |  |
-| `AUDIO-S04-05` | S04 | ready | 36.127 | ElevenLabs_2026-11-30T21_07_13________gen_s0_sim75_v4.mp3 | Re-recorded 2026-11-30: adds the satisfaction-survey sentence. |
+| `AUDIO-S04-04` | S04 | ready | 29.074 | ElevenLabs_2026-12-08T10_45_37________gen_s0_sim75_v4.mp3 | Re-recorded 2026-12-08: "מה עליו לעשות בהמשך". Checked word for word by speech-to-text (item 17). |
+| `AUDIO-S04-05` | S04 | ready | 40.673 | ElevenLabs_2026-12-08T10_46_11________gen_s0_sim75_v4.mp3 | Re-recorded 2026-12-08: "אחרי טיפול מורכב, אנחנו גם יוצרים איתו קשר, בהתאם לתפקיד ולנהלים" replaces the two examples. Checked word for word by speech-to-text (item 17). |
 | `AUDIO-S04-06` | S04 | ready | 16.353 | ElevenLabs_2026-11-30T21_08_05________gen_s0_sim75_v4.mp3 | Re-recorded 2026-11-30: "מתוך היום-יום במרפאה". |
 | `AUDIO-S03-FB-01` | S03 | ready | 16.117 | ElevenLabs upload 60731d8f |  |
 | `AUDIO-S07` | — | missing |  | — | Not needed: S07 was removed from the course (24.11). |
-| `AUDIO-S08` | S08 | missing |  | — | Not supplied. The S05-S09 archive contains narration for S05 and S06 only. |
-| `AUDIO-S09` | S09 | missing |  | — | Not supplied. The S05-S09 archive contains narration for S05 and S06 only. |
+| `AUDIO-S08` | S08 | ready | 18.442 | ElevenLabs_2026-12-08T10_49_01________gen_s0_sim75_v4.mp3 | Plays with the result. Checked word for word by speech-to-text (item 17). |
+| `AUDIO-S09` | S09 | missing |  | — | Not supplied. Not in the S05-S09 archive, and not among the recordings of 2026-12-08. |
 | `AUDIO-S05-*`, `AUDIO-S06-*` (29 files) | S05, S06 | ready | | S05-S09.zip | See [`audio/s05-s06-report.md`](audio/s05-s06-report.md) |
 
 ## Findings
@@ -70,6 +70,8 @@ Generated from `src/content/media-manifest.json` and `src/content/captions.json`
 6. **Bitstream defect.** The delivered H.264 streams failed to decode in Chromium when seeked. The web copies were re-encoded to clean 720p H.264 (keyframe every second, AAC 160 kb/s); the original uploads are unchanged.
 7. **Consistency.** The regenerated reception clips (V02A, V02B, V10 and the farewell VID-SERVICE-01) and the corrected VID-CARE-01 show the receptionist without a headset. V07 now plays after the preferred answer in SC-CLN-01: the actor may differ and the tablet shows an AI-generated dental image that needs clinical review. V10 plays after the preferred answer in SC-REC-01 and shows a card going into a wallet; confirm it does not imply payment.
 
+17. **Re-recorded narration (2026-12-08).** Ten recordings added as delivered (MP3, 44.1 kHz mono, about 130–140 kb/s, not re-encoded): `AUDIO-S03-04`, `AUDIO-S04-01`, `AUDIO-S04-02`, `AUDIO-S04-04`, `AUDIO-S04-05`, `AUDIO-S02-02`, `AUDIO-S06-REC1-FB-B`, `AUDIO-S05-FB-B`, and two new ones, `AUDIO-S02-03-REC` and `AUDIO-S08`. Each was identified by its content and checked word for word by local speech-to-text (a Hebrew Whisper model); its captions are that transcription, split at the pauses, and the timed lines on screen follow its words. `AUDIO-S09` was not among them and is still missing.
+
 ## Captions
 
 Captions and transcripts are the machine transcription, corrected by hand only where the error was certain (for example "יחולם" → "לכולם", "מכבי דנט" → "מכבידנט"). Status in `captions.json` is `machine-transcribed`. They must be checked against the approved scripts before release.
@@ -77,7 +79,7 @@ Captions and transcripts are the machine transcription, corrected by hand only w
 ## Brand
 
 The logo (`LOGO-MACCABIDENT-01.png`) was supplied directly. Interface colours are sampled from it: violet `#7F68D7`, navy `#02428E`, blue `#0090D2`. No official brand guide was supplied; fonts (Frank Ruhl Libre, Heebo) are an interim choice.
-9. **S05–S09 narration.** 29 recordings arrived in `S05-S09.zip`; all belong to S05 and S06. S08 and S09 have no narration yet (S07 was later removed from the course). Mapping, transcripts and report: [`audio/s05-s06-report.md`](audio/s05-s06-report.md).
+9. **S05–S09 narration.** 29 recordings arrived in `S05-S09.zip`; all belong to S05 and S06. S08 and S09 had no narration then (S07 was later removed from the course; S08 was recorded on 2026-12-08, item 17). Mapping, transcripts and report: [`audio/s05-s06-report.md`](audio/s05-s06-report.md).
 10. **Archived (2026-11-25).** Three files not used by any screen were moved to `archive/media/`, outside the build: `VID-AST-WELCOME-01.mp4` (V05), `POSTER-VID-AST-WELCOME-01.jpg` and `STILL-CORRIDOR-01.jpg` (2.35 MB). Their manifest entries are kept with status `archived`; see `archive/README.md` to restore.
 11. **Re-recorded narration (2026-11-30).** `AUDIO-S03-01`, `AUDIO-S03-02`, `AUDIO-S04-03`, `AUDIO-S04-05`, `AUDIO-S04-06` and `AUDIO-S05-FB-A` were replaced with the corrected scripts, verified word for word by local speech-to-text; captions and on-screen timings follow the new recordings (`docs/narration-changes.md`).
 12. **Regenerated clips (2026-11-25).** V02A, V02B, V03, V05, V10 and the farewell clip (VID-SERVICE-01) were replaced by regenerated versions with the same dialogue. V05 returned from the archive to SC-AST-01; its poster came back with it, and the old still `STILL-CORRIDOR-01.jpg` stays archived.

@@ -16,50 +16,31 @@ here until new media replaces the old.
 | Media | Where | Now | Should be |
 |---|---|---|---|
 | `VID-COMPARE-A-01`, `VID-COMPARE-B-01` | S02, the two versions | The receptionist is standing; Yossi says "יש לי תור לעשר" | The receptionist seated (review of 30.11). Yossi's line could match the arrival film ("יש לי תור לשעה עשר") |
-| `AUDIO-S04-05` | S04, station 5 | The new recording no longer says "יצירת קשר לאחר טיפול מורכב"; the on-screen point still shows it, with "בהתאם לתפקיד ולנהלים" | Either drop the point or add the phrase back to the narration: to decide with Maccabident |
-| All recordings and clips of 2.12 | | Captions are the scripts, timed to the pauses (`script-aligned`) | A word-for-word check by local speech-to-text, which was not available on 2.12 |
-
-**Review of 7.12: on-screen text changed, narration still to be re-recorded.** The text on screen was updated; the
-recordings and their captions still carry the earlier wording.
-
-| Media | Where | Now | Should be |
-|---|---|---|---|
-| `AUDIO-S03-04` | S03, principle 3 ("מלווים אותך לאורך הדרך"), first step | The recording says "לכן, חשוב שלא נשאיר את המטופל עם סימני שאלה"; the screen shows "מבררים אם יש צורך נוסף" | A sentence that says what the screen shows, about checking whether there is a further need. Wording to be approved |
-| `AUDIO-S04-01` | S04, station 1, first point | The recording says "דלפק וחדר מסודרים"; the screen shows "סביבת עבודה מסודרת" | "סביבת עבודה מסודרת" |
-| `AUDIO-S04-02` | S04, station 2, summary line | The recording says "כאן נוצר הרושם האישי הראשון"; the screen shows "כאן נבנה הקשר עם המטופל" | "כאן נבנה הקשר עם המטופל" |
-| `AUDIO-S04-04` | S04, station 4, third point | The recording says "ולוודא שהמטופל יודע מה מצופה ממנו"; the screen shows "וידוא שהמטופל יודע מה עליו לעשות בהמשך" | "ולוודא שהמטופל יודע מה עליו לעשות בהמשך" |
-| `AUDIO-S04-05` | S04, station 5 | The recording says "כך גם במעקב אחר המשך סדרת טיפולים או בבירור לגבי תור שלא התקיים, בהתאם לתפקיד ולנהלים"; the two points "מעקב אחר המשך סדרת טיפולים" and "בירור לגבי תור שלא התקיים" were removed from the screen, so from 20.5 to 25.9 s the narration has no point beside it | The sentence without the two examples. To be settled together with the row on "יצירת קשר לאחר טיפול מורכב" above, since "בהתאם לתפקיד ולנהלים" closes the same sentence |
-| `AUDIO-S02-03-REC` (new recording) | S02, the explanation after the question | S02 plays `AUDIO-S02-03`, the explanation it shares with S10–S12. It speaks of "מקשיבים ומסבירים מה עומד לקרות", and the screen shows "קשר אישי", "הקשבה", "הסבר מה עומד לקרות". In `VID-COMPARE-B-01` the receptionist says only "בוקר טוב, ברוך הבא. בוא נבדוק יחד": no name, no self-introduction, no explanation of the next step | The script below. S10–S12 keep `AUDIO-S02-03` |
-
-**`AUDIO-S02-03-REC`, script for recording** (decided in the review of 7.12: the content of S02 is reduced to what
-the clip shows):
-
-> בשתי הגרסאות יוסי הגיע לאותה מרפאה, לאותו תור ולאותו טיפול, אבל חוויית השירות שלו הייתה שונה. כשאנחנו עוצרים, מקבלים את המטופל בקשר עין, בחיוך ובברכה, ולוקחים על עצמנו את הבירור, אנחנו עוזרים לו להרגיש שרואים אותו. וזה בדיוק המקום שבו תפיסת השירות שלנו מתחילה לקבל משמעות
-
-When the recording arrives, in `src/content/screens/S02.json`, sequence `feedback`:
-
-1. Point the narration at `AUDIO-S02-03-REC` (already in the manifest as not supplied: set it to ready with its
-   file, measured duration and captions).
-2. Replace the three `practices` of the `compareFeedback` composition with "קשר עין וחיוך", "ברכה אישית",
-   "לוקחים את הבירור", and re-time every `at` in the block to the new recording.
-3. Leave S10, S11 and S12 as they are. Until then S02 keeps the current recording and the current visual, so that
-   what is heard and what is shown do not contradict each other.
-
-The question of S02 (`Q-S02-01`) spoke of "הקשבה" and "הסבר מה עומד לקרות" in its feedback. It was replaced in the
-questions round of the review of 7.12 (below) and now matches what the clip shows.
-
-**Review of 7.12, questions and exercises: on-screen text changed, narration still to be re-recorded.**
-
-| Media | Where | Now | Should be |
-|---|---|---|---|
-| `AUDIO-S02-02` (low priority) | S02, S10, S11, S12, the question | The recording asks "מה היה ההבדל המשמעותי ביותר ביניהן?"; the question on screen is now worded for each role, e.g. in S02 "מה עשתה הנציגה בגרסה ב' שגרם ליוסי לחוויה אחרת?" | Can stay: the recording asks the general question and the screen narrows it. If re-recorded, one recording per role that reads the question on screen |
-| `AUDIO-S06-REC1-FB-B` | S06, SC-REC-01, feedback for answer B | The recording says "נכנסים לתיק, מציגים ליוסי את המלצות הרופא ומתאמים איתו את ההמשך"; the text on screen adds "ומראים שאפשר להמשיך גם באפליקציה". No timed point was added to the visual | "...ומתאמים איתו את ההמשך, ומראים לו שאפשר להמשיך גם באפליקציה" |
-| `AUDIO-S05-FB-B` | S06, SC-COM-01, feedback for answer B | The recording says "אנחנו מכירים בהמתנה של יוסי, מציעים פעולה ממשית ולא מבטיחים משהו שאנחנו לא יודעים"; the text on screen adds "עדיף לעדכן אותו על העיכוב ביוזמה, לפני שהוא נאלץ לגשת ולשאול" | A sentence after "...שאנחנו לא יודעים": "ועדיף לעדכן אותו על העיכוב ביוזמה, לפני שהוא נאלץ לגשת ולשאול" |
-
-The preferred answer of SC-REC-01 now ends with "את התורים תוכל לראות גם באפליקציה". The clip `VID-REC-CLOSING-01`
-that follows the feedback illustrates the answer and does not include this sentence; it was not changed.
+| `AUDIO-S09` | S09, the conclusion | Not supplied; S09 runs with on-screen text and says that the narration is missing | A recording of the conclusion |
+| The other recordings and clips of 2.12 (those whose captions in `captions.json` are still `script-aligned`) | | Captions are the scripts, timed to the pauses | A word-for-word check by local speech-to-text, which was not available on 2.12 |
 
 ## Resolved
+
+**8.12, re-recorded narration (reviews of 7.12).** Ten recordings arrived on 8.12 and were identified by their
+content and checked word for word by local speech-to-text (a Hebrew Whisper model; no file left the session). Their
+captions are that transcription, split at the pauses, and every timed line on screen follows its words. The recording
+is the reference: where it differs from the text on screen, the screen was changed.
+
+| Media | Where | What the recording says now | Change on screen |
+|---|---|---|---|
+| `AUDIO-S03-04` | S03, principle 3 | "לכן, בכל שלב אנחנו מבררים אם יש למטופל צורך נוסף" | None; lead, five steps and closing re-timed |
+| `AUDIO-S04-01` | S04, station 1 | "סביבת עבודה מסודרת, תג שם גלוי" | None; four points re-timed |
+| `AUDIO-S04-02` | S04, station 2 | "כאן נבנה הקשר עם המטופל" | None; three points re-timed |
+| `AUDIO-S04-04` | S04, station 4 | "ולוודא שהמטופל יודע מה עליו לעשות בהמשך"; also "הטיפול או המפגש אולי יסתיימו" (was "הסתיימו") | None; three points re-timed |
+| `AUDIO-S04-05` | S04, station 5 | "אחרי טיפול מורכב, אנחנו גם יוצרים איתו קשר, בהתאם לתפקיד ולנהלים", in place of the two examples. This also settles the earlier row on "יצירת קשר לאחר טיפול מורכב" | None; the point on a complex treatment now appears with that sentence (19.5 s), the other two re-timed |
+| `AUDIO-S02-03-REC` (new) | S02, the explanation | The script of the review of 7.12, word for word | S02 plays it; the practices are "קשר עין וחיוך", "ברכה אישית", "לוקחים את הבירור"; every line re-timed. S10–S12 keep `AUDIO-S02-03` |
+| `AUDIO-S02-02` | S02, S10, S11, S12, the question | "מה נעשה אחרת בגרסה השנייה, ואיך זה השפיע על יוסי?": one wording for every role | None; the question on screen still narrows it for each role |
+| `AUDIO-S06-REC1-FB-B` | SC-REC-01, feedback for answer B | Adds, after the continuity sentence: "בנוסף, מראים לו שאפשר להמשיך גם באפליקציה" | Feedback text follows the recording's order: "...יוסי לא צריך לזכור או להסביר דבר. בנוסף, מראים לו שאפשר להמשיך גם באפליקציה"; a fourth point "מראים שאפשר להמשיך באפליקציה" at 13.7 s |
+| `AUDIO-S05-FB-B` | SC-COM-01, feedback for answer B | Adds: "ועוד יותר טוב, לעדכן אותו על העיכוב באופן יזום, עוד לפני שהוא נאלץ לגשת ולשאול" | Feedback text takes that sentence; a fourth point "מעדכנים ביוזמה, לפני שהוא שואל" at 9.2 s |
+| `AUDIO-S08` (new) | S08, the result | The score, the review of every decision, a suggestion to read the explanations, and a second attempt if needed | None; plays with the result |
+
+The clip `VID-REC-CLOSING-01`, which follows the feedback of SC-REC-01 (the preferred answer, which ends with "את התורים תוכל לראות גם
+באפליקציה") illustrates the answer and does not include the app sentence; it was not changed.
 
 **3.12, "Meet Yossi" in the opening scenes by role.** `AUDIO-S10-01` (assistant), `AUDIO-S11-01` (dentist) and
 `AUDIO-S12-01` (hygienist) were recorded from the scripts and checked word for word by local speech-to-text (a
