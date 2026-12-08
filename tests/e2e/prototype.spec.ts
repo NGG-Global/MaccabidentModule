@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import {
   collectEvents,
+  correctOf,
   countPlayCalls,
   DONE_OPENING,
   DONE_S03,
@@ -10,6 +11,8 @@ import {
   finishSequence,
   forward,
   heading,
+  matchAllPrinciples,
+  openAction,
   next,
   playCalls,
   seedProgress,
@@ -87,11 +90,12 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
   await expect(page.getByTestId('step-tracker').getByRole('listitem').nth(1)).toHaveAttribute('aria-current', 'step');
   await expect(forward(page, 'להסבר')).toBeDisabled();
   await expectFitsWindow(page, 'S11 question');
-  await page.getByText('הטיפול יהיה בהכרח מהיר יותר').click();
+  await page.getByText('הטאבלט, כלומר האמצעי החזותי').click();
   await page.getByRole('button', { name: 'בדיקה' }).click();
   await expect(page.getByTestId('feedback')).toHaveAttribute('data-correct', 'false');
+  await expect(page.getByTestId('feedback')).toContainText('הכלי עוזר, אבל ההבדל הוא שהרופא עצר, הסביר והזמין שאלות'); // its own feedback
   await page.getByRole('button', { name: 'ניסיון נוסף' }).click();
-  await page.getByText('מסביר מה ייעשה ומזמין את יוסי לשאול').click();
+  await page.getByText('הרופא הסביר מראש מה ייעשה והזמין את יוסי לשאול').click();
   await page.getByRole('button', { name: 'בדיקה' }).click();
   await expect(page.getByTestId('feedback')).toHaveAttribute('data-correct', 'true');
   // Step 3: the narrated, animated explanation.
@@ -109,12 +113,12 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
   await expect(forward(page, 'לתרגול')).toHaveAttribute('data-ready', 'true'); // the step is done: continue is highlighted
   await forward(page, 'לתרגול').click();
   await expect(next(page)).toBeDisabled();
+  await openAction(page, 'delay-update');
   await page.getByTestId('match-delay-update').getByRole('button', { name: 'מלווים אותך לאורך הדרך' }).click();
   await expect(page.getByTestId('match-delay-update')).toContainText('לא בדיוק');
   await page.getByTestId('match-delay-update').getByRole('button', { name: 'רואים אותך' }).click();
-  await page.getByTestId('match-adapt-explanation').getByRole('button', { name: 'מתאמצים למענך' }).click();
-  await page.getByTestId('match-next-step').getByRole('button', { name: 'מלווים אותך לאורך הדרך' }).click();
-  await expect(page.getByTestId('match-progress')).toHaveText('3 מתוך 3 הותאמו');
+  await matchAllPrinciples(page);
+  await expect(page.getByTestId('match-progress')).toHaveText('6 מתוך 6 הותאמו');
   await waitForStage(page, (s) => s.key === 'exerciseFeedback' && s.status === 'playing'); // spoken feedback after the exercise
   await expect(page.getByTestId('exercise-summary')).toBeVisible();
   await expectFitsWindow(page, 'S03 exercise');
@@ -158,7 +162,7 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
   expect(count('screen_viewed')).toBe(5);
   expect(count('video_started')).toBeGreaterThanOrEqual(3);
   expect(count('narration_started')).toBeGreaterThanOrEqual(12);
-  expect(count('question_answered')).toBe(6);
+  expect(count('question_answered')).toBe(9); // S11: a wrong try and the answer; S03: a wrong try and six matches
   expect(count('journey_stage_viewed')).toBe(5);
   // Finishing the introduction chapter does not complete the course.
   expect(count('course_completed')).toBe(0);
@@ -175,7 +179,7 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
 test('progress survives a refresh: same screen, nothing plays until the learner presses play', async ({ page }) => {
   const { events } = collectEvents(page);
   await countPlayCalls(page);
-  await seedProgress(page, { currentScreenId: 'S03', completed: ['S00', 'S01', 'S10'], answers: { 'Q-S10-01': ['A'] } });
+  await seedProgress(page, { currentScreenId: 'S03', completed: ['S00', 'S01', 'S10'], answers: { 'Q-S10-01': [correctOf('Q-S10-01')] } });
   await expect(heading(page, 'שלושת עקרונות השירות')).toBeVisible();
   await expect(page.getByTestId('stage-play')).toBeVisible();
   await page.waitForTimeout(600);
@@ -295,8 +299,10 @@ test('every screen and step fits the window without scrolling', async ({ page })
     ['S11 answered', { role: 'dentist', currentScreenId: 'S11', completed: ['S00', 'S01'], answers: { 'Q-S11-01': ['A'] } }],
     ['S12 watch', { role: 'hygienist', currentScreenId: 'S12', completed: ['S00', 'S01'] }],
     ['S12 answered', { role: 'hygienist', currentScreenId: 'S12', completed: ['S00', 'S01'], answers: { 'Q-S12-01': ['C'] } }],
-    ['S03 watch', { currentScreenId: 'S03', completed: ['S00', 'S01', 'S10'], answers: { 'Q-S10-01': ['A'] } }],
+    ['S03 watch', { currentScreenId: 'S03', completed: ['S00', 'S01', 'S10'], answers: { 'Q-S10-01': [correctOf('Q-S10-01')] } }],
     ['S03 exercise', { currentScreenId: 'S03', completed: ['S00', 'S01', 'S02'], answers: DONE_S03 }],
+    // The six actions before any is matched: each still shows its three choices.
+    ['S03 exercise, nothing matched', { currentScreenId: 'S03', completed: ['S00', 'S01', 'S02'], answers: DONE_OPENING }, async (p) => p.locator('footer').getByRole('button', { name: 'לתרגול', exact: true }).click()],
     ['S04 intro', { currentScreenId: 'S04', completed: ['S00', 'S01', 'S02', 'S03'], answers: DONE_S03 }],
     [
       'S04 station',
@@ -373,10 +379,10 @@ test('S01 shows the four role titles and the note on the form of address; statio
 
 test('each role opens with its own scene in two versions, the worse one first; reception keeps the scene at the desk', async ({ page }) => {
   const scenes = [
-    { role: 'reception', screen: 'S02', clips: ['גרסה א', 'גרסה ב'], answer: 'יחס אישי, הכוונה ברורה' },
-    { role: 'assistant', screen: 'S10', clips: ['יוסי מבקש', 'גרסה א', 'גרסה ב'], answer: 'מגישה ליוסי את הטישו' },
-    { role: 'dentist', screen: 'S11', clips: ['יוסי שואל', 'גרסה א', 'גרסה ב'], answer: 'מסביר מה ייעשה' },
-    { role: 'hygienist', screen: 'S12', clips: ['יוסי משתף', 'גרסה א', 'גרסה ב'], answer: 'מכירה בחשש של יוסי' },
+    { role: 'reception', screen: 'S02', clips: ['גרסה א', 'גרסה ב'], answer: 'ולקחה על עצמה את הבירור' },
+    { role: 'assistant', screen: 'S10', clips: ['יוסי מבקש', 'גרסה א', 'גרסה ב'], answer: 'הגישה לו את הטישו בעצמה' },
+    { role: 'dentist', screen: 'S11', clips: ['יוסי שואל', 'גרסה א', 'גרסה ב'], answer: 'הסביר מראש מה ייעשה' },
+    { role: 'hygienist', screen: 'S12', clips: ['יוסי משתף', 'גרסה א', 'גרסה ב'], answer: 'נתנה לו שליטה באמצעות סימן מוסכם' },
   ];
   for (const scene of scenes) {
     await seedProgress(page, { role: scene.role, currentScreenId: 'S01', completed: ['S00'] });
@@ -391,6 +397,35 @@ test('each role opens with its own scene in two versions, the worse one first; r
     await expectFitsWindow(page, `${scene.screen} question`);
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem('good-hands:progress:v1')!).state.currentScreenId), scene.role).toBe(scene.screen);
   }
+});
+
+test('the comparison answers are shuffled, not always correct-first, and keep their order across a reload and a retry', async ({ page }) => {
+  const scenes = [
+    { role: 'reception', screen: 'S02', questionId: 'Q-S02-01' },
+    { role: 'assistant', screen: 'S10', questionId: 'Q-S10-01' },
+    { role: 'dentist', screen: 'S11', questionId: 'Q-S11-01' },
+    { role: 'hygienist', screen: 'S12', questionId: 'Q-S12-01' },
+  ];
+  const shown = () => page.getByTestId('question').locator('input[type="radio"]').evaluateAll((inputs) => inputs.map((i) => (i as HTMLInputElement).value));
+  const positions: number[] = [];
+  for (const scene of scenes) {
+    await seedProgress(page, { role: scene.role, currentScreenId: scene.screen, completed: ['S00', 'S01'] });
+    await forward(page, 'לשאלה').click();
+    const order = await shown();
+    expect(order.slice().sort(), scene.screen).toEqual(['A', 'B', 'C']);
+    const right = correctOf(scene.questionId);
+    positions.push(order.indexOf(right));
+    // A wrong answer, then a retry: the answers stay where they were.
+    await page.locator(`input[value="${order.find((id) => id !== right)}"]`).check({ force: true });
+    await page.getByRole('button', { name: 'בדיקה' }).click();
+    await expect(page.getByTestId('feedback')).toHaveAttribute('data-correct', 'false');
+    await page.getByRole('button', { name: 'ניסיון נוסף' }).click();
+    expect(await shown(), `${scene.screen} after a retry`).toEqual(order);
+    await page.reload();
+    await expect(page.getByTestId('question')).toBeVisible(); // answered once, so the screen reopens on the question
+    expect(await shown(), `${scene.screen} after a reload`).toEqual(order);
+  }
+  expect(positions.some((p) => p !== 0), `correct answer positions ${positions.join(',')}`).toBe(true);
 });
 
 test('the S02 question can be reached at any time, and each version can be watched again from it', async ({ page }) => {

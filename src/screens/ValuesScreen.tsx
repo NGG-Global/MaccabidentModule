@@ -1,9 +1,10 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { content, ui } from '../content';
 import { useTrack } from '../analytics/TrackContext';
 import { Icon } from '../components/Icon';
 import { useScreenNav } from '../components/ScreenNav';
+import { optionOrder } from '../engine/assessment';
 import { itemKey } from '../engine/flow';
 import { useLiveCaption } from '../stage/CaptionLine';
 import { useMediaPrefs } from '../stage/prefs';
@@ -19,6 +20,18 @@ import type { ScreenProps } from './types';
 const fill = (template: string, values: Record<string, number>) => template.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? ''));
 type Step = 'watch' | 'exercise';
 
+const narrow = '(max-width: 639px)';
+const subscribeNarrow = (cb: () => void) => {
+  const mql = window.matchMedia?.(narrow);
+  mql?.addEventListener?.('change', cb);
+  return () => mql?.removeEventListener?.('change', cb);
+};
+/**
+ * On a phone the six actions cannot all show their three choices and still fit one window, so
+ * only one action is open at a time; the others are one row each and open on a tap.
+ */
+const useNarrow = () => useSyncExternalStore(subscribeNarrow, () => Boolean(window.matchMedia?.(narrow).matches), () => false);
+
 /**
  * S03. Two steps: the three values, each with its own narrated animation and
  * an index to jump between them; then a short exercise, matching each action
@@ -33,6 +46,8 @@ export function ValuesScreen({ screen, state, dispatch, done }: ScreenProps) {
   const solvedAll = interaction ? interaction.items.every((item) => state.answers[itemKey(screen.screenId, item.id)]?.includes(item.valueId)) : false;
   const [step, setStep] = useSteps<Step>(solvedAll ? 'exercise' : 'watch');
   const [lastItem, setLastItem] = useState<string | null>(null);
+  const [openItem, setOpenItem] = useState<string | null>(null);
+  const compact = useNarrow();
   useEnterSequence(done);
 
   useEffect(() => {
@@ -76,13 +91,26 @@ export function ValuesScreen({ screen, state, dispatch, done }: ScreenProps) {
   if (!interaction) return null;
   const values = content.values.values;
   const nameOf = (id: string) => values.find((v) => v.id === id)?.name ?? id;
+  // Shown in a stable shuffled order (the same on every visit), so the order in the file gives nothing away.
+  const items = optionOrder(interaction.items, `${screen.screenId}:${interaction.type}`);
   const matched = interaction.items.filter((item) => state.answers[itemKey(screen.screenId, item.id)]?.includes(item.valueId)).length;
+
+  const isSolved = (itemId: string, valueId: string) => Boolean(state.answers[itemKey(screen.screenId, itemId)]?.includes(valueId));
+  // Compact layout: the open action is the one tapped last, or else the first one not yet matched.
+  const firstOpen = items.find((item) => !isSolved(item.id, item.valueId))?.id ?? null;
+  const active = openItem && !items.some((item) => item.id === openItem && isSolved(item.id, item.valueId)) ? openItem : firstOpen;
 
   const choose = (itemId: string, valueId: string, correctId: string) => {
     const key = itemKey(screen.screenId, itemId);
     const attempts = state.answers[key]?.length ?? 0;
     dispatch({ type: 'MATCH_VALUE', itemId, valueId });
     setLastItem(itemId);
+    // Once matched, the next action still to match opens.
+    if (valueId === correctId) {
+      const at = items.findIndex((item) => item.id === itemId);
+      const next = [...items.slice(at + 1), ...items.slice(0, at)].find((item) => !isSolved(item.id, item.valueId));
+      setOpenItem(next?.id ?? null);
+    }
     track('question_answered', {
       questionId: key,
       answerId: valueId,
@@ -151,14 +179,14 @@ export function ValuesScreen({ screen, state, dispatch, done }: ScreenProps) {
         >
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <p className="text-xs font-semibold text-violet-ink sm:text-sm">{ui.values.exercise}</p>
-              <h3 id="exercise-heading" className="font-display text-xl font-semibold sm:text-2xl">
+              <p className="text-xs font-semibold text-violet-ink max-sm:sr-only sm:text-sm">{ui.values.exercise}</p>
+              <h3 id="exercise-heading" className="font-display text-lg font-semibold leading-snug sm:text-2xl">
                 {interaction.prompt}
               </h3>
             </div>
             <p className="flex items-center gap-2 text-sm text-ink/65" data-testid="match-progress" aria-live="polite">
               <span aria-hidden className="flex gap-1">
-                {interaction.items.map((item) => (
+                {items.map((item) => (
                   <span key={item.id} className={`size-2 rounded-full ${state.answers[itemKey(screen.screenId, item.id)]?.includes(item.valueId) ? 'bg-navy' : 'bg-ink/15'}`} />
                 ))}
               </span>
@@ -166,14 +194,27 @@ export function ValuesScreen({ screen, state, dispatch, done }: ScreenProps) {
             </p>
           </div>
 
-          <ol className="space-y-2">
-            {interaction.items.map((item, i) => {
+          <ol className="space-y-1 sm:space-y-2">
+            {items.map((item, i) => {
               const history = state.answers[itemKey(screen.screenId, item.id)] ?? [];
               const solved = history.includes(item.valueId);
               const last = history.at(-1);
               const showFeedback = last !== undefined && lastItem === item.id;
+              if (compact && (solved || item.id !== active))
+                return (
+                  <CompactItem
+                    key={item.id}
+                    id={item.id}
+                    number={i + 1}
+                    text={item.text}
+                    matched={solved ? nameOf(item.valueId) : null}
+                    // Once all are matched, the spoken summary below takes over from the last action's feedback.
+                    feedback={showFeedback && solved && !solvedAll ? item.feedback : null}
+                    onOpen={() => setOpenItem(item.id)}
+                  />
+                );
               return (
-                <li key={item.id} className={`rounded-xl border px-3 py-1.5 sm:px-4 sm:py-2.5 ${solved ? 'border-navy/20 bg-brand-50/60' : 'border-ink/10'}`} data-testid={`match-${item.id}`}>
+                <li key={item.id} className={`rounded-xl border px-3 py-1.5 sm:px-4 sm:py-2 ${solved ? 'border-navy/20 bg-brand-50/60' : 'border-ink/10'}`} data-testid={`match-${item.id}`} data-matched={solved}>
                   <div>
                     <div className={`flex gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 ${solved ? 'flex-wrap items-center justify-between gap-y-1' : 'flex-col'}`}>
                       <p id={`item-${item.id}`} className="flex items-baseline gap-2 text-[15px] font-semibold leading-snug sm:text-lg">
@@ -231,6 +272,44 @@ export function ValuesScreen({ screen, state, dispatch, done }: ScreenProps) {
         </motion.section>
       )}
     </ScreenFrame>
+  );
+}
+
+/**
+ * An action in the compact (phone) layout that is not the open one: a matched action shows its
+ * principle, and the feedback when it was matched last; one still to match opens on a tap.
+ */
+function CompactItem({ id, number, text, matched, feedback, onOpen }: { id: string; number: number; text: string; matched: string | null; feedback: string | null; onOpen: () => void }) {
+  const label = (
+    <span className="flex items-baseline gap-2 text-[14px] font-semibold leading-snug">
+      <span aria-hidden className="font-display text-ink/30">
+        {String(number).padStart(2, '0')}
+      </span>
+      <span id={`item-${id}`}>{text}</span>
+    </span>
+  );
+  if (matched === null)
+    return (
+      <li data-testid={`match-${id}`} data-matched={false}>
+        <button type="button" onClick={onOpen} aria-expanded={false} className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-ink/10 px-3 py-1.5 text-start hover:border-navy/40">
+          {label}
+          <Icon name="backward" className="size-4 shrink-0 text-ink/40" />
+        </button>
+      </li>
+    );
+  return (
+    <li className="rounded-xl border border-navy/20 bg-brand-50/60 px-3 py-1" data-testid={`match-${id}`} data-matched>
+      {label}
+      <span className="flex items-center gap-1 ps-6 text-xs font-semibold leading-4 text-navy">
+        <Icon name="check" className="size-3.5" strokeWidth={3} />
+        {matched}
+      </span>
+      {feedback && (
+        <motion.p initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} role="status" className="pt-1 text-sm leading-snug text-navy">
+          <strong>{ui.values.correct}</strong> {feedback}
+        </motion.p>
+      )}
+    </li>
   );
 }
 

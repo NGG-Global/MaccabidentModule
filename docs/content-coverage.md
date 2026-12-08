@@ -14,21 +14,21 @@ All learner-facing content is DRAFT until Maccabident approves it. This report s
 | S01 Role | — | Supplied | Narration; three roles (01), now offered as four: dentists and hygienists are chosen separately | — |
 | S02 Two experiences (reception) | Identify how service behaviour changes the experience | Supplied | Narration; V02A and V02B; question wording (stakeholder brief) | Written feedback for each answer |
 | S10–S12 Two experiences (assistant, dentist, hygienist) | As S02 | Supplied: "Meet Yossi" recorded for each (3.12); the question narration is S02's; the three share the explanation `AUDIO-S02-03`, which S02 leaves once `AUDIO-S02-03-REC` is recorded | The clips and the intro narration (3.12) | Intro lines, the three questions and their feedback (`proposed`) |
-| S03 Values | 1. Identify the three values and link behaviours to them | Supplied | Narration; values and sub-values (01, p. 8); exercise items (stakeholder brief) | Written feedback for each item |
+| S03 Values | 1. Identify the three values and link behaviours to them | Supplied | Narration; values and sub-values (01, p. 8); exercise items (stakeholder brief) | Written feedback for each item. Six actions since the review of 7.12; which principle each belongs to awaits Maccabident and is set in `screens/S03.json` only |
 | S04 Journey | 2. Order and identify the five touchpoints (on screen: "להכיר ולזהות", since the chapter has no ordering activity; review of 7.12) | Supplied (stations 3 and 5 re-recorded 2026-11-30) | Narration; touchpoints and behaviours (01, pp. 9–15) | Short key points condensed from the narration |
 | S06 Role cases | 3 and 4 (handover, explanation, follow-up) | **Supplied** for all six cases | Scenarios SC-COM-01 (now the first reception case), SC-REC-01/02, SC-AST-01/02, SC-CLN-02 (03); SC-CLN-01 became the dentist's opening scene (S11) and is archived; feedback narration; V06, V07, V10 | Answer wording where 03 gives only an outline, worded to match each feedback recording; Yossi's question in SC-REC-01 and SC-CLN-01 |
-| S08 Assessment | All objectives, new situations | **Not supplied** (questions and results) | Structure: 5 decisions, 2 shared + 3 role, 20 points each, pass at 80 (02, a development target) | **All 11 questions** (2 shared + 3 per role), each grounded in a behaviour from 01 with its source pages, and marked `proposed: true` |
+| S08 Assessment | All objectives, new situations | **Not supplied** (questions and results) | Structure: 5 decisions, 2 shared + 3 role, 20 points each, pass at 80 (02, a development target) | **All 14 questions** (2 shared; 4 for reception and assistants, of which 3 are drawn; 3 each for dentists and hygienists, two of them shared), each grounded in a behaviour from 01 with its source pages, and marked `proposed: true`. Q-S08-10 was archived in the review of 7.12 (it overlapped journey station 2) |
 | S09 Conclusion | — | **Not supplied** | Three values (01); V04 farewell video | On-screen wording of the closing sequence |
 
 ## Coverage required by 03 (per role)
 
 | Requirement (03) | Reception | Assistants | Clinicians |
 |---|---|---|---|
-| Receiving / opening | S04; S08 Q-S08-04 | S04; S08 Q-S08-06 | S04; S08 Q-S08-10 |
+| Receiving / opening | S04; S08 Q-S08-04, Q-S08-12 | S04; S08 Q-S08-06 | S04 (station 2) |
 | Empathy or personal adaptation | SC-COM-01, S02 | S10, SC-AST-01, Q-S08-07 | S11 (dentists), S12 (hygienists) |
-| Closing the loop | SC-REC-01 (after the doctor's referral), Q-S08-03, Q-S08-05 | S04 | SC-CLN-02 |
+| Closing the loop | SC-REC-01 (after the doctor's referral), Q-S08-03, Q-S08-05 | S04, Q-S08-13 | SC-CLN-02, Q-S08-15 (hygienists) |
 | Follow-up / continuity | SC-REC-02 (keeping a promise to update from the waiting list) | Q-S08-08 | S04 (station 5) |
-| Privacy or expectation setting | SC-REC-02, Q-S08-01, Q-S08-03 | Q-S08-01, SC-AST-02 | Q-S08-01, Q-S08-11 |
+| Privacy or expectation setting | SC-REC-02, Q-S08-01, Q-S08-03 | Q-S08-01, SC-AST-02 | Q-S08-01, Q-S08-11, Q-S08-14 (dentists) |
 
 Every role covers all five requirements, partly through the shared core, as 03 allows.
 
@@ -36,9 +36,9 @@ Every role covers all five requirements, partly through the shared core, as 03 a
 
 1. **Narration for S08 and S09** has not been supplied. Those screens work with on-screen text and say that the narration is missing.
 1. **Objective 5 (measurement) is out of scope.** At the client's request (24.11) the section on how service is measured was removed; the survey is mentioned once, in journey station 5. S07 is kept in `archive/`.
-2. **Assessment questions need SME approval.** The 11 questions were written for the build; the 02 learning design and the 03 scenario bank require approval before use. A larger pool would allow different questions on a retry; today a retry reorders the same questions and their answers.
+2. **Assessment questions need SME approval.** The 14 questions were written for the build; the 02 learning design and the 03 scenario bank require approval before use. Reception and assistants may get a different question on a retry (3 of 4); dentists and hygienists get the same three, reordered.
 3. **Pass rule.** 80/100, unlimited attempts and no partial credit are development targets, not a Maccabident decision. Whether a missed critical question (privacy) should block a pass needs a professional decision; today it is highlighted in the review only.
 4. **Answer wording in S06** where 03 gives only an outline, and Yossi's unrecorded questions, are proposed wording.
-5. **Hygienists** are now a role of their own and share the clinician scenarios and assessment questions with dentists for now. Content of their own can be added through `src/content/roles.json` without code changes (README, Roles and content tracks); whether they need it is open (07).
+5. **Hygienists** are a role of their own. They share the clinician scenarios with dentists; in the assessment each role has a question of its own and two shared ones (review of 7.12). Scenarios of their own can be added through `src/content/roles.json` without code changes (README, Roles and content tracks); whether they need them is open (07).
 6. **Captions** are hand-corrected machine transcription, pending comparison with the approved scripts.
 7. **Completion certificate and LMS reporting** are not implemented; the LMS adapter is a seam with a no-op default.

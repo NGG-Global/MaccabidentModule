@@ -5,6 +5,7 @@ import {
   CourseConfigSchema,
   MediaAssetSchema,
   QuestionSchema,
+  questionTracks,
   ROLES,
   RolesFileSchema,
   ScenarioSchema,
@@ -172,7 +173,7 @@ export function buildContent(raw: RawContent): Content {
         if (!pool[i]) problems.push(`${where}: unknown question ${id}`);
         else if (!pool[i]!.track) problems.push(`${where}: assessment question ${id} needs a track`);
       });
-      const count = (track: string) => pool.filter((q) => q?.track === track).length;
+      const count = (track: string) => pool.filter((q) => q && questionTracks(q).includes(track)).length;
       if (count('common') < interaction.commonCount) problems.push(`${where}: needs at least ${interaction.commonCount} shared questions`);
       // Each role draws from its question track; roles that share a track share its questions.
       for (const role of roles ?? [])

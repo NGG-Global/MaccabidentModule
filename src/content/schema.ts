@@ -17,14 +17,23 @@ export const LEGACY_ROLES: Record<string, Role> = { clinician: 'dentist' };
 /**
  * Content tracks: the groups that role scenarios and assessment questions belong to.
  * A role is not a track. roles.json says which track each role takes its scenarios and
- * its questions from, so two roles can share a track (dentists and hygienists share
- * "clinician" for now) and a role can be moved to a track of its own by editing content
- * only. "hygienist" is declared for that purpose and has no content yet.
+ * its questions from, so two roles can share a track and a role can be moved to a track
+ * of its own by editing content only. Dentists and hygienists share the "clinician"
+ * scenarios; in the assessment each has a question track of its own ("dentist",
+ * "hygienist"), and a question can belong to both (see QuestionSchema).
  */
-export const TRACKS = ['reception', 'assistant', 'clinician', 'hygienist'] as const;
+export const TRACKS = ['reception', 'assistant', 'clinician', 'dentist', 'hygienist'] as const;
 export const TrackSchema = z.enum(TRACKS);
 export type Track = z.infer<typeof TrackSchema>;
 const ContentTrackSchema = z.union([z.literal('common'), TrackSchema]);
+/** A question's track: "common", one track, or several tracks whose roles all see it. */
+const QuestionTrackSchema = z.union([
+  ContentTrackSchema,
+  z
+    .array(TrackSchema)
+    .min(1)
+    .refine((list) => new Set(list).size === list.length, { message: 'a track is listed twice' }),
+]);
 
 export const ApprovalStatusSchema = z.enum(['DRAFT', 'APPROVED']);
 export type ApprovalStatus = z.infer<typeof ApprovalStatusSchema>;
@@ -114,8 +123,11 @@ const OptionIdSchema = z.enum(['A', 'B', 'C']);
 export const QuestionSchema = z
   .strictObject({
     questionId: QuestionIdSchema,
-    /** Assessment questions: "common" for everyone, or the track whose roles see it (roles.json). */
-    track: ContentTrackSchema.optional(),
+    /**
+     * Assessment questions: "common" for everyone, or the track whose roles see it (roles.json).
+     * A list puts the question in the pool of each track listed, e.g. ["dentist", "hygienist"].
+     */
+    track: QuestionTrackSchema.optional(),
     /** Area the question checks; failed areas are listed after the assessment. */
     skill: z.string().optional(),
     /** A miss is highlighted for review (e.g. privacy). It does not change the pass rule. */
@@ -138,6 +150,12 @@ export const QuestionSchema = z
     path: ['options'],
   });
 export type Question = z.infer<typeof QuestionSchema>;
+
+/** The tracks a question belongs to: ["common"], one track, or each track of a list. */
+export function questionTracks(question: Pick<Question, 'track'>): string[] {
+  const { track } = question;
+  return track === undefined ? [] : Array.isArray(track) ? track : [track];
+}
 
 const JourneyStageSchema = z.strictObject({
   id: z.string().regex(/^[a-z-]+$/),
@@ -194,6 +212,7 @@ const ScenarioRefsSchema = z.union([
     reception: z.array(ScenarioIdSchema).optional(),
     assistant: z.array(ScenarioIdSchema).optional(),
     clinician: z.array(ScenarioIdSchema).optional(),
+    dentist: z.array(ScenarioIdSchema).optional(),
     hygienist: z.array(ScenarioIdSchema).optional(),
   }),
 ]);
