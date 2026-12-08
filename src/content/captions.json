@@ -193,27 +193,27 @@
     ]
   },
   "AUDIO-S02-02": {
-    "status": "script-aligned",
-    "note": "Re-recorded 2026-12-02. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-08. Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 1.57,
+        "end": 1.44,
         "text": "ראית את שתי הגרסאות?"
       },
       {
-        "start": 1.75,
-        "end": 3.0,
-        "text": "עכשיו תחשוב רגע:"
+        "start": 1.7,
+        "end": 3.12,
+        "text": "עכשיו תחשוב רגע"
       },
       {
-        "start": 3.3,
-        "end": 6.07,
-        "text": "מה היה ההבדל המשמעותי ביותר ביניהן?"
+        "start": 3.45,
+        "end": 7.46,
+        "text": "מה נעשה אחרת בגרסה השנייה, ואיך זה השפיע על יוסי?"
       },
       {
-        "start": 6.32,
-        "end": 8.57,
+        "start": 7.99,
+        "end": 9.92,
         "text": "בחר את התשובה המתאימה ביותר"
       }
     ]
@@ -412,55 +412,51 @@
   },
   "AUDIO-S03-04": {
     "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-08. Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 1.62,
+        "end": 1.56,
         "text": "מלווים אותך לאורך הדרך"
       },
       {
-        "start": 2.02,
-        "end": 5.44,
-        "text": "חוויית המטופל לא מורכבת ממפגש אחד בלבד"
+        "start": 1.88,
+        "end": 5.42,
+        "text": "חוויית המטופל לא מורכבת ממפגש אחד בלבד,"
       },
       {
-        "start": 6.04,
-        "end": 9.54,
+        "start": 5.7,
+        "end": 9.8,
         "text": "היא נבנית לאורך רצף של מפגשים, הסברים והחלטות"
       },
       {
-        "start": 10.14,
-        "end": 13.2,
-        "text": "לכן, חשוב שלא נשאיר את המטופל עם סימני שאלה"
+        "start": 10.3,
+        "end": 14.9,
+        "text": "לכן, בכל שלב אנחנו מבררים אם יש למטופל צורך נוסף"
       },
       {
-        "start": 13.52,
-        "end": 15.46,
+        "start": 15.27,
+        "end": 17.18,
         "text": "אנחנו מסבירים מה השלב הבא,"
       },
       {
-        "start": 15.78,
-        "end": 17.22,
+        "start": 17.52,
+        "end": 19.02,
         "text": "מוודאים שהמידע ברור,"
       },
       {
-        "start": 17.3,
-        "end": 22.06,
+        "start": 19.08,
+        "end": 24.14,
         "text": "ומסייעים לשמור על רציפות השירות גם כשהאחריות עוברת לאיש צוות אחר"
       },
       {
-        "start": 22.34,
-        "end": 23.76,
-        "text": "ובמקרים המתאימים,"
+        "start": 24.36,
+        "end": 28.88,
+        "text": "ובמקרים המתאימים אנחנו גם ממשיכים לשמור על קשר לאחר הביקור"
       },
       {
-        "start": 23.78,
-        "end": 26.76,
-        "text": "אנחנו גם ממשיכים לשמור על קשר לאחר הביקור"
-      },
-      {
-        "start": 26.76,
-        "end": 30.8,
+        "start": 28.88,
+        "end": 33.02,
         "text": "כך המטופל יודע שיש מי שמלווה אותו לאורך כל הדרך"
       }
     ]
@@ -512,99 +508,90 @@
     ]
   },
   "AUDIO-S04-01": {
-    "status": "script-aligned",
-    "note": "Re-recorded 2026-12-02. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-08. Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 3.22,
+        "end": 2.88,
         "text": "התחנה הראשונה היא ההיערכות לקבלת המטופל"
       },
       {
-        "start": 3.56,
-        "end": 5.28,
+        "start": 3.16,
+        "end": 4.96,
         "text": "עוד לפני שהמטופל נכנס,"
       },
       {
-        "start": 5.28,
-        "end": 8.7,
+        "start": 5.26,
+        "end": 8.5,
         "text": "אנחנו יכולים לעשות לא מעט כדי לשפר את החוויה שלו"
       },
       {
-        "start": 9.08,
-        "end": 10.99,
-        "text": "דלפק וחדר מסודרים,"
+        "start": 8.76,
+        "end": 11.8,
+        "text": "סביבת עבודה מסודרת, תג שם גלוי,"
       },
       {
-        "start": 11.06,
-        "end": 12.41,
-        "text": "תג שם גלוי,"
-      },
-      {
-        "start": 12.42,
-        "end": 15.69,
+        "start": 12.02,
+        "end": 14.98,
         "text": "מערכות שפועלות ומערכת ניהול תורים מוכנה,"
       },
       {
-        "start": 15.9,
-        "end": 19.63,
+        "start": 15.26,
+        "end": 18.76,
         "text": "היכרות עם המידע הרלוונטי ועדכון על עיכובים צפויים"
       },
       {
-        "start": 20.01,
-        "end": 24.56,
+        "start": 19.32,
+        "end": 23.48,
         "text": "כל אלה מאפשרים לנו לקבל את המטופל בצורה מקצועית ונעימה יותר"
       },
       {
-        "start": 24.85,
-        "end": 27.49,
+        "start": 23.94,
+        "end": 26.34,
         "text": "שירות טוב מתחיל בהכנה טובה"
       }
     ]
   },
   "AUDIO-S04-02": {
-    "status": "script-aligned",
-    "note": "Re-recorded 2026-12-02. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-08. Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 3.01,
+        "end": 2.7,
         "text": "התחנה השנייה היא יצירת הקשר עם המטופל"
       },
       {
-        "start": 3.41,
-        "end": 6.0,
-        "text": "כאן נוצר הרושם האישי הראשון"
+        "start": 3.06,
+        "end": 5.2,
+        "text": "כאן נבנה הקשר עם המטופל"
       },
       {
-        "start": 6.34,
-        "end": 7.87,
-        "text": "קשר עין וחיוך,"
+        "start": 5.5,
+        "end": 9.74,
+        "text": "קשר עין וחיוך, הצגה עצמית ופנייה למטופל בשמו",
+        "runsOn": true
       },
       {
-        "start": 7.87,
-        "end": 13.48,
-        "text": "הצגה עצמית ופנייה למטופל בשמו יכולים לעזור לו להרגיש רצוי ובטוח"
+        "start": 9.74,
+        "end": 12.52,
+        "text": "יכולים לעזור לו להרגיש רצוי ובטוח"
       },
       {
-        "start": 13.87,
-        "end": 15.37,
+        "start": 13.02,
+        "end": 14.48,
         "text": "גם כשאנחנו עסוקים,"
       },
       {
-        "start": 15.37,
-        "end": 18.61,
+        "start": 14.84,
+        "end": 17.9,
         "text": "חשוב להראות למטופל שאנחנו מודעים לנוכחות שלו"
       },
       {
-        "start": 19.03,
-        "end": 21.23,
-        "text": "המטרה היא ליצור מפגש אנושי,"
-      },
-      {
-        "start": 21.42,
-        "end": 23.71,
-        "text": "ולא רק לבצע פעולה טכנית"
+        "start": 18.52,
+        "end": 22.3,
+        "text": "המטרה היא ליצור מפגש אנושי ולא רק לבצע פעולה טכנית"
       }
     ]
   },
@@ -660,126 +647,118 @@
   },
   "AUDIO-S04-04": {
     "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-08. Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 2.92,
+        "end": 2.7,
         "text": "התחנה הרביעית היא סגירת מעגל הטיפול"
       },
       {
-        "start": 3.18,
-        "end": 5.72,
-        "text": "הטיפול או המפגש אולי הסתיימו,"
+        "start": 3.06,
+        "end": 5.44,
+        "text": "הטיפול או המפגש אולי יסתיימו,"
       },
       {
-        "start": 5.94,
-        "end": 9.46,
+        "start": 5.73,
+        "end": 9.1,
         "text": "אבל מבחינת המטופל עדיין יכולות להישאר שאלות"
       },
       {
-        "start": 10.18,
-        "end": 11.22,
+        "start": 9.43,
+        "end": 10.84,
         "text": "מה צריך לעשות עכשיו?"
       },
       {
-        "start": 11.42,
-        "end": 12.78,
+        "start": 11.02,
+        "end": 12.4,
         "text": "האם יש תור נוסף?"
       },
       {
-        "start": 13.0,
-        "end": 15.06,
+        "start": 12.62,
+        "end": 14.5,
         "text": "למי פונים אם מתעוררת שאלה?"
       },
       {
-        "start": 15.58,
-        "end": 18.5,
+        "start": 15.27,
+        "end": 17.94,
         "text": "בשלב הזה חשוב להסביר את המשך התהליך,"
       },
       {
-        "start": 18.82,
-        "end": 23.26,
-        "text": "לברר אם יש צורך נוסף ולוודא שהמטופל יודע מה מצופה ממנו"
+        "start": 18.18,
+        "end": 23.24,
+        "text": "לברר אם יש צורך נוסף ולוודא שהמטופל יודע מה עליו לעשות בהמשך"
       },
       {
-        "start": 23.6,
-        "end": 26.2,
+        "start": 23.74,
+        "end": 26.14,
         "text": "כך אנחנו לא רק מסיימים את המפגש,"
       },
       {
-        "start": 26.26,
-        "end": 29.02,
+        "start": 26.16,
+        "end": 28.88,
         "text": "אלא גם עוזרים למטופל להמשיך בביטחון"
       }
     ]
   },
   "AUDIO-S04-05": {
-    "status": "script-aligned",
-    "note": "Re-recorded 2026-12-02. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-08. Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 3.64,
+        "end": 3.38,
         "text": "התחנה החמישית היא המעקב והקשר לאחר הטיפול"
       },
       {
-        "start": 4.01,
-        "end": 8.23,
+        "start": 3.8,
+        "end": 7.74,
         "text": "יש מצבים שבהם השירות לא מסתיים כשהמטופל יוצא מהמרפאה"
       },
       {
-        "start": 8.59,
-        "end": 10.47,
-        "text": "כשהבטחנו למטופל משהו,"
+        "start": 8.04,
+        "end": 11.94,
+        "text": "כשהבטחנו למטופל משהו, אנחנו דואגים לקיים את ההבטחה"
       },
       {
-        "start": 10.47,
-        "end": 12.53,
-        "text": "אנחנו דואגים לקיים את ההבטחה"
+        "start": 12.36,
+        "end": 15.96,
+        "text": "למשל, אם רשמנו אותו לרשימת המתנה לתור מוקדם יותר,"
       },
       {
-        "start": 12.87,
-        "end": 13.82,
-        "text": "למשל,"
-      },
-      {
-        "start": 13.88,
-        "end": 17.03,
-        "text": "אם רשמנו אותו לרשימת המתנה לתור מוקדם יותר,"
-      },
-      {
-        "start": 17.19,
-        "end": 20.16,
+        "start": 16.18,
+        "end": 19.14,
         "text": "אנחנו עוקבים ומעדכנים אותו כשמתפנה תור"
       },
       {
-        "start": 20.5,
-        "end": 26.08,
-        "text": "כך גם במעקב אחר המשך סדרת טיפולים או בבירור לגבי תור שלא התקיים,"
+        "start": 19.52,
+        "end": 24.6,
+        "text": "אחרי טיפול מורכב, אנחנו גם יוצרים איתו קשר, בהתאם לתפקיד ולנהלים"
       },
       {
-        "start": 26.08,
-        "end": 27.8,
-        "text": "בהתאם לתפקיד ולנהלים"
-      },
-      {
-        "start": 28.24,
-        "end": 31.86,
+        "start": 25.16,
+        "end": 28.56,
         "text": "בסיום הביקור נשלח למטופל סקר שביעות רצון,"
       },
       {
-        "start": 31.86,
-        "end": 34.47,
+        "start": 28.93,
+        "end": 31.18,
         "text": "שעוזר לנו להמשיך ולשפר את השירות"
       },
       {
-        "start": 34.77,
-        "end": 40.38,
-        "text": "המעקב עוזר לשמור על רצף השירות ולמנוע מצב שבו המטופל נשאר בלי מענה,"
+        "start": 31.7,
+        "end": 34.24,
+        "text": "המעקב עוזר לשמור על רצף השירות",
+        "runsOn": true
       },
       {
-        "start": 40.72,
-        "end": 44.06,
+        "start": 34.24,
+        "end": 37.2,
+        "text": "ולמנוע מצב שבו המטופל נשאר בלי מענה,"
+      },
+      {
+        "start": 37.44,
+        "end": 40.3,
         "text": "וזה בדיוק הרעיון של ליווי לאורך הדרך"
       }
     ]
@@ -928,28 +907,44 @@
     ]
   },
   "AUDIO-S05-FB-B": {
-    "status": "script-aligned",
-    "note": "Re-recorded 2026-12-02. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-08. Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 1.55,
+        "end": 1.32,
         "text": "זו התגובה המועדפת"
       },
       {
-        "start": 1.7,
-        "end": 3.72,
+        "start": 1.81,
+        "end": 3.66,
         "text": "אנחנו מכירים בהמתנה של יוסי,"
       },
       {
-        "start": 3.92,
-        "end": 7.87,
+        "start": 3.88,
+        "end": 7.5,
         "text": "מציעים פעולה ממשית ולא מבטיחים משהו שאנחנו לא יודעים"
       },
       {
-        "start": 8.23,
-        "end": 14.07,
-        "text": "כך אנחנו מבטאים גם את העיקרון רואים אותך וגם את העיקרון מתאמצים למענך"
+        "start": 7.8,
+        "end": 8.9,
+        "text": "ועוד יותר טוב,"
+      },
+      {
+        "start": 9.18,
+        "end": 14.1,
+        "text": "לעדכן אותו על העיכוב באופן יזום, עוד לפני שהוא נאלץ לגשת ולשאול"
+      },
+      {
+        "start": 14.44,
+        "end": 17.32,
+        "text": "כך אנחנו מבטאים גם את העיקרון רואים אותך",
+        "runsOn": true
+      },
+      {
+        "start": 17.32,
+        "end": 19.94,
+        "text": "וגם את העיקרון מתאמצים למענך"
       }
     ]
   },
@@ -1031,37 +1026,37 @@
     ]
   },
   "AUDIO-S06-REC1-FB-B": {
-    "status": "script-aligned",
-    "note": "Re-recorded 2026-12-02 for the rewritten case. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-08. Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 0.72,
-        "text": "מצוין"
+        "end": 0.56,
+        "text": "מצוין!"
       },
       {
-        "start": 0.98,
-        "end": 2.22,
-        "text": "נכנסים לתיק,"
+        "start": 0.72,
+        "end": 5.9,
+        "text": "נכנסים לתיק, מציגים ליוסי את המלצות הרופא ומתאמים איתו את ההמשך"
       },
       {
-        "start": 2.22,
-        "end": 5.97,
-        "text": "מציגים ליוסי את המלצות הרופא ומתאמים איתו את ההמשך"
-      },
-      {
-        "start": 6.38,
-        "end": 8.8,
+        "start": 6.2,
+        "end": 8.68,
         "text": "הוא לא צריך לזכור או להסביר דבר,"
       },
       {
-        "start": 9.03,
-        "end": 12.49,
+        "start": 8.74,
+        "end": 12.32,
         "text": "והמעבר מחדר הטיפולים לדלפק נשאר רציף"
       },
       {
-        "start": 12.91,
-        "end": 16.75,
+        "start": 12.68,
+        "end": 16.36,
+        "text": "בנוסף, מראים לו שאפשר להמשיך גם באפליקציה"
+      },
+      {
+        "start": 16.78,
+        "end": 20.42,
         "text": "כך מבטאים את העיקרון מלווים אותך לאורך הדרך"
       }
     ]
@@ -1994,6 +1989,83 @@
         "start": 2.42,
         "end": 4.36,
         "text": "סליחה, אפשר לקבל טישו?"
+      }
+    ]
+  },
+  "AUDIO-S08": {
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-08. Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
+    "cues": [
+      {
+        "start": 0.0,
+        "end": 1.72,
+        "text": "סיימת את האתגר המסכם"
+      },
+      {
+        "start": 1.94,
+        "end": 5.96,
+        "text": "על המסך מופיעים הציון שלך וסקירה של כל ההחלטות"
+      },
+      {
+        "start": 6.22,
+        "end": 9.42,
+        "text": "מה בחרת, מה התשובה המומלצת ולמה"
+      },
+      {
+        "start": 9.82,
+        "end": 13.32,
+        "text": "כדאי לקרוא גם את ההסברים לשאלות שעליהן ענית נכון,"
+      },
+      {
+        "start": 13.34,
+        "end": 15.36,
+        "text": "כי הם מחזקים את מה שלמדת"
+      },
+      {
+        "start": 15.66,
+        "end": 18.16,
+        "text": "אם עוד לא עברת, אפשר לנסות שוב"
+      }
+    ]
+  },
+  "AUDIO-S02-03-REC": {
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-08. Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
+    "cues": [
+      {
+        "start": 0.0,
+        "end": 5.04,
+        "text": "בשתי הגרסאות יוסי הגיע לאותה מרפאה, לאותו תור ולאותו טיפול,"
+      },
+      {
+        "start": 5.24,
+        "end": 7.56,
+        "text": "אבל חוויית השירות שלו הייתה שונה"
+      },
+      {
+        "start": 7.92,
+        "end": 9.18,
+        "text": "כשאנחנו עוצרים,"
+      },
+      {
+        "start": 9.64,
+        "end": 13.0,
+        "text": "מקבלים את המטופל בקשר עין, בחיוך ובברכה,"
+      },
+      {
+        "start": 13.12,
+        "end": 15.02,
+        "text": "ולוקחים על עצמנו את הבירור,"
+      },
+      {
+        "start": 15.42,
+        "end": 17.44,
+        "text": "אנחנו עוזרים לו להרגיש שרואים אותו"
+      },
+      {
+        "start": 17.72,
+        "end": 22.08,
+        "text": "וזה בדיוק המקום שבו תפיסת השירות שלנו מתחילה לקבל משמעות"
       }
     ]
   }

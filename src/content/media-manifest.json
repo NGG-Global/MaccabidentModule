@@ -578,10 +578,10 @@
     "status": "ready",
     "src": "AUDIO-S02-02.mp3",
     "alt": "שאלת ההשוואה",
-    "source": "md4.mp3 (re-recorded 2026-12-02, review of 2.12)",
-    "verification": "Re-recorded 2026-12-02 with the script of the review of 2.12. Identified by comparing its sound with the earlier recording and by its place in the delivered order (speech-to-text was not available in this session). Not yet checked word for word.",
+    "source": "ElevenLabs_2026-12-08T10_48_26________gen_s0_sim75_v4.mp3 (delivered 2026-12-08)",
+    "verification": "Re-recorded 2026-12-08. Identified by its content and checked word for word by local speech-to-text (a Hebrew Whisper model, run in the session; no file left it). Captions are that transcription split at the pauses, and the timed on-screen lines follow its word timings.",
     "captionsId": "AUDIO-S02-02",
-    "durationSec": 8.751,
+    "durationSec": 10.188,
     "approvalStatus": "DRAFT"
   },
   {
@@ -599,9 +599,13 @@
   {
     "id": "AUDIO-S02-03-REC",
     "kind": "audio",
-    "status": "missing",
+    "status": "ready",
+    "src": "AUDIO-S02-03-REC.mp3",
     "alt": "משוב ההשוואה בדלפק הקבלה",
-    "notes": "Requested in the review of 7.12; not recorded yet. The explanation of S02 alone, reduced to what the receptionist does in VID-COMPARE-B-01. The script and what to change in S02 when the file arrives are in docs/narration-changes.md. Until then S02 plays AUDIO-S02-03.",
+    "source": "ElevenLabs_2026-12-08T10_46_36________gen_s0_sim75_v4.mp3 (delivered 2026-12-08)",
+    "verification": "Re-recorded 2026-12-08. Identified by its content and checked word for word by local speech-to-text (a Hebrew Whisper model, run in the session; no file left it). Captions are that transcription split at the pauses, and the timed on-screen lines follow its word timings.",
+    "captionsId": "AUDIO-S02-03-REC",
+    "durationSec": 22.439,
     "approvalStatus": "DRAFT"
   },
   {
@@ -682,10 +686,10 @@
     "status": "ready",
     "src": "AUDIO-S03-04.mp3",
     "alt": "מלווים אותך לאורך הדרך",
-    "source": "S03_04_Accompanying_You.mp3",
-    "verification": "Verified by transcript (local speech-to-text) and visual review",
+    "source": "ElevenLabs_2026-12-08T10_40_41________gen_s0_sim75_v4.mp3 (delivered 2026-12-08)",
+    "verification": "Re-recorded 2026-12-08. Identified by its content and checked word for word by local speech-to-text (a Hebrew Whisper model, run in the session; no file left it). Captions are that transcription split at the pauses, and the timed on-screen lines follow its word timings.",
     "captionsId": "AUDIO-S03-04",
-    "durationSec": 31.321,
+    "durationSec": 33.489,
     "approvalStatus": "DRAFT"
   },
   {
@@ -706,10 +710,10 @@
     "status": "ready",
     "src": "AUDIO-S04-01.mp3",
     "alt": "קריינות: תחנה 1: היערכות לקבלת המטופל",
-    "source": "md8.mp3 (re-recorded 2026-12-02, review of 2.12)",
-    "verification": "Re-recorded 2026-12-02 with the script of the review of 2.12. Identified by comparing its sound with the earlier recording and by its place in the delivered order (speech-to-text was not available in this session). Not yet checked word for word.",
+    "source": "ElevenLabs_2026-12-08T10_42_53________gen_s0_sim75_v4.mp3 (delivered 2026-12-08)",
+    "verification": "Re-recorded 2026-12-08. Identified by its content and checked word for word by local speech-to-text (a Hebrew Whisper model, run in the session; no file left it). Captions are that transcription split at the pauses, and the timed on-screen lines follow its word timings.",
     "captionsId": "AUDIO-S04-01",
-    "durationSec": 27.716,
+    "durationSec": 26.514,
     "approvalStatus": "DRAFT"
   },
   {
@@ -718,10 +722,10 @@
     "status": "ready",
     "src": "AUDIO-S04-02.mp3",
     "alt": "קריינות: תחנה 2: יצירת קשר עם המטופל",
-    "source": "md9.mp3 (re-recorded 2026-12-02, review of 2.12)",
-    "verification": "Re-recorded 2026-12-02 with the script of the review of 2.12. Identified by comparing its sound with the earlier recording and by its place in the delivered order (speech-to-text was not available in this session). Not yet checked word for word.",
+    "source": "ElevenLabs_2026-12-08T10_43_55________gen_s0_sim75_v4.mp3 (delivered 2026-12-08)",
+    "verification": "Re-recorded 2026-12-08. Identified by its content and checked word for word by local speech-to-text (a Hebrew Whisper model, run in the session; no file left it). Captions are that transcription split at the pauses, and the timed on-screen lines follow its word timings.",
     "captionsId": "AUDIO-S04-02",
-    "durationSec": 23.719,
+    "durationSec": 22.674,
     "approvalStatus": "DRAFT"
   },
   {
@@ -742,10 +746,10 @@
     "status": "ready",
     "src": "AUDIO-S04-04.mp3",
     "alt": "קריינות: תחנה 4: סגירת מעגל הטיפול",
-    "source": "ElevenLabs upload 3fa15816",
-    "verification": "Verified by transcript (local speech-to-text) and visual review. Identified by content; upload order did not match station order.",
+    "source": "ElevenLabs_2026-12-08T10_45_37________gen_s0_sim75_v4.mp3 (delivered 2026-12-08)",
+    "verification": "Re-recorded 2026-12-08. Identified by its content and checked word for word by local speech-to-text (a Hebrew Whisper model, run in the session; no file left it). Captions are that transcription split at the pauses, and the timed on-screen lines follow its word timings.",
     "captionsId": "AUDIO-S04-04",
-    "durationSec": 29.309,
+    "durationSec": 29.074,
     "approvalStatus": "DRAFT"
   },
   {
@@ -754,10 +758,10 @@
     "status": "ready",
     "src": "AUDIO-S04-05.mp3",
     "alt": "קריינות: תחנה 5: מעקב, בקרה וקשר",
-    "source": "md10.mp3 (re-recorded 2026-12-02, review of 2.12)",
-    "verification": "Re-recorded 2026-12-02 with the script of the review of 2.12. Identified by comparing its sound with the earlier recording and by its place in the delivered order (speech-to-text was not available in this session). Not yet checked word for word.",
+    "source": "ElevenLabs_2026-12-08T10_46_11________gen_s0_sim75_v4.mp3 (delivered 2026-12-08)",
+    "verification": "Re-recorded 2026-12-08. Identified by its content and checked word for word by local speech-to-text (a Hebrew Whisper model, run in the session; no file left it). Captions are that transcription split at the pauses, and the timed on-screen lines follow its word timings.",
     "captionsId": "AUDIO-S04-05",
-    "durationSec": 44.199,
+    "durationSec": 40.673,
     "approvalStatus": "DRAFT"
   },
   {
@@ -826,10 +830,10 @@
     "status": "ready",
     "src": "AUDIO-S05-FB-B.mp3",
     "alt": "קריינות S05: correct-answer-feedback",
-    "source": "md12.mp3 (re-recorded 2026-12-02, review of 2.12)",
-    "verification": "Re-recorded 2026-12-02 with the script of the review of 2.12. Identified by comparing its sound with the earlier recording and by its place in the delivered order (speech-to-text was not available in this session). Not yet checked word for word.",
+    "source": "ElevenLabs_2026-12-08T10_47_45________gen_s0_sim75_v4.mp3 (delivered 2026-12-08)",
+    "verification": "Re-recorded 2026-12-08. Identified by its content and checked word for word by local speech-to-text (a Hebrew Whisper model, run in the session; no file left it). Captions are that transcription split at the pauses, and the timed on-screen lines follow its word timings.",
     "captionsId": "AUDIO-S05-FB-B",
-    "durationSec": 14.211,
+    "durationSec": 20.193,
     "approvalStatus": "DRAFT"
   },
   {
@@ -874,10 +878,10 @@
     "status": "ready",
     "src": "AUDIO-S06-REC1-FB-B.mp3",
     "alt": "קריינות S06 (reception): correct-answer-feedback",
-    "source": "data/uploads/c359e9fb-ElevenLabs_2026-12-02T14_58_49________gen_s0_sim75_v4.mp3",
-    "verification": "Re-recorded 2026-12-02 for the rewritten case (review of 2.12). Identified by the order of generation and by length and pauses against the script (speech-to-text was not available in this session). Not yet checked word for word.",
+    "source": "ElevenLabs_2026-12-08T10_47_01________gen_s0_sim75_v4.mp3 (delivered 2026-12-08)",
+    "verification": "Re-recorded 2026-12-08. Identified by its content and checked word for word by local speech-to-text (a Hebrew Whisper model, run in the session; no file left it). Captions are that transcription split at the pauses, and the timed on-screen lines follow its word timings.",
     "captionsId": "AUDIO-S06-REC1-FB-B",
-    "durationSec": 16.927,
+    "durationSec": 20.924,
     "approvalStatus": "DRAFT"
   },
   {
@@ -1147,9 +1151,13 @@
   {
     "id": "AUDIO-S08",
     "kind": "audio",
-    "status": "missing",
+    "status": "ready",
+    "src": "AUDIO-S08.mp3",
     "alt": "קריינות S08: האתגר המסכם: שאלות ותוצאות",
-    "notes": "Not supplied. The S05-S09 archive contains narration for S05 and S06 only.",
+    "source": "ElevenLabs_2026-12-08T10_49_01________gen_s0_sim75_v4.mp3 (delivered 2026-12-08)",
+    "verification": "Re-recorded 2026-12-08. Identified by its content and checked word for word by local speech-to-text (a Hebrew Whisper model, run in the session; no file left it). Captions are that transcription split at the pauses, and the timed on-screen lines follow its word timings.",
+    "captionsId": "AUDIO-S08",
+    "durationSec": 18.442,
     "approvalStatus": "DRAFT"
   },
   {

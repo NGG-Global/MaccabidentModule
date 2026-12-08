@@ -53,23 +53,22 @@ describe('shipped content', () => {
     }
   });
 
-  it('keeps the explanation of S02 as a block of its own: the current recording and visual until AUDIO-S02-03-REC arrives', () => {
+  it('gives S02 an explanation of its own: AUDIO-S02-03-REC, with the practices it names (8.12)', () => {
     const [beat, ...rest] = content.screens.S02!.sequences.feedback!;
     expect(rest).toEqual([]);
     if (beat?.kind !== 'narration' || beat.visual?.id !== 'compareFeedback') throw new Error('the S02 explanation must be narration over compareFeedback');
-    // Sound and picture still say the same thing: the recording S10–S12 use, with the practices it names.
-    expect(beat.audioId).toBe('AUDIO-S02-03');
-    const spoken = content.captions['AUDIO-S02-03']!.cues.map((c) => c.text).join(' ');
-    expect(spoken).toContain('מקשיבים ומסבירים מה עומד לקרות');
-    expect((beat.visual.props as { practices: { text: string }[] }).practices.map((p) => p.text)).toEqual(['קשר אישי', 'הקשבה', 'הסבר מה עומד לקרות']);
-    // The new recording is asked for, not supplied, and no screen plays it yet.
-    expect(content.media['AUDIO-S02-03-REC']).toMatchObject({ kind: 'audio', status: 'missing' });
-    expect(JSON.stringify(content.screens)).not.toContain('AUDIO-S02-03-REC');
-    const doc = fs.readFileSync(path.resolve(__dirname, '../../docs/narration-changes.md'), 'utf8');
-    const open = doc.slice(doc.indexOf('## Open'), doc.indexOf('## Resolved'));
-    expect(open).toContain('`AUDIO-S02-03-REC`');
-    expect(open).toContain('כשאנחנו עוצרים, מקבלים את המטופל בקשר עין, בחיוך ובברכה, ולוקחים על עצמנו את הבירור');
-    for (const practice of ['קשר עין וחיוך', 'ברכה אישית', 'לוקחים את הבירור']) expect(open, practice).toContain(`"${practice}"`);
+    expect(beat.audioId).toBe('AUDIO-S02-03-REC');
+    expect(content.media['AUDIO-S02-03-REC']).toMatchObject({ kind: 'audio', status: 'ready', src: 'AUDIO-S02-03-REC.mp3', captionsId: 'AUDIO-S02-03-REC' });
+    const spoken = content.captions['AUDIO-S02-03-REC']!.cues.map((c) => c.text).join(' ');
+    expect(spoken).toContain('מקבלים את המטופל בקשר עין, בחיוך ובברכה, ולוקחים על עצמנו את הבירור');
+    const props = beat.visual.props as { practices: { at: number; text: string }[] };
+    expect(props.practices.map((p) => p.text)).toEqual(['קשר עין וחיוך', 'ברכה אישית', 'לוקחים את הבירור']);
+    // Every line appears while it is said, and within the recording.
+    const ats = JSON.stringify(beat.visual.props).match(/"at":([\d.]+)/g)!.map((m) => Number(m.slice(5)));
+    expect(ats).toEqual([...ats].sort((x, y) => x - y));
+    expect(Math.max(...ats)).toBeLessThan(content.media['AUDIO-S02-03-REC']!.durationSec!);
+    // The treatment-room scenes keep the shared explanation.
+    for (const id of ['S10', 'S11', 'S12']) expect(JSON.stringify(content.screens[id]!.sequences.feedback), id).toContain('"AUDIO-S02-03"');
   });
 
   it('gives every narration and video used in S00–S06 a measured duration and captions', () => {
@@ -125,8 +124,10 @@ describe('shipped content', () => {
       expect(scenarioIdsFor(content.screens.S06!, roleInfoOf(content.roles, id)), id).toEqual(['SC-CLN-02']);
   });
 
-  it('names S08–S09 narration as not supplied rather than inventing it', () => {
-    for (const id of ['AUDIO-S08', 'AUDIO-S09']) expect(content.media[id]?.status).toBe('missing');
+  it('plays the S08 narration with the result, and names the S09 narration as not supplied rather than inventing it', () => {
+    expect(content.media['AUDIO-S08']).toMatchObject({ status: 'ready', src: 'AUDIO-S08.mp3', captionsId: 'AUDIO-S08' });
+    expect(content.screens.S08!.sequences.result).toEqual([expect.objectContaining({ kind: 'narration', audioId: 'AUDIO-S08' })]);
+    expect(content.media['AUDIO-S09']?.status).toBe('missing');
   });
 
   it('keeps the removed "learning and improving" section out of the course', () => {
@@ -411,11 +412,11 @@ describe('review of 2.12', () => {
     const transcript = joinCues(cues);
     expect(transcript).toMatch(/^התחנה הראשונה היא ההיערכות לקבלת המטופל\. עוד לפני שהמטופל נכנס, אנחנו יכולים/);
     expect(transcript).toMatch(/שירות טוב מתחיל בהכנה טובה$/);
-    expect(joinCues(content.captions['AUDIO-S02-02']!.cues)).toBe('ראית את שתי הגרסאות? עכשיו תחשוב רגע: מה היה ההבדל המשמעותי ביותר ביניהן? בחר את התשובה המתאימה ביותר');
+    expect(joinCues(content.captions['AUDIO-S02-02']!.cues)).toBe('ראית את שתי הגרסאות? עכשיו תחשוב רגע. מה נעשה אחרת בגרסה השנייה, ואיך זה השפיע על יוסי? בחר את התשובה המתאימה ביותר');
     // A cue that stops mid-sentence is marked, so no full stop is put in the middle of the sentence.
     expect(joinCues(content.captions['AUDIO-S03-03']!.cues)).toContain('זה אומר לעשות את המיטב במסגרת התפקיד והאפשרויות שלנו כדי למצוא מענה מתאים');
     const midSentence = Object.entries(content.captions).flatMap(([id, file]) => file.cues.filter((c) => c.runsOn).map(() => id));
-    expect(midSentence).toEqual(['AUDIO-S03-03', 'AUDIO-S06-CLN1-FB-B']);
+    expect(midSentence).toEqual(['AUDIO-S03-03', 'AUDIO-S04-02', 'AUDIO-S04-05', 'AUDIO-S05-FB-B', 'AUDIO-S06-CLN1-FB-B']);
     for (const [id, file] of Object.entries(content.captions)) expect(joinCues(file.cues), id).not.toMatch(/[,:]\.|\.\.|\.$/);
   });
 
@@ -487,20 +488,37 @@ describe('review of 7.12', () => {
     expect(card.kind === 'composition' && card.visual.props).toEqual({ title: 'תרחישים מהשטח' });
   });
 
-  it('lists every recording that now differs from the screen under Open, in the table format', () => {
+  it('takes the recordings of 8.12 as the reference: captions follow what is said, and they are resolved, not open', () => {
     const doc = fs.readFileSync(path.resolve(__dirname, '../../docs/narration-changes.md'), 'utf8');
     const open = doc.slice(doc.indexOf('## Open'), doc.indexOf('## Resolved'));
-    const section = open.slice(open.indexOf('**Review of 7.12'));
-    expect(section).toContain('| Media | Where | Now | Should be |');
-    for (const id of ['AUDIO-S03-04', 'AUDIO-S04-01', 'AUDIO-S04-02', 'AUDIO-S04-04', 'AUDIO-S04-05', 'AUDIO-S02-03-REC'])
-      expect(section.split('\n').filter((line) => line.startsWith(`| \`${id}\``)), id).toHaveLength(1);
-    // The recordings themselves were not touched: the captions still carry what is said.
+    const resolved = doc.slice(doc.indexOf('**8.12'), doc.indexOf('**3.12'));
+    const ids = ['AUDIO-S03-04', 'AUDIO-S04-01', 'AUDIO-S04-02', 'AUDIO-S04-04', 'AUDIO-S04-05', 'AUDIO-S02-03-REC', 'AUDIO-S02-02', 'AUDIO-S06-REC1-FB-B', 'AUDIO-S05-FB-B', 'AUDIO-S08'];
+    for (const id of ids) {
+      expect(open, id).not.toContain(`\`${id}\``);
+      expect(resolved.split('\n').filter((line) => line.startsWith(`| \`${id}\``)), id).toHaveLength(1);
+      expect(content.media[id], id).toMatchObject({ status: 'ready', src: `${id}.mp3`, captionsId: id });
+      expect(content.media[id]!.source, id).toMatch(/^ElevenLabs_2026-12-08T.*\.mp3 \(delivered 2026-12-08\)$/);
+      expect(content.media[id]!.verification, id).toMatch(/word for word by local speech-to-text/);
+      expect(content.captions[id]?.status, id).toBe('machine-transcribed');
+      expect(fs.existsSync(path.resolve(__dirname, `../../public/media/${id}.mp3`)), id).toBe(true);
+    }
+    expect(open).toContain('`AUDIO-S09`');
     const said = (id: string) => content.captions[id]!.cues.map((c) => c.text).join(' ');
-    expect(said('AUDIO-S03-04')).toContain('סימני שאלה');
-    expect(said('AUDIO-S04-01')).toContain('דלפק וחדר מסודרים');
-    expect(said('AUDIO-S04-02')).toContain('כאן נוצר הרושם האישי הראשון');
-    expect(said('AUDIO-S04-04')).toContain('מה מצופה ממנו');
-    expect(said('AUDIO-S04-05')).toContain('סדרת טיפולים');
+    expect(said('AUDIO-S03-04')).toContain('בכל שלב אנחנו מבררים אם יש למטופל צורך נוסף');
+    expect(said('AUDIO-S04-01')).toContain('סביבת עבודה מסודרת');
+    expect(said('AUDIO-S04-02')).toContain('כאן נבנה הקשר עם המטופל');
+    expect(said('AUDIO-S04-04')).toContain('מה עליו לעשות בהמשך');
+    expect(said('AUDIO-S04-05')).toContain('אחרי טיפול מורכב, אנחנו גם יוצרים איתו קשר, בהתאם לתפקיד ולנהלים');
+    expect(said('AUDIO-S04-05')).not.toContain('סדרת טיפולים');
+  });
+
+  it('shows the point on a complex treatment in station 5 while that sentence is said', () => {
+    const followup = content.screens.S04!.interaction;
+    if (followup?.type !== 'journey') throw new Error('S04 is the journey');
+    const point = followup.stages.find((s) => s.id === 'followup')!.points.find((p) => p.text.includes('טיפול מורכב'))!;
+    const cue = content.captions['AUDIO-S04-05']!.cues.find((c) => c.text.startsWith('אחרי טיפול מורכב'))!;
+    expect(point.at).toBeGreaterThanOrEqual(cue.start);
+    expect(point.at).toBeLessThan(cue.end);
   });
 
   it('anchors the crop of STILL-PREP-01 in the opening on the person, and of nothing else', () => {
@@ -570,8 +588,7 @@ describe('reception cases rewritten (2.12)', () => {
     expect(content.captions['AUDIO-S06-REC1-01']!.cues.map((c) => c.text).join(' ')).toContain('הרופא הפנה אותו לדלפק הקבלה');
     expect(content.captions['AUDIO-S06-REC2-01']!.cues.map((c) => c.text).join(' ')).toContain('רשימת ההמתנה');
     const doc = fs.readFileSync(path.resolve(__dirname, '../../docs/narration-changes.md'), 'utf8');
-    // Rows opened by the review of 7.12 ask for new wording, not for this replacement, so they are left out here.
-    const open = doc.slice(doc.indexOf('## Open'), doc.indexOf('**Review of 7.12'));
+    const open = doc.slice(doc.indexOf('## Open'), doc.indexOf('## Resolved'));
     for (const id of [...ids, 'VID-REC-DOCS-01', 'VID-REC-CLOSING-01']) expect(open, id).not.toContain(id);
   });
 
@@ -752,25 +769,31 @@ describe('review of 7.12, questions and exercises', () => {
     expect(() => buildContent(raw)).not.toThrow();
   });
 
-  it('adds the app to the preferred reception answer and the proactive update to the delay feedback, without new timed points', () => {
+  it('adds the app to the preferred reception answer and the proactive update to the delay feedback, each with a timed point where it is said (8.12)', () => {
     const b = (id: string) => content.scenarios[id]!.options.find((o) => o.id === 'B')!;
     const points = (id: string) => {
       const beat = b(id).feedbackBeats[0]!;
       return beat.kind === 'narration' && beat.visual ? (beat.visual.props as { points: unknown[] }).points.length : -1;
     };
     expect(b('SC-REC-01').text).toMatch(/את התורים תוכל לראות גם באפליקציה"$/);
-    expect(b('SC-REC-01').feedback).toContain('ומראים שאפשר להמשיך גם באפליקציה');
-    expect(b('SC-COM-01').feedback).toContain('עדיף לעדכן אותו על העיכוב ביוזמה, לפני שהוא נאלץ לגשת ולשאול');
-    expect([points('SC-REC-01'), points('SC-COM-01')]).toEqual([3, 3]);
+    expect(b('SC-REC-01').feedback).toMatch(/בנוסף, מראים לו שאפשר להמשיך גם באפליקציה$/);
+    expect(b('SC-COM-01').feedback).toMatch(/ועוד יותר טוב, לעדכן אותו על העיכוב באופן יזום, עוד לפני שהוא נאלץ לגשת ולשאול$/);
+    expect([points('SC-REC-01'), points('SC-COM-01')]).toEqual([4, 4]);
+    const timed = (id: string, audioId: string, word: string) => {
+      const beat = b(id).feedbackBeats[0]!;
+      const last = beat.kind === 'narration' && beat.visual ? (beat.visual.props as { points: { at: number }[] }).points.at(-1)!.at : -1;
+      const cue = content.captions[audioId]!.cues.find((c) => c.text.includes(word))!;
+      expect(last, id).toBeGreaterThanOrEqual(cue.start);
+      expect(last, id).toBeLessThan(cue.end);
+    };
+    timed('SC-REC-01', 'AUDIO-S06-REC1-FB-B', 'באפליקציה');
+    timed('SC-COM-01', 'AUDIO-S05-FB-B', 'באופן יזום');
   });
 
-  it('lists the recordings that now differ from the screen', () => {
+  it('no longer lists the recordings of this round as open: they were recorded on 8.12', () => {
     const doc = fs.readFileSync(path.resolve(__dirname, '../../docs/narration-changes.md'), 'utf8');
     const open = doc.slice(doc.indexOf('## Open'), doc.indexOf('## Resolved'));
-    const section = open.slice(open.indexOf('**Review of 7.12, questions'));
-    expect(section).toContain('| Media | Where | Now | Should be |');
-    for (const id of ['AUDIO-S02-02', 'AUDIO-S06-REC1-FB-B', 'AUDIO-S05-FB-B'])
-      expect(section.split('\n').filter((line) => line.startsWith(`| \`${id}\``)), id).toHaveLength(1);
-    expect(section).toMatch(/\| `AUDIO-S02-02` \(low priority\)/);
+    expect(open).not.toContain('**Review of 7.12');
+    for (const id of ['AUDIO-S02-02', 'AUDIO-S06-REC1-FB-B', 'AUDIO-S05-FB-B']) expect(open, id).not.toContain(`\`${id}\``);
   });
 });
