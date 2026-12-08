@@ -1,4 +1,6 @@
-import { expect, type Page } from '@playwright/test';
+import fs from 'node:fs';
+import path from 'node:path';
+import { expect, type FrameLocator, type Page } from '@playwright/test';
 
 export interface TrackedEvent {
   eventName: string;
@@ -120,14 +122,39 @@ export async function seedProgress(page: Page, state: Record<string, unknown>) {
   await page.reload();
 }
 
+const readContent = <T,>(file: string): T => JSON.parse(fs.readFileSync(path.join('src/content', file), 'utf8')) as T;
+
+/** The id of a question's correct option, as the content file has it. */
+export const correctOf = (questionId: string) =>
+  readContent<{ options: { id: string; correct: boolean }[] }>(`questions/${questionId}.json`).options.find((o) => o.correct)!.id;
+
+/** The actions of the principles exercise (S03) and the principle each belongs to, as the content file has them. */
+export const PRINCIPLE_ITEMS = readContent<{ interaction: { items: { id: string; valueId: string }[] } }>('screens/S03.json').interaction.items;
+const PRINCIPLE_NAMES = Object.fromEntries(readContent<{ values: { id: string; name: string }[] }>('values.json').values.map((v) => [v.id, v.name]));
+export const principleName = (valueId: string) => PRINCIPLE_NAMES[valueId]!;
+
+/** Opens an action of the S03 exercise where the phone layout shows it collapsed (one action is open at a time). */
+export async function openAction(scope: Page | FrameLocator, id: string) {
+  const toggle = scope.getByTestId(`match-${id}`).locator('button[aria-expanded="false"]');
+  if (await toggle.count()) await toggle.click();
+}
+
+/** Matches every action of the S03 exercise to its principle. */
+export async function matchAllPrinciples(scope: Page | FrameLocator) {
+  for (const item of PRINCIPLE_ITEMS) {
+    const row = scope.getByTestId(`match-${item.id}`);
+    if ((await row.getAttribute('data-matched')) === 'true') continue;
+    await openAction(scope, item.id);
+    await row.getByRole('button', { name: principleName(item.valueId) }).click();
+  }
+}
+
 /** Answers for the opening scene of every role (S02, S10–S12), so a seed is valid whatever the role. */
-export const DONE_OPENING = { 'Q-S02-01': ['A'], 'Q-S10-01': ['A'], 'Q-S11-01': ['A'], 'Q-S12-01': ['A'] };
+export const DONE_OPENING = Object.fromEntries(['Q-S02-01', 'Q-S10-01', 'Q-S11-01', 'Q-S12-01'].map((id) => [id, [correctOf(id)]]));
 
 export const DONE_S03 = {
   ...DONE_OPENING,
-  'S03:delay-update': ['see-you'],
-  'S03:adapt-explanation': ['effort-for-you'],
-  'S03:next-step': ['with-you'],
+  ...Object.fromEntries(PRINCIPLE_ITEMS.map((item) => [`S03:${item.id}`, [item.valueId]])),
 };
 
 export const DONE_S04 = {

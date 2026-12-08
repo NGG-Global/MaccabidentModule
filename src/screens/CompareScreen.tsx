@@ -4,6 +4,7 @@ import { content, ui } from '../content';
 import { useTrack } from '../analytics/TrackContext';
 import { Icon } from '../components/Icon';
 import { useScreenNav } from '../components/ScreenNav';
+import { optionOrder } from '../engine/assessment';
 import { resolveMedia } from '../media/resolveMedia';
 import { useMediaPrefs } from '../stage/prefs';
 import { useStage } from '../stage/StageProvider';
@@ -193,7 +194,7 @@ export function CompareScreen({ screen, state, dispatch, done }: ScreenProps) {
               {question.prompt}
             </legend>
             <div className="space-y-2">
-              {question.options.map((o) => {
+              {optionOrder(question.options, question.questionId).map((o) => {
                 const isSelected = (submitted ?? selected) === o.id;
                 const resolved = submitted === o.id;
                 return (

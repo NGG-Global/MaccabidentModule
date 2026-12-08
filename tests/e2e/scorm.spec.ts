@@ -1,6 +1,6 @@
 import fs from 'node:fs';
-import path from 'node:path';
 import { expect, test, type FrameLocator, type Page } from '@playwright/test';
+import { correctOf, DONE_OPENING, DONE_S03, matchAllPrinciples } from './helpers';
 
 /**
  * The SCORM package (dist-scorm, built by build:scorm:demo and served by its own web server, see
@@ -11,8 +11,6 @@ import { expect, test, type FrameLocator, type Page } from '@playwright/test';
 
 const ORIGIN = 'http://localhost:5299';
 const VERSION = JSON.parse(fs.readFileSync('src/content/course.json', 'utf8')).courseVersion as string;
-const correctOf = (questionId: string) =>
-  (JSON.parse(fs.readFileSync(path.join('src/content/questions', `${questionId}.json`), 'utf8')) as { options: { id: string; correct: boolean }[] }).options.find((o) => o.correct)!.id;
 
 interface LmsLog {
   values: Record<string, string>;
@@ -69,8 +67,8 @@ function suspendData(state: Record<string, unknown>) {
   });
 }
 
-const OPENING = { 'Q-S02-01': ['A'], 'Q-S10-01': ['A'], 'Q-S11-01': ['A'], 'Q-S12-01': ['A'] };
-const PRINCIPLES = { ...OPENING, 'S03:delay-update': ['see-you'], 'S03:adapt-explanation': ['effort-for-you'], 'S03:next-step': ['with-you'] };
+const OPENING = DONE_OPENING;
+const PRINCIPLES = DONE_S03;
 const STATIONS = ['prep', 'contact', 'communication', 'closing', 'followup'].map((s) => `S04:${s}`);
 
 const footerButton = (course: FrameLocator, name: string) => course.locator('footer').getByRole('button', { name, exact: true });
@@ -113,16 +111,14 @@ test('a whole course inside the LMS: progress, a failed attempt left incomplete,
 
   // S10, the assistant's opening scene.
   await footerButton(course, 'לשאלה').click();
-  await course.getByText('מגישה ליוסי את הטישו').click();
+  await course.getByText('הגישה לו את הטישו בעצמה').click();
   await course.getByRole('button', { name: 'בדיקה' }).click();
   await footerButton(course, 'להסבר').click();
   await footerButton(course, 'המשך').click();
 
   // S03, the principles.
   await footerButton(course, 'לתרגול').click();
-  await course.getByTestId('match-delay-update').getByRole('button', { name: 'רואים אותך' }).click();
-  await course.getByTestId('match-adapt-explanation').getByRole('button', { name: 'מתאמצים למענך' }).click();
-  await course.getByTestId('match-next-step').getByRole('button', { name: 'מלווים אותך לאורך הדרך' }).click();
+  await matchAllPrinciples(course);
   await footerButton(course, 'המשך').click();
 
   // S04, the journey.

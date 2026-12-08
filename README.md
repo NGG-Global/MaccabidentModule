@@ -47,21 +47,26 @@ is approved, proposed or missing is in `docs/content-coverage.md`.
 ### Roles and content tracks
 
 The learner chooses one of four roles: `reception`, `assistant`, `dentist`, `hygienist`. Role scenarios and
-assessment questions belong to content tracks: `reception`, `assistant`, `clinician`, `hygienist`. A role is not a
-track: `src/content/roles.json` says which track each role takes its scenarios (`scenarioTrack`) and its
-assessment questions (`questionTrack`) from. Dentists and hygienists both point at `clinician` for now, so they
-see SC-CLN-02 and the clinician questions. The `hygienist` track is declared and empty.
+assessment questions belong to content tracks: `reception`, `assistant`, `clinician`, `dentist`, `hygienist`. A role
+is not a track: `src/content/roles.json` says which track each role takes its scenarios (`scenarioTrack`) and its
+assessment questions (`questionTrack`) from. Dentists and hygienists share the `clinician` scenarios (SC-CLN-02). In
+the assessment each has a track of its own (review of 7.12): a question's `track` can be one track or a list, so
+Q-S08-09 and Q-S08-11 (`["dentist", "hygienist"]`) are in both pools, Q-S08-14 is the dentists' own and Q-S08-15 the
+hygienists'. Reception and assistants draw 3 of their 4 questions; dentists and hygienists, with 3 each, see all of
+them.
 
 The opening scene is chosen by role, not by track, in the flow (`course.json`: `S01` leads to `S02`, `S10`, `S11`
 or `S12`), so dentists and hygienists open differently while sharing their cases.
 
-To give hygienists content of their own, edit content only:
+To give hygienists scenarios of their own, edit content only: add `SC-HYG-01.json`, `SC-HYG-02.json` with
+`"track": "hygienist"`, list them under `"hygienist"` in `scenarioIds` of `screens/S06.json`, and set
+`"scenarioTrack": "hygienist"` for the role in `roles.json`. Start-up validation names a role whose track has no
+scenarios on a screen, or too few questions.
 
-1. Scenarios: add `SC-HYG-01.json`, `SC-HYG-02.json` with `"track": "hygienist"`, list them under `"hygienist"` in `scenarioIds` of `screens/S06.json`, and set `"scenarioTrack": "hygienist"` for the role in `roles.json`.
-2. Questions: add at least three questions with `"track": "hygienist"`, add their ids to `questionIds` in `screens/S08.json`, and set `"questionTrack": "hygienist"`.
-
-The two can be done separately. Start-up validation names a role whose track has no scenarios on a screen, or too
-few questions.
+The order of answers is shuffled at run time everywhere: by attempt in the scenarios and the assessment, and with a
+fixed key in the comparison questions and the S03 exercise, so the order stays put across retries and reloads. The
+correct answers are also spread over A, B and C in the files. The S03 exercise takes its actions and the principle of
+each from `screens/S03.json`; changing a principle is a content edit.
 
 Progress saved before the split, with the role `clinician`, resumes as `dentist` (`migrateSavedState` in
 `src/engine/flow.ts`). Analytics events carry the four role ids; `clinician` is no longer accepted.

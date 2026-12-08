@@ -49,7 +49,7 @@ describe('shipped content', () => {
       expect(enter.at(-1), id).toMatchObject({ kind: 'narration', audioId: 'AUDIO-S02-02' });
       // The treatment-room scenes share one explanation. S02 has a block of its own (review of 7.12), checked below.
       if (id !== 'S02') expect(screen.sequences.feedback, id).toEqual(content.screens.S10!.sequences.feedback);
-      expect(content.questions[questionId]!.options.filter((o) => o.correct).map((o) => o.id), id).toEqual(['A']);
+      expect(content.questions[questionId]!.options.filter((o) => o.correct), id).toHaveLength(1);
     }
   });
 
@@ -113,12 +113,12 @@ describe('shipped content', () => {
     expect(content.scenarios['SC-COM-01']!.caseLabel).toBe('מקרה 1');
   });
 
-  it('offers four roles; dentists and hygienists use the clinician scenarios and questions for now', () => {
+  it('offers four roles; dentists and hygienists share the clinician scenarios and have question tracks of their own', () => {
     expect(content.roles).toEqual([
       { id: 'reception', label: 'נציג/ת שירות', scenarioTrack: 'reception', questionTrack: 'reception' },
       { id: 'assistant', label: 'סייע/ת', scenarioTrack: 'assistant', questionTrack: 'assistant' },
-      { id: 'dentist', label: 'רופא/ה', scenarioTrack: 'clinician', questionTrack: 'clinician' },
-      { id: 'hygienist', label: 'שינן/ית', scenarioTrack: 'clinician', questionTrack: 'clinician' },
+      { id: 'dentist', label: 'רופא/ה', scenarioTrack: 'clinician', questionTrack: 'dentist' },
+      { id: 'hygienist', label: 'שינן/ית', scenarioTrack: 'clinician', questionTrack: 'hygienist' },
     ]);
     expect(content.roles.map((r) => r.id)).toEqual([...ROLES]);
     for (const id of ['dentist', 'hygienist'] as const)
@@ -268,7 +268,7 @@ describe('content validation', () => {
     const roles = () => branchingRaw().roles as Record<string, string>[];
     const withRoles = (list: unknown) => problemsOf(() => buildContent({ ...branchingRaw(), roles: list })).join('\n');
     expect(withRoles(roles().map((r) => (r.id === 'dentist' ? { ...r, id: 'clinician' } : r)))).toContain('roles.json');
-    expect(withRoles(roles().map((r) => (r.id === 'dentist' ? { ...r, questionTrack: 'dentist' } : r)))).toContain('roles.json');
+    expect(withRoles(roles().map((r) => (r.id === 'dentist' ? { ...r, questionTrack: 'nurse' } : r)))).toContain('roles.json');
     expect(withRoles(roles().filter((r) => r.id !== 'hygienist'))).toContain('every role must appear exactly once');
   });
 
@@ -570,13 +570,207 @@ describe('reception cases rewritten (2.12)', () => {
     expect(content.captions['AUDIO-S06-REC1-01']!.cues.map((c) => c.text).join(' ')).toContain('הרופא הפנה אותו לדלפק הקבלה');
     expect(content.captions['AUDIO-S06-REC2-01']!.cues.map((c) => c.text).join(' ')).toContain('רשימת ההמתנה');
     const doc = fs.readFileSync(path.resolve(__dirname, '../../docs/narration-changes.md'), 'utf8');
-    const open = doc.slice(doc.indexOf('## Open'), doc.indexOf('## Resolved'));
+    // Rows opened by the review of 7.12 ask for new wording, not for this replacement, so they are left out here.
+    const open = doc.slice(doc.indexOf('## Open'), doc.indexOf('**Review of 7.12'));
     for (const id of [...ids, 'VID-REC-DOCS-01', 'VID-REC-CLOSING-01']) expect(open, id).not.toContain(id);
   });
 
-  it('asks reception to check the file before anything else in Q-S08-03, as SC-REC-01 does', () => {
+  it('asks reception to check the file before anything else in Q-S08-03, as SC-REC-01 does, with the app as a complement', () => {
     const q = content.questions['Q-S08-03']!;
-    expect(q.options.find((o) => o.correct)!.text).toBe('לבדוק בתיק את המלצות הרופא, ואם צריך, לברר ולעדכן אותו');
+    expect(q.options.find((o) => o.correct)!.text).toBe('לבדוק בתיק את המלצות הרופא, לברר אם צריך ולהראות לו גם את האפליקציה');
     expect(q.explanation).toMatch(/^קודם בודקים בתיק/);
+  });
+});
+
+describe('review of 7.12, questions and exercises', () => {
+  const q = (id: string) => content.questions[id]!;
+  const correct = (id: string) => q(id).options.find((o) => o.correct)!;
+  const wrong = (id: string) => q(id).options.filter((o) => !o.correct);
+  const option = (id: string, text: string) => q(id).options.find((o) => o.text === text);
+  const pool = () => {
+    const interaction = content.screens.S08!.interaction;
+    if (interaction?.type !== 'assessment') throw new Error('S08 must be the assessment');
+    return interaction.questionIds;
+  };
+  const all = Object.keys(content.questions);
+
+  it('words the four comparison questions as agreed, correct answers and feedback verbatim', () => {
+    const agreed: Record<string, { prompt: string; answer: string; feedback: string[]; pages: number[] }> = {
+      'Q-S02-01': {
+        prompt: "מה עשתה הנציגה בגרסה ב' שגרם ליוסי לחוויה אחרת?",
+        answer: 'עצרה את מה שעשתה, קיבלה אותו בקשר עין, בחיוך ובברכה, ולקחה על עצמה את הבירור ("בוא נבדוק יחד")',
+        feedback: ['נכון. אותו עומס ואותו מידע, וההבדל הוא בהתנהגות. זה "רואים אותך" ביצירת הקשר', 'גם כשעסוקים, אפשר להראות למטופל שראינו אותו', 'בשתי הגרסאות הוא קיבל מידע. ההבדל הוא ביחס'],
+        pages: [13],
+      },
+      'Q-S10-01': {
+        prompt: "מה עשתה הסייעת בגרסה ב' שלא עשתה בגרסה א'?",
+        answer: 'הגישה לו את הטישו בעצמה ובדקה אם הוא מרגיש בסדר ואם צריך עוד משהו',
+        feedback: ['נכון. ביצוע פעולות אקטיביות ובירור שלום המטופל הן התנהגויות שמוגדרות לסייעת', 'בקשה קטנה, וההבדל הוא אם יוסי נשאר איתה לבד', 'בשתיהן הבקשה נענתה, אבל רק באחת יוסי הרגיש שמתייחסים אליו'],
+        pages: [14],
+      },
+      'Q-S11-01': {
+        prompt: 'מה ההבדל המהותי בתשובה של הרופא לשאלה של יוסי?',
+        answer: "בגרסה ב' הרופא הסביר מראש מה ייעשה והזמין את יוסי לשאול. בגרסה א' ההרגעה לא ענתה על השאלה",
+        feedback: ['נכון. תיאום ציפיות והסבר מקדים. הרגעה כללית לא מחליפה הסבר', 'הכלי עוזר, אבל ההבדל הוא שהרופא עצר, הסביר והזמין שאלות', 'יוסי שאל מה ייעשה. רק באחת הגרסאות הוא קיבל תשובה'],
+        pages: [15],
+      },
+      'Q-S12-01': {
+        prompt: 'מה ההבדל בתגובה של השיננית לחשש של יוסי?',
+        answer: 'הכירה בחשש, הסבירה שיתחילו בעדינות ונתנה לו שליטה באמצעות סימן מוסכם לעצירה',
+        feedback: ['נכון. אמפתיה והרגעה בלי לבטל את החשש', 'גם בטיפול שגרתי החשש אמיתי עבורו. ביטול החשש משאיר אותו לבד איתו', 'זה לא נאמר, והבטחה כזו לא מתאימה. נשארים בגבולות מה שאפשר לקיים'],
+        pages: [15],
+      },
+    };
+    for (const [id, spec] of Object.entries(agreed)) {
+      expect(q(id).prompt, id).toBe(spec.prompt);
+      expect(correct(id).text, id).toBe(spec.answer);
+      expect([correct(id).feedback, ...wrong(id).map((o) => o.feedback)], id).toEqual(spec.feedback);
+      expect(q(id).sourcePages, id).toEqual(spec.pages);
+    }
+  });
+
+  it('gives every wrong answer feedback of its own, not the old opener and not the explanation', () => {
+    for (const id of all) {
+      const [a, b] = wrong(id);
+      expect(a!.feedback, id).not.toBe(b!.feedback);
+      for (const o of wrong(id)) {
+        expect(o.feedback, `${id} ${o.id}`).not.toMatch(/^לא זו התשובה המומלצת/);
+        expect(o.feedback, `${id} ${o.id}`).not.toBe(q(id).explanation);
+        if (q(id).explanation) expect(o.feedback, `${id} ${o.id}`).not.toContain(q(id).explanation!);
+      }
+    }
+  });
+
+  it('does not make the correct answer the longest in the assessment', () => {
+    for (const id of pool()) expect(correct(id).text.length, id).toBeLessThan(Math.max(...wrong(id).map((o) => o.text.length)));
+  });
+
+  it('spreads the correct answers over A, B and C in the files', () => {
+    const count = (letter: string) => all.filter((id) => correct(id).id === letter).length;
+    for (const letter of ['A', 'B', 'C']) expect(count(letter), letter).toBeGreaterThanOrEqual(Math.floor(all.length / 4));
+  });
+
+  it('keeps every question a draft written for the build, with its source pages out of the learner text', () => {
+    for (const id of all) {
+      expect(q(id).approvalStatus, id).toBe('DRAFT');
+      expect(q(id).proposed, id).toBe(true);
+      // "עמ'" or "עמוד" as a word of its own ("לעמוד בה" is a verb, not a page).
+      expect(JSON.stringify([q(id).prompt, q(id).options, q(id).explanation ?? '']), id).not.toMatch(/(?<![\u0590-\u05FF])(עמ['׳]|עמודים?)(?![\u0590-\u05FF])/);
+    }
+  });
+
+  it('replaces the agreed wrong answers in the assessment, each with the agreed feedback', () => {
+    const replaced: [string, string, string][] = [
+      ['Q-S08-01', 'לבקש ממנה להנמיך את הקול ולהמשיך בדלפק', 'הנמכת הקול לא מספיקה כשאחרים עומדים קרוב. מציעים מקום שקט יותר לשיחה'],
+      ['Q-S08-04', 'להרגיע את הממתינים שייכנסו בעוד כמה דקות', 'זו הבטחה שאי אפשר לעמוד בה. מעדכנים במידע שיש, בלי להבטיח זמנים'],
+      ['Q-S08-06', 'להכין את החדר. את התיק הרופא כבר יעבור', 'גם הסייעת עוברת על התיק לפני שהמטופל נכנס, כדי להכיר את המידע הרלוונטי'],
+      ['Q-S08-09', 'לעבור לשפה זרה כדי שהמטופלת לא תבין', 'גם בשפה זרה המטופלת שומעת שיחה שלא קשורה אליה, וזה פוגע באמון. ליד המטופלת מדברים רק על הטיפול'],
+      ['Q-S08-11', 'לדחות את התשובה לסוף הטיפול, כשיהיו תוצאות', 'השאלה מעסיקה אותו עכשיו. מסבירים בכנות כבר עכשיו מה צפוי'],
+    ];
+    for (const [id, text, feedback] of replaced) expect(option(id, text), id).toMatchObject({ correct: false, feedback });
+    expect(JSON.stringify(q('Q-S08-01'))).not.toContain('ביום אחר');
+    expect(JSON.stringify(q('Q-S08-04'))).not.toContain('לא לעשות כלום');
+    expect(q('Q-S08-04').prompt).toBe('יש עיכוב בתורים, וכמה מטופלים ממתינים באזור ההמתנה. מה נכון לעשות?');
+  });
+
+  it('adds the app and future needs where agreed', () => {
+    expect(correct('Q-S08-03').text).toContain('גם את האפליקציה');
+    expect(correct('Q-S08-05').text).toMatch(/עתידי.*לאפליקציה/);
+    expect(q('Q-S08-05').explanation).toMatch(/עתידיים.*לאפליקציה/);
+    expect(q('Q-S08-05').sourcePages).toContain(31);
+    expect(correct('Q-S08-07').feedback).toContain('"בניית סיפור"');
+  });
+
+  it('separates dentists and hygienists, and archives Q-S08-10', () => {
+    expect(q('Q-S08-09').track).toEqual(['dentist', 'hygienist']);
+    expect(q('Q-S08-11').track).toEqual(['dentist', 'hygienist']);
+    expect(content.questions['Q-S08-10']).toBeUndefined();
+    expect(pool()).not.toContain('Q-S08-10');
+    expect(fs.existsSync(path.resolve(__dirname, '../../archive/content/questions/Q-S08-10.json'))).toBe(true);
+    expect(fs.readFileSync(path.resolve(__dirname, '../../archive/README.md'), 'utf8')).toContain('Q-S08-10');
+  });
+
+  it('adds the four new questions to the pool, as agreed', () => {
+    const added: Record<string, { track: string; skill: string; pages: number[]; prompt: string; answer: string; explanation: string }> = {
+      'Q-S08-12': {
+        track: 'reception',
+        skill: 'רואים אותך',
+        pages: [13, 25],
+        prompt: 'מטופלת ניגשת לדלפק ונראית מבולבלת לגבי המקום שאליו עליה להגיע. מה נכון לעשות?',
+        answer: 'לצאת מהדלפק, ללוות אותה למקום הנכון ולוודא שהיא יודעת למי לפנות',
+        explanation: 'כשמטופל זקוק להכוונה, יוצאים מהדלפק ומלווים אותו',
+      },
+      'Q-S08-13': {
+        track: 'assistant',
+        skill: 'מתאמצים למענך',
+        pages: [14],
+        prompt: 'בסיום עקירה המטופל אומר שהוא חושש מהנפיחות בדרך הביתה. מה נכון לעשות?',
+        answer: 'לתת לו קרח, כמקובל במרפאה, ולוודא שקיבל מהרופא את ההנחיות להמשך',
+        explanation: 'מתן עזרים כמו קרח הוא חלק מהשירות של הסייעת. ההנחיות הרפואיות נמסרות מהרופא',
+      },
+      'Q-S08-14': {
+        track: 'dentist',
+        skill: 'תקשורת עם המטופל',
+        pages: [15],
+        prompt: 'מטופל חדש מספר שהרופא הקודם שלו "הרס לו את השיניים", ומבקש את דעתך. מה נכון לעשות?',
+        // Shortened by one word ("שלו") so that it is not the longest answer.
+        answer: 'להכיר בתסכול ולהתמקד במצב הנוכחי ובתוכנית הטיפול, בלי להביע דעה על המטפל הקודם',
+        explanation: 'לא מדברים בגנות מטפלים אחרים. מכירים בתסכול ומחזירים את השיחה למה שאפשר לעשות עכשיו',
+      },
+      'Q-S08-15': {
+        track: 'hygienist',
+        skill: 'סגירת מעגל',
+        pages: [27],
+        prompt: 'בסיום ניקוי האבנית נשאר להסדיר את התשלום. מה נכון לעשות?',
+        answer: 'לשלוח למטופל קישור לתשלום באפליקציה ולהסביר בקצרה איך משלמים',
+        explanation: 'השיננית שולחת קישור לתשלום באפליקציה ומסבירה למטופל, כך שהוא יוצא בלי שאלות פתוחות',
+      },
+    };
+    for (const [id, spec] of Object.entries(added)) {
+      expect(pool(), id).toContain(id);
+      expect({ track: q(id).track, skill: q(id).skill, pages: q(id).sourcePages, prompt: q(id).prompt, answer: correct(id).text, explanation: q(id).explanation }, id).toEqual(spec);
+    }
+  });
+
+  it('asks which principle each of six actions mainly expresses, the mapping in content only', () => {
+    const s03 = content.screens.S03!.interaction!;
+    if (s03.type !== 'valuesMatch') throw new Error('S03 must be the principles exercise');
+    expect(s03.prompt).toBe('לאיזה עיקרון הפעולה מבטאת בעיקר?');
+    expect(Object.fromEntries(s03.items.map((i) => [i.text, i.valueId]))).toEqual({
+      'יציאה מהדלפק כדי לכוון מטופל שנראה מבולבל': 'see-you',
+      'עדכון מראש על עיכוב, לפני שהמטופל שואל': 'see-you',
+      '"בניית סיפור" שמותאם לילד בטיפול': 'effort-for-you',
+      'יותר זמן והסבר מותאם למטופלת שחוששת': 'effort-for-you',
+      'הסבר על המשך הטיפול ועל תורי ההמשך': 'with-you',
+      'שיחת מעקב יזומה אחרי טיפול מורכב': 'with-you',
+    });
+    expect(new Set(s03.items.map((i) => i.feedback)).size).toBe(6);
+    // Another mapping is a content edit: the course accepts it as it is.
+    const raw = branchingRaw();
+    const items = (raw.screens['S06.json'] as { interaction: { items: { valueId: string }[] } }).interaction.items;
+    items[0]!.valueId = 'v3';
+    expect(() => buildContent(raw)).not.toThrow();
+  });
+
+  it('adds the app to the preferred reception answer and the proactive update to the delay feedback, without new timed points', () => {
+    const b = (id: string) => content.scenarios[id]!.options.find((o) => o.id === 'B')!;
+    const points = (id: string) => {
+      const beat = b(id).feedbackBeats[0]!;
+      return beat.kind === 'narration' && beat.visual ? (beat.visual.props as { points: unknown[] }).points.length : -1;
+    };
+    expect(b('SC-REC-01').text).toMatch(/את התורים תוכל לראות גם באפליקציה"$/);
+    expect(b('SC-REC-01').feedback).toContain('ומראים שאפשר להמשיך גם באפליקציה');
+    expect(b('SC-COM-01').feedback).toContain('עדיף לעדכן אותו על העיכוב ביוזמה, לפני שהוא נאלץ לגשת ולשאול');
+    expect([points('SC-REC-01'), points('SC-COM-01')]).toEqual([3, 3]);
+  });
+
+  it('lists the recordings that now differ from the screen', () => {
+    const doc = fs.readFileSync(path.resolve(__dirname, '../../docs/narration-changes.md'), 'utf8');
+    const open = doc.slice(doc.indexOf('## Open'), doc.indexOf('## Resolved'));
+    const section = open.slice(open.indexOf('**Review of 7.12, questions'));
+    expect(section).toContain('| Media | Where | Now | Should be |');
+    for (const id of ['AUDIO-S02-02', 'AUDIO-S06-REC1-FB-B', 'AUDIO-S05-FB-B'])
+      expect(section.split('\n').filter((line) => line.startsWith(`| \`${id}\``)), id).toHaveLength(1);
+    expect(section).toMatch(/\| `AUDIO-S02-02` \(low priority\)/);
   });
 });

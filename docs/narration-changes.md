@@ -45,8 +45,19 @@ When the recording arrives, in `src/content/screens/S02.json`, sequence `feedbac
 3. Leave S10, S11 and S12 as they are. Until then S02 keeps the current recording and the current visual, so that
    what is heard and what is shown do not contradict each other.
 
-The question of S02 (`Q-S02-01`) still speaks of "הקשבה" and "הסבר מה עומד לקרות" in the feedback for answer A. It
-is being replaced separately and was not changed here.
+The question of S02 (`Q-S02-01`) spoke of "הקשבה" and "הסבר מה עומד לקרות" in its feedback. It was replaced in the
+questions round of the review of 7.12 (below) and now matches what the clip shows.
+
+**Review of 7.12, questions and exercises: on-screen text changed, narration still to be re-recorded.**
+
+| Media | Where | Now | Should be |
+|---|---|---|---|
+| `AUDIO-S02-02` (low priority) | S02, S10, S11, S12, the question | The recording asks "מה היה ההבדל המשמעותי ביותר ביניהן?"; the question on screen is now worded for each role, e.g. in S02 "מה עשתה הנציגה בגרסה ב' שגרם ליוסי לחוויה אחרת?" | Can stay: the recording asks the general question and the screen narrows it. If re-recorded, one recording per role that reads the question on screen |
+| `AUDIO-S06-REC1-FB-B` | S06, SC-REC-01, feedback for answer B | The recording says "נכנסים לתיק, מציגים ליוסי את המלצות הרופא ומתאמים איתו את ההמשך"; the text on screen adds "ומראים שאפשר להמשיך גם באפליקציה". No timed point was added to the visual | "...ומתאמים איתו את ההמשך, ומראים לו שאפשר להמשיך גם באפליקציה" |
+| `AUDIO-S05-FB-B` | S06, SC-COM-01, feedback for answer B | The recording says "אנחנו מכירים בהמתנה של יוסי, מציעים פעולה ממשית ולא מבטיחים משהו שאנחנו לא יודעים"; the text on screen adds "עדיף לעדכן אותו על העיכוב ביוזמה, לפני שהוא נאלץ לגשת ולשאול" | A sentence after "...שאנחנו לא יודעים": "ועדיף לעדכן אותו על העיכוב ביוזמה, לפני שהוא נאלץ לגשת ולשאול" |
+
+The preferred answer of SC-REC-01 now ends with "את התורים תוכל לראות גם באפליקציה". The clip `VID-REC-CLOSING-01`
+that follows the feedback illustrates the answer and does not include this sentence; it was not changed.
 
 ## Resolved
 

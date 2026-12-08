@@ -15,12 +15,12 @@
     "id": "dentist",
     "label": "רופא/ה",
     "scenarioTrack": "clinician",
-    "questionTrack": "clinician"
+    "questionTrack": "dentist"
   },
   {
     "id": "hygienist",
     "label": "שינן/ית",
     "scenarioTrack": "clinician",
-    "questionTrack": "clinician"
+    "questionTrack": "hygienist"
   }
 ]

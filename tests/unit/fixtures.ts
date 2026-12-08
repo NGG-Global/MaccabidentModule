@@ -177,7 +177,8 @@ export const branchingRaw = (): RawContent => ({
     approvalStatus: 'DRAFT',
     values: ['v1', 'v2', 'v3'].map((id) => ({ id, name: id, description: id, subValues: ['a', 'b', 'c'] })),
   },
-  // As shipped: dentists and hygienists share the "clinician" track for scenarios and for questions.
+  // Dentists and hygienists share one track here, for scenarios and for questions, to test roles that share a track.
+  // As shipped they share the clinician scenarios only; each has a question track of its own (src/content/roles.json).
   roles: [
     { id: 'reception', label: 'reception', scenarioTrack: 'reception', questionTrack: 'reception' },
     { id: 'assistant', label: 'assistant', scenarioTrack: 'assistant', questionTrack: 'assistant' },

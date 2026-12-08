@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { collectEvents, DONE_S04, expectFitsWindow, expectNoBrokenLayout, finishBeat, finishSequence, footerForward, forward, heading, next, seedProgress, stageStatus, waitForStage } from './helpers';
+import { collectEvents, DONE_S04, expectFitsWindow, expectNoBrokenLayout, finishBeat, finishSequence, footerForward, forward, heading, matchAllPrinciples, next, seedProgress, stageStatus, waitForStage } from './helpers';
 
 /**
  * S06–S09 in a real browser, for each role, on desktop and at 360px: the role's
@@ -7,7 +7,7 @@ import { collectEvents, DONE_S04, expectFitsWindow, expectNoBrokenLayout, finish
  */
 
 type Role = 'reception' | 'assistant' | 'dentist' | 'hygienist';
-// Dentists and hygienists share the clinician scenarios and questions for now (src/content/roles.json).
+// Dentists and hygienists share the clinician scenarios; in the assessment each has questions of its own (src/content/roles.json).
 const CASES: Record<Role, string[]> = {
   reception: ['SC-COM-01', 'SC-REC-01', 'SC-REC-02'],
   assistant: ['SC-AST-01', 'SC-AST-02'],
@@ -233,16 +233,14 @@ test('the whole course in one run, S00 to S09: eight chapters, no S05 or S07, as
 
   await seen('שתי חוויות של אותו מטופל'); // the assistant's scene: Yossi asks for a tissue
   await forward(page, 'לשאלה').click();
-  await page.getByText('מגישה ליוסי את הטישו').click();
+  await page.getByText('הגישה לו את הטישו בעצמה').click();
   await page.getByRole('button', { name: 'בדיקה' }).click();
   await forward(page, 'להסבר').click();
   await next(page).click();
 
   await seen('שלושת עקרונות השירות');
   await forward(page, 'לתרגול').click();
-  await page.getByTestId('match-delay-update').getByRole('button', { name: 'רואים אותך' }).click();
-  await page.getByTestId('match-adapt-explanation').getByRole('button', { name: 'מתאמצים למענך' }).click();
-  await page.getByTestId('match-next-step').getByRole('button', { name: 'מלווים אותך לאורך הדרך' }).click();
+  await matchAllPrinciples(page);
   await next(page).click();
 
   await seen('מסע המטופל');
