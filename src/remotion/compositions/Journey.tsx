@@ -1,11 +1,11 @@
 import { interpolate } from 'remotion';
 import { Stage, useClock } from '../primitives';
 import type { CommonProps, JourneyPropsT } from '../props';
-import { CYCLE_RADIUS, cycleArc, cycleArrow, cyclePoint, labelSide } from '../cycle';
+import { CYCLE_RADIUS, RING_NODE, cycleArc, cycleArrow, cyclePoint, labelSide, ringLayout } from '../cycle';
 import { LOGO_RATIO, LogoMark } from '../LogoMark';
 import { color, font, logoGradient } from '../theme';
 
-const NODE = 0.15;
+const NODE = RING_NODE;
 /** Width of the logo at the centre of the ring, in the ring's 100-unit box. */
 const LOGO_W = 30;
 
@@ -19,10 +19,8 @@ export function Journey(props: JourneyPropsT & CommonProps) {
   const c = useClock(props.reducedMotion);
   const { u, width, height, portrait } = c;
   const n = props.stages.length;
-  // Portrait frames are shown small on phones: a smaller ring leaves room for larger labels.
-  const box = portrait ? width * 0.52 : Math.min(width, height) * 0.86;
-  const left = (width - box) / 2;
-  const top = (height - box) / 2;
+  // The same layout places the buttons laid over this ring where it invites a choice (JourneyHotspots).
+  const { box, left, top, labelWidth, labelGap } = ringLayout(width, height);
 
   const activeIndex = props.stages.findIndex((s) => s.id === props.active);
   const overview = activeIndex < 0;
@@ -71,8 +69,8 @@ export function Journey(props: JourneyPropsT & CommonProps) {
           const pulse = isActive && !c.reducedMotion ? interpolate(Math.sin(c.t * 2.6), [-1, 1], [1, 1.07]) : 1;
           const d = box * NODE * (isActive ? 1.15 : 1);
           const side = labelSide(i, n);
-          const labelW = (portrait ? 270 : 300) * u;
-          const gap = 22 * u;
+          const labelW = labelWidth;
+          const gap = labelGap;
           const labelStyle =
             side === 'top'
               ? { bottom: d + gap, left: d / 2 - labelW / 2, textAlign: 'center' as const }

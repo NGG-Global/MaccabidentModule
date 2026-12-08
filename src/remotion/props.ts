@@ -16,9 +16,15 @@ export const OpeningProps = z.strictObject({
   after: z.array(T),
   moments: z.array(z.strictObject({ at: z.number().nonnegative(), text: z.string().min(1), photoId: MediaIdSchema })).length(4),
   outro: z.array(T).min(1),
+  /**
+   * Where each photograph is anchored when its frame crops it, by media id, as a CSS object-position
+   * ("19% 50%"). Photographs not listed are centred. It moves the crop only: no zoom and no extra cropping.
+   */
+  focus: z.record(MediaIdSchema, z.string().regex(/^\d{1,3}% \d{1,3}%$/)).default({}),
 });
 
-export const ChapterProps = z.strictObject({ number: z.string().min(1), title: z.string().min(1), subtitle: z.string().optional() });
+/** Chapters are not numbered (review of 7.12): the card shows a title and an optional subtitle only. */
+export const ChapterProps = z.strictObject({ title: z.string().min(1), subtitle: z.string().optional() });
 
 export const MeetYossiProps = z.strictObject({ photoId: MediaIdSchema, name: z.string().min(1), lines: z.array(T).min(1) });
 

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { content as shipped } from '../../src/content';
 import { buildContent } from '../../src/content/loader';
 import { createFlow, migrateSavedState, resolvePath, type AssessmentAttempt, type FlowAction, type FlowState } from '../../src/engine/flow';
+import { roleInfoOf, scenarioIdsFor } from '../../src/content/schema';
 import { branchingRaw, hygienistTrackRaw } from './fixtures';
 
 const content = buildContent(branchingRaw());
@@ -66,6 +68,48 @@ describe('roles and content tracks', () => {
     expect(own.canAdvance(practise(own, hygienist, ['SC-HYG-01']))).toBe(true);
     // Dentists are unaffected.
     expect(own.canAdvance(practise(own, atPractice(own, 'dentist'), ['SC-COM-01', 'SC-CLN-01']))).toBe(true);
+  });
+});
+
+describe('a screen whose cases all belong to role tracks', () => {
+  // As S06 is shipped: no shared case, so before a role is chosen the screen has no cases at all.
+  const byTrack = () => {
+    const raw = branchingRaw();
+    (raw.screens['S04.json'] as { scenarioIds: Record<string, string[]> }).scenarioIds = { reception: ['SC-REC-01'], assistant: ['SC-AST-01'], clinician: ['SC-CLN-01'] };
+    return createFlow(buildContent(raw));
+  };
+
+  it('is not complete while no role is chosen: having no cases yet is not having done them', () => {
+    const f = byTrack();
+    expect(f.isScreenComplete(f.initialState(), 'S04')).toBe(false);
+    expect(f.isScreenComplete({ ...f.initialState(), startedAt: at }, 'S04')).toBe(false);
+  });
+
+  it('is complete only once the role\'s own cases are answered', () => {
+    const f = byTrack();
+    const dentist = [{ type: 'START', at } as const, { type: 'NEXT' } as const, { type: 'SELECT_ROLE', role: 'dentist' } as const, { type: 'NEXT' } as const].reduce(f.reducer, f.initialState());
+    expect(dentist.currentScreenId).toBe('S04');
+    expect(f.isScreenComplete(dentist, 'S04')).toBe(false);
+    expect(f.canAdvance(dentist)).toBe(false);
+    const answered = f.reducer(dentist, { type: 'ANSWER_PRACTICE', scenarioId: 'SC-CLN-01', optionId: 'B' });
+    expect(f.isScreenComplete(answered, 'S04')).toBe(true);
+    expect(f.canAdvance(answered)).toBe(true);
+  });
+
+  it('shows no chapter of the shipped course as done on the first entry, and "תרחישי תפקיד" (step 6) only after its cases', () => {
+    const f = createFlow(shipped);
+    const first = f.initialState();
+    expect(f.chapters(first).map((c) => c.label)[5]).toBe('תרחישי תפקיד');
+    expect(f.chapters(first).filter((c) => c.complete).map((c) => c.screenId)).toEqual([]);
+    // Started, role still not chosen (S01): only the opening is done.
+    const atRole = [{ type: 'START', at } as const, { type: 'NEXT' } as const].reduce(f.reducer, first);
+    expect(f.chapters(atRole).filter((c) => c.complete).map((c) => c.screenId)).toEqual(['S00']);
+    // With a role, the chapter is still to do on arriving at it, and done once every case of the role is answered.
+    const chosen = { ...atRole, role: 'assistant' as const };
+    expect(f.isScreenComplete(chosen, 'S06')).toBe(false);
+    const answers = Object.fromEntries(scenarioIdsFor(shipped.screens.S06!, roleInfoOf(shipped.roles, 'assistant')).map((id) => [id, ['B']]));
+    expect(Object.keys(answers).length).toBeGreaterThan(0);
+    expect(f.isScreenComplete({ ...chosen, answers }, 'S06')).toBe(true);
   });
 });
 

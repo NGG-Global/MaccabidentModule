@@ -2,7 +2,6 @@
   "screenId": "S11",
   "chapter": "שתי חוויות",
   "title": "שתי חוויות של אותו מטופל",
-  "eyebrow": "פרק 1",
   "targetMinutes": 3,
   "learningObjective": "לזהות כיצד התנהגות שירותית משנה את חוויית המטופל, גם כשהטיפול זהה",
   "onScreenText": [],
@@ -15,7 +14,6 @@
         "visual": {
           "id": "chapter",
           "props": {
-            "number": "01",
             "title": "שתי חוויות",
             "subtitle": "אותו מטופל. אותו רגע"
           }

@@ -89,7 +89,7 @@ export const branchingRaw = (): RawContent => ({
     'S00.json': screen('S00', {
       interactionType: 'intro',
       completion: 'interaction',
-      sequences: { enter: [{ kind: 'narration', audioId: 'AUDIO-S00-01', visual: { id: 'chapter', props: { number: '00', title: 't' } } }] },
+      sequences: { enter: [{ kind: 'narration', audioId: 'AUDIO-S00-01', visual: { id: 'chapter', props: { title: 't' } } }] },
     }),
     'S01.json': screen('S01', { interactionType: 'roleSelect', completion: 'interaction' }),
     'S02.json': screen('S02'),
@@ -108,7 +108,7 @@ export const branchingRaw = (): RawContent => ({
     'S06.json': screen('S06', {
       interactionType: 'valuesMatch',
       completion: 'interaction',
-      sequences: { enter: [{ kind: 'composition', durationSec: 2, visual: { id: 'chapter', props: { number: '02', title: 't' } } }] },
+      sequences: { enter: [{ kind: 'composition', durationSec: 2, visual: { id: 'chapter', props: { title: 't' } } }] },
       interaction: {
         type: 'valuesMatch',
         chapters: [{ valueId: 'v1', beatIndex: 0 }],

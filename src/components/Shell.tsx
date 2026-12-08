@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { content, ui } from '../content';
 import { resolveMedia } from '../media/resolveMedia';
-import type { Screen } from '../content/schema';
 import { BrandLogo } from './BrandLogo';
-import { DraftBadge } from './DraftBadge';
 import { Icon } from './Icon';
 
 export interface ChapterInfo {
@@ -14,7 +12,6 @@ export interface ChapterInfo {
 }
 
 interface Props {
-  screen: Screen;
   chapters: ChapterInfo[];
   canGoBack: boolean;
   /** null hides the button (end of the current build). */
@@ -45,7 +42,7 @@ const fill = (template: string, values: Record<string, number>) => template.repl
  * page: header with chapter progress, the screen, and a footer whose forward
  * button is always in the same place and says where it leads.
  */
-export function Shell({ screen, chapters, canGoBack, canGoNext, nextLabel, hint, ready, hideFooter, version, onExit, onBack, onNext, onRestart, notice, children }: Props) {
+export function Shell({ chapters, canGoBack, canGoNext, nextLabel, hint, ready, hideFooter, version, onExit, onBack, onNext, onRestart, notice, children }: Props) {
   const [confirming, setConfirming] = useState(false);
   const [confirmingExit, setConfirmingExit] = useState(false);
   const restartButton = useRef<HTMLButtonElement>(null);
@@ -108,7 +105,6 @@ export function Shell({ screen, chapters, canGoBack, canGoNext, nextLabel, hint,
           </nav>
 
           <div className="ms-auto flex shrink-0 items-center gap-2 md:ms-0">
-            <DraftBadge status={screen.approvalStatus} />
             {onExit && (
               <button
                 type="button"

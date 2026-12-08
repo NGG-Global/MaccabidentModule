@@ -135,8 +135,12 @@ export function createFlow(content: Content) {
           interaction?.type === 'journey' &&
           interaction.stages.every((stage) => state.visited.includes(itemKey(screen.screenId, stage.id)))
         );
-      case 'scenario':
-        return scenariosOn(screen, state).every((id) => (state.answers[id]?.length ?? 0) > 0);
+      case 'scenario': {
+        // No cases to answer is not "done": before a role is chosen, a screen that splits its cases
+        // by track has none yet, and "every" of an empty list would report it as finished.
+        const ids = scenariosOn(screen, state);
+        return ids.length > 0 && ids.every((id) => (state.answers[id]?.length ?? 0) > 0);
+      }
       default:
         return false;
     }
