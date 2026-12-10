@@ -3,6 +3,7 @@ import { MaskLine, Photo, Stage, Words, activeIndex, url, useClock, type Clock }
 import type { CommonProps, ValueAccompanyingPropsT, ValueAdaptingPropsT, ValueSeeingPropsT, ValuesIntroPropsT } from '../props';
 import { LOGO_RATIO, LogoMark } from '../LogoMark';
 import { color, font, surface } from '../theme';
+import { accompanyingLayout } from '../accompanying';
 
 /** Small emblem per value, reused in the introduction so each treatment is foreshadowed. */
 export function Emblem({ index, draw, size }: { index: number; draw: number; size: number }) {
@@ -241,20 +242,10 @@ export function ValueAccompanying(props: ValueAccompanyingPropsT & CommonProps) 
   const c = useClock(props.reducedMotion);
   const { u, t, portrait, width, height } = c;
   const n = props.steps.length;
-  // Node positions: right→left in landscape (RTL reading order), top→bottom in portrait.
-  const pts = props.steps.map((_, i) => {
-    const k = n === 1 ? 0.5 : i / (n - 1);
-    return portrait
-      ? { x: width * (0.2 + 0.18 * Math.sin(k * Math.PI * 2)), y: height * (0.36 + k * 0.52) }
-      : { x: width * (0.88 - k * 0.76), y: height * (0.6 + 0.09 * Math.sin(k * Math.PI * 2.2)) };
-  });
-  const d = pts.reduce((acc, p, i) => {
-    if (i === 0) return `M ${p.x} ${p.y}`;
-    const prev = pts[i - 1]!;
-    const mx = (prev.x + p.x) / 2;
-    const my = (prev.y + p.y) / 2;
-    return portrait ? `${acc} Q ${prev.x + (p.x - prev.x) * 0.1} ${my} ${p.x} ${p.y}` : `${acc} Q ${mx} ${prev.y} ${p.x} ${p.y}`;
-  }, '');
+  // Nodes, line and labels: laid out so that no label touches the line (src/remotion/accompanying.ts).
+  const layout = accompanyingLayout(width, height, n);
+  const pts = layout.nodes;
+  const d = layout.d;
   // Piecewise drawing: the line arrives at node i exactly when step i is spoken.
   const times = props.steps.map((s) => s.at);
   const drawn = t < times[0]! ? 0 : t >= times[n - 1]! ? 1 : (() => {
@@ -284,17 +275,18 @@ export function ValueAccompanying(props: ValueAccompanyingPropsT & CommonProps) 
         ))}
       </svg>
       {props.steps.map((s, i) => {
-        const p = pts[i]!;
-        const above = !portrait && i % 2 === 1;
+        const label = layout.labels[i]!;
         return (
           <div
             key={s.at}
+            data-step={i}
             style={{
               position: 'absolute',
-              left: portrait ? p.x + 50 * u : p.x - 180 * u,
-              top: portrait ? p.y - 30 * u : above ? p.y - 190 * u : p.y + 50 * u,
-              width: portrait ? width - p.x - 110 * u : 360 * u,
-              textAlign: portrait ? 'right' : 'center',
+              left: label.left,
+              width: label.width,
+              // A label above its node grows upwards from a fixed bottom edge, whatever its number of lines.
+              ...(label.bottomEdge !== undefined ? { bottom: height - label.bottomEdge } : { top: label.top }),
+              textAlign: label.align,
               fontSize: 42 * u,
               lineHeight: 1.25,
               fontWeight: i === reached ? 700 : 400,

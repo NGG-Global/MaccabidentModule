@@ -5,6 +5,64 @@ here until new media replaces the old.
 
 ## Open
 
+**Review of 10.12, the screen leads.** Two decisions were taken on 10.12: the learner is addressed in the masculine
+plural, and the service representative works at a table, not behind a desk ("דלפק" is no longer used). This time the
+screen was changed first and the recordings follow. Every recording whose words now differ from the screen is listed
+here; its captions in `captions.json` still transcribe what it says, and the on-screen lines keep their timing.
+
+| Media | Where | Now | Should be |
+|---|---|---|---|
+| `AUDIO-S00-01` | S00, the opening | "ברוך הבא למכבידנט"; "אתה לא רק צופה מהצד, אתה זה שמקבל את ההחלטות. מוכן? בוא נתחיל" | New script of 10.12, in the plural, as on screen: "ברוכים הבאים למכבידנט", "אתם לא רק צופים מהצד", "אתם מקבלים את ההחלטות", "מוכנים? בואו נתחיל" |
+| `AUDIO-S01-01` | S01, the role | "נשמח להכיר את התפקיד שלך", "בחר את התפקיד שלך", "תוכל", "שתבחר" | New script of 10.12, in the plural ("שלכם", "בחרו", "תוכלו", "שתבחרו"). A plural take of 11.11 with this text is in the git history (commit 2b0404d) |
+| `AUDIO-S02-01` | S02, meet Yossi | "הכר את יוסי", "הוא לא מכיר את הצוות", "בוא נראה", "שים לב" | New script of 10.12: "הכירו את יוסי", "עוד לא מכיר אותנו", "בואו נראה", "שימו לב" |
+| `AUDIO-S10-01`, `AUDIO-S11-01`, `AUDIO-S12-01` | S10, S11, S12, meet Yossi | "הכר את יוסי", "בוא נראה", "שים לב" | New script of 10.12: "הכירו את יוסי", "בואו נראה", "שימו לב" |
+| `AUDIO-S02-02` | S02, S10, S11, S12, the question | "ראית את שתי הגרסאות? עכשיו תחשוב רגע", "בחר את התשובה המתאימה ביותר" | New script of 10.12, in the plural ("ראיתם", "חשבו", "בחרו") |
+| `AUDIO-S02-03-REC` | S02, the explanation | "ולוקחים על עצמנו את הבירור" | New script of 10.12: the third practice on screen is "בודקים עבורו ומכוונים" |
+| `AUDIO-S03-01` | S03, the introduction | "בוא נראה איך כל אחד מהם בא לידי ביטוי" | New script of 10.12: "בואו נראה" |
+| `AUDIO-S03-02` | S03, "רואים אותך" | The example "כשמטופל נראה מבולבל באזור ההמתנה" | New script of 10.12: the example on screen is "מטופל עומד ברחבה ולא יודע לאן לפנות"; a fourth action, "קשר עין ומבט" (see below). Its last line, "עצם הידיעה שמישהו שם לב אליך", speaks from the patient's side, like the principle names, and is not address to the learner |
+| `AUDIO-S03-EX-01` (new) | S03, the start of the exercise | Not supplied. The exercise plays this slot when it opens; until the file arrives the stage skips it and the instruction on screen stands in | New script of 10.12, the instruction: "לכל פעולה, בחרו את העיקרון שהיא מבטאת בעיקר. פעולה יכולה לבטא יותר מעיקרון אחד" |
+| `AUDIO-S03-FB-01` | S03, the summary of the exercise | Five sentences, including "אותה פעולה יכולה לבטא יותר מעיקרון אחד" | A shorter summary (new script of 10.12); the point on more than one principle now opens the exercise. The review gives no script for it |
+| `AUDIO-S04-00` | S04, the introduction | "בוא נעבור יחד", "בחר תחנה במעגל" | New script of 10.12: "בואו נעבור יחד", "בחרו תחנה במעגל" |
+| `AUDIO-S04-02` | S04, station 2 | "ופנייה למטופל בשמו" | New script of 10.12: "פנייה למטופל בשמו, גם כדי לוודא את זהותו" |
+| `AUDIO-S04-05` | S04, station 5 | The promise ("אם רשמנו אותו לרשימת המתנה"), then the complex treatment, then the survey | New script of 10.12: "מי שרשמנו אצלנו למעקב אישי מקבל עדכון כשמתפנה תור"; after a complex treatment, "כדי לבדוק איך המטופל מרגיש"; the new order (see below) |
+| `AUDIO-S05-01` | SC-COM-01, the situation | "קם מהכיסא ופונה אליך", "בוא נשמע" | New script of 10.12: "ופונה אליכם", "בואו נשמע" |
+| `AUDIO-S05-02` | SC-COM-01, SC-REC-01, SC-AST-01, the question | "איך היית מגיב ליוסי?" | "איך הייתם מגיבים ליוסי?". A take of 24.11 with exactly these words is in the git history (commit 4151e7f) |
+| `AUDIO-S06-AST1-01` | SC-AST-01, the situation | "הוא פונה אליה בשקט" (to Dana, the assistant) | The screen says "הוא פונה אליכם בשקט". This difference predates 10.12; the new script settles one wording |
+| `AUDIO-S06-AST2-01` | SC-AST-02, the situation | "במהלכו אתה מבחין שיוסי נע באי-נוחות ומנסה לסמן משהו בידו", "איך תפעל?" | New script of 10.12: Yossi raises his left hand, the agreed signal ("יוסי מרים את יד שמאל: הסימן המוסכם"); "איך תפעלו?" |
+| `AUDIO-S06-REC1-01` | SC-REC-01, the situation | "הרופא הפנה אותו לדלפק הקבלה", "הוא ניגש אליך" | New script of 10.12: "אחרי הטיפול, אצל נציג השירות", "הוא ניגש אליכם" |
+| `AUDIO-S06-REC1-FB-A` | SC-REC-01, feedback for answer A | "נכון קודם להיכנס לתיק ולהציג לו אותן" | New script of 10.12: "לשקף" in place of "להציג" |
+| `AUDIO-S06-REC1-FB-B` | SC-REC-01, feedback for answer B | "מציגים ליוסי את המלצות הרופא"; "והמעבר מחדר הטיפולים לדלפק נשאר רציף" | New script of 10.12: "משקפים ליוסי את המלצות הרופא", without the desk; a point on the payment (see below) |
+| `AUDIO-S06-REC1-FB-C` | SC-REC-01, feedback for answer C | "ולכן נכון להציג אותן ליוסי" | New script of 10.12: "לשקף אותן" |
+| `AUDIO-S06-REC2-01` | SC-REC-02, the situation | "רשמת אותו לרשימת ההמתנה, והבטחת לעדכן אותו", "אתה רואה שהתפנה תור" | New script of 10.12: "רשמתם אותו ברשימת ההמתנה וגם אצלכם, למעקב אישי, והבטחתם לעדכן אותו", "היום ראיתם ביטול, והתפנה תור מתאים" |
+| `AUDIO-S06-REC2-FB-B` | SC-REC-02, feedback for answer B | "יוצרים קשר בערוץ המאושר" | New script of 10.12: "פונים ישירות ליוסי, לפי הנהלים" |
+| `AUDIO-S06-REC2-FB-C` | SC-REC-02, feedback for answer C | "מציעים את התור בערוץ המאושר" | New script of 10.12: without "ערוץ מאושר"; the point on screen is "פונים רק אליו" |
+| `AUDIO-S08` | S08, the result | "סיימת את האתגר המסכם", "הציון שלך", "מה בחרת", "ענית", "שלמדת", "עברת" | New script of 10.12: "המבדק המסכם", in the plural |
+
+**Review of 10.12, waits for new recordings.** These changes need new timing, so they were not made on screen.
+
+| Media | Where | Now | Should be |
+|---|---|---|---|
+| `AUDIO-S03-02` | S03, "רואים אותך" | Three actions | A fourth action, "קשר עין ומבט", timed to the new recording |
+| `AUDIO-S03-EX-01`, `AUDIO-S03-FB-01` | S03, the exercise | See above | A new recording at the start, and a shorter summary at the end |
+| `AUDIO-S04-05` | S04, station 5 | The promise, the complex treatment, the survey (the words of the first two were changed in place) | The complex treatment, then the promise, then the survey, each point timed to the new recording |
+| `AUDIO-S06-REC1-FB-B` | SC-REC-01, feedback for answer B | Four points; the answer on screen now ends "ואיך משלמים על הטיפול" | A fifth point, "מסבירים על התשלום", timed to the new recording |
+| `AUDIO-S09` | S09, the conclusion | Not supplied; the closing composition runs on its own timing. On screen, "תודה שהצטרפתם" | The recording, in the plural, and the closing sequence timed to it |
+
+**Review of 10.12, clips awaiting replacement.** Replacement was requested for the clips below, and for trimming the
+pauses in all clips. The review lists the clips without details except where noted.
+
+| Media | Where | Now | Should be |
+|---|---|---|---|
+| `VID-COMPARE-A-01`, `VID-COMPARE-B-01` | S02, the two versions | See "Other open items" (the receptionist stands). In version B the representative says "בוא נבדוק יחד" | New clips. That line is being re-shot, so the answer to Q-S02-01 no longer quotes it, and the feedback for its answer C ("ההבדל הוא ביחס") waits for the new version B |
+| `VID-WAIT-01` | SC-COM-01, the situation | "אני מחכה כבר עשרים דקות. למה אף אחד לא מעדכן אותי?" | A new clip |
+| `VID-REC-CLOSING-01` | SC-REC-01, after the feedback for answer B | "רגע, אני נכנסת לתיק שלך. הרופא המליץ על המשך טיפול. בוא נקבע את זה יחד"; nothing on the payment | A new clip. The preferred answer on screen now includes "ואיך משלמים על הטיפול" |
+| `VID-AST-WELCOME-01` | SC-AST-01, the situation | "שלום יוסי, אני דנה הסייעת. בוא, תרגיש בנוח" | A new clip |
+| `VID-AST-REQUEST-01` | S10, Yossi's request | See "Clinicians in gloves" | A new clip |
+| `VID-AST-COMPARE-B-01` | S10, version B | "בטח, הנה, אתה מרגיש בסדר? צריך עוד משהו?" | A new clip |
+| `VID-HYG-COMPARE-A-01`, `VID-HYG-COMPARE-B-01` | S12, the two versions | The hygienist without a mask | New clips with a mask |
+| `VID-SERVICE-01` | S09, the conclusion | Yossi says goodbye to the representative | A new clip |
+| All clips | | Pauses in the clips | Trimmed |
+
 **Clinicians in gloves (10.12).** Four clips were replaced by versions in which the clinician wears gloves (see
 Resolved). Two clips in which a clinician appears were not part of the delivery and still show bare hands.
 

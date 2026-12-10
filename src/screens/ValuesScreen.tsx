@@ -6,6 +6,7 @@ import { Icon } from '../components/Icon';
 import { useScreenNav } from '../components/ScreenNav';
 import { optionOrder } from '../engine/assessment';
 import { itemKey } from '../engine/flow';
+import { resolveMedia } from '../media/resolveMedia';
 import { useLiveCaption } from '../stage/CaptionLine';
 import { useMediaPrefs } from '../stage/prefs';
 import { useStage } from '../stage/StageProvider';
@@ -37,6 +38,7 @@ const useNarrow = () => useSyncExternalStore(subscribeNarrow, () => Boolean(wind
  * an index to jump between them; then a short exercise, matching each action
  * to its value. Wrong tries are allowed and recorded; the screen is complete
  * when every action is matched correctly, and the exercise summary is then spoken.
+ * Reaching the exercise plays its introduction (`introSequence`) once, unless every action is already matched.
  */
 export function ValuesScreen({ screen, state, dispatch, done }: ScreenProps) {
   const stage = useStage();
@@ -56,6 +58,10 @@ export function ValuesScreen({ screen, state, dispatch, done }: ScreenProps) {
 
   const feedbackKey = interaction?.feedbackSequence;
   const feedbackPlayed = useRef(done);
+  const introKey = interaction?.introSequence;
+  /** How to do the exercise; once every action is matched it is no longer needed and makes room for the summary. */
+  const instruction = solvedAll ? undefined : interaction?.instruction;
+  const introPlayed = useRef(done);
   // The exercise summary is spoken once every action is matched. It waits for narration that is
   // actually playing; a value narration the learner paused by moving to the exercise does not hold it back.
   useEffect(() => {
@@ -69,7 +75,12 @@ export function ValuesScreen({ screen, state, dispatch, done }: ScreenProps) {
   const watchEnded = onEnter && stage.state.status === 'ended';
   const goExercise = () => {
     setStep('exercise');
-    if (stage.state.status === 'playing') stage.pause();
+    // The introduction to the exercise is spoken the first time it is reached. A recording not yet
+    // supplied is skipped by the stage, and the instruction on screen stands in for it.
+    if (introKey && !introPlayed.current && !solvedAll) {
+      introPlayed.current = true;
+      stage.run(introKey, { autoplay: true });
+    } else if (stage.state.status === 'playing') stage.pause();
   };
   const goWatch = () => {
     setStep('watch');
@@ -175,23 +186,29 @@ export function ValuesScreen({ screen, state, dispatch, done }: ScreenProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: 'spring', damping: 28, stiffness: 160 }}
           aria-labelledby="exercise-heading"
-          className="mx-auto flex w-full max-w-4xl flex-col gap-2.5 rounded-2xl bg-white p-3.5 shadow-[0_20px_60px_-40px_rgba(11,31,58,0.5)] sm:gap-3 sm:p-6"
+          className="mx-auto flex w-full max-w-4xl flex-col gap-2.5 rounded-2xl bg-white p-3.5 shadow-[0_20px_60px_-40px_rgba(11,31,58,0.5)] sm:gap-3 sm:p-6 lg:max-w-5xl"
         >
-          <div className="flex flex-wrap items-end justify-between gap-2">
-            <div>
-              <p className="text-xs font-semibold text-violet-ink max-sm:sr-only sm:text-sm">{ui.values.exercise}</p>
+          {/* The instruction, while it is needed, takes the place of the "exercise" label (the step indicator already names the step). */}
+          <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1.5">
+            <div className="min-w-0">
+              <p className={`text-xs font-semibold text-violet-ink sm:text-sm ${instruction ? 'sr-only' : 'max-sm:sr-only'}`}>{ui.values.exercise}</p>
               <h3 id="exercise-heading" className="font-display text-lg font-semibold leading-snug sm:text-2xl">
                 {interaction.prompt}
               </h3>
+              {instruction && <ExerciseInstruction text={instruction} introKey={introKey} />}
             </div>
-            <p className="flex items-center gap-2 text-sm text-ink/65" data-testid="match-progress" aria-live="polite">
-              <span aria-hidden className="flex gap-1">
-                {items.map((item) => (
-                  <span key={item.id} className={`size-2 rounded-full ${state.answers[itemKey(screen.screenId, item.id)]?.includes(item.valueId) ? 'bg-navy' : 'bg-ink/15'}`} />
-                ))}
-              </span>
-              {fill(ui.values.progress, { done: matched, total: interaction.items.length })}
-            </p>
+            {/* On a phone, once all are matched, the summary below says it; the count stays for screen readers. */}
+            <div className={`flex items-center gap-3 sm:flex-col sm:items-end sm:gap-1 ${solvedAll ? 'max-sm:sr-only' : ''}`}>
+              {introKey && !solvedAll && <ExerciseIntro introKey={introKey} audioId={introAudioId(screen.sequences[introKey])} />}
+              <p className="flex items-center gap-2 text-sm text-ink/65" data-testid="match-progress" aria-live="polite">
+                <span aria-hidden className="flex gap-1">
+                  {items.map((item) => (
+                    <span key={item.id} className={`size-2 rounded-full ${state.answers[itemKey(screen.screenId, item.id)]?.includes(item.valueId) ? 'bg-navy' : 'bg-ink/15'}`} />
+                  ))}
+                </span>
+                {fill(ui.values.progress, { done: matched, total: interaction.items.length })}
+              </p>
+            </div>
           </div>
 
           <ol className="space-y-1 sm:space-y-2">
@@ -214,7 +231,7 @@ export function ValuesScreen({ screen, state, dispatch, done }: ScreenProps) {
                   />
                 );
               return (
-                <li key={item.id} className={`rounded-xl border px-3 py-1.5 sm:px-4 sm:py-2 ${solved ? 'border-navy/20 bg-brand-50/60' : 'border-ink/10'}`} data-testid={`match-${item.id}`} data-matched={solved}>
+                <li key={item.id} className={`rounded-xl border px-3 py-1.5 sm:px-4 sm:py-2 sm:[@media(max-height:50rem)]:py-1.5 ${solved ? 'border-navy/20 bg-brand-50/60' : 'border-ink/10'}`} data-testid={`match-${item.id}`} data-matched={solved}>
                   <div>
                     <div className={`flex gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 ${solved ? 'flex-wrap items-center justify-between gap-y-1' : 'flex-col'}`}>
                       <p id={`item-${item.id}`} className="flex items-baseline gap-2 text-[15px] font-semibold leading-snug sm:text-lg">
@@ -310,6 +327,65 @@ function CompactItem({ id, number, text, matched, feedback, onOpen }: { id: stri
         </motion.p>
       )}
     </li>
+  );
+}
+
+const introAudioId = (beats: ScreenProps['screen']['sequences'][string] | undefined) => {
+  const narration = beats?.find((b) => b.kind === 'narration');
+  return narration?.kind === 'narration' ? narration.audioId : undefined;
+};
+
+/**
+ * The instruction under the prompt. While its spoken introduction plays (captions on), the same place
+ * shows the live caption; the instruction stays underneath, transparent but read by screen readers,
+ * so the place keeps its height and nothing below it moves.
+ */
+function ExerciseInstruction({ text, introKey }: { text: string; introKey?: string }) {
+  const stage = useStage();
+  const { captions } = useMediaPrefs();
+  const caption = useLiveCaption();
+  const speaking = introKey !== undefined && stage.state.key === introKey && (stage.state.status === 'playing' || stage.state.status === 'paused');
+  const live = speaking && captions;
+  return (
+    <div className="mt-0.5 grid text-sm leading-snug sm:text-base">
+      <p className={`[grid-area:1/1] text-ink/75 ${live ? 'opacity-0' : ''}`} data-testid="exercise-instruction">
+        {text}
+      </p>
+      {live && (
+        <p aria-hidden className="line-clamp-2 [grid-area:1/1] font-medium text-navy" data-testid="exercise-intro-caption">
+          {caption}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/**
+ * The control of the spoken introduction to the exercise (its caption shows in place of the
+ * instruction). Until the recording is supplied, a short line says so; the instruction carries its content.
+ */
+function ExerciseIntro({ introKey, audioId }: { introKey: string; audioId?: string }) {
+  const stage = useStage();
+  const ready = audioId !== undefined && resolveMedia(content.media, audioId).status === 'ready';
+  if (!ready)
+    return (
+      <p className="flex items-center gap-2 text-xs text-ink/60" data-testid="exercise-intro-missing">
+        <span aria-hidden className="inline-block size-2 shrink-0 rounded-full bg-amber-400" />
+        {ui.stage.narrationNotSupplied}
+      </p>
+    );
+  const speaking = stage.state.key === introKey && (stage.state.status === 'playing' || stage.state.status === 'paused');
+  const playing = speaking && stage.state.status === 'playing';
+  return (
+    <button
+      type="button"
+      onClick={() => (speaking ? (playing ? stage.pause() : stage.play()) : stage.run(introKey, { autoplay: true }))}
+      className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-ink/15 px-3 text-sm font-semibold text-navy hover:border-navy/50"
+      data-testid="exercise-intro"
+    >
+      <Icon name={playing ? 'pause' : 'play'} className="size-3.5" />
+      {playing ? ui.stage.pause : ui.values.listenIntro}
+    </button>
   );
 }
 

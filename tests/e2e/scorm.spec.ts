@@ -140,7 +140,7 @@ test('a whole course inside the LMS: progress, a failed attempt left incomplete,
   // S08: a failed attempt first (3 of 5).
   const takeAssessment = async (wrong: number[]) => {
     await expect(course.getByTestId('assessment-intro')).toBeVisible();
-    await footerButton(course, 'להתחלת האתגר').click();
+    await footerButton(course, 'להתחלת המבדק').click();
     for (let i = 0; i < 5; i++) {
       const card = course.getByTestId('assessment-question');
       const right = correctOf((await card.getAttribute('data-question-id'))!);
@@ -250,7 +250,7 @@ test('a completed course opens for review and writes nothing to the LMS', async 
   await expect(course.getByTestId('review-notice')).toBeVisible();
   await expect(course.getByTestId('completion-status')).toHaveAttribute('data-complete', 'true');
   await footerButton(course, 'חזרה').click();
-  await expect(course.locator('#main h1')).toHaveText('האתגר המסכם');
+  await expect(course.locator('#main h1')).toHaveText('המבדק המסכם');
   const lms = await lmsLog(page);
   expect(lms.log.filter((l) => l !== 'Initialize')).toEqual([]);
 });

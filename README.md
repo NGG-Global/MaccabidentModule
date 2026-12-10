@@ -14,7 +14,7 @@ stable, so the flow goes S06 → S08. The survey is now mentioned once, in journ
 station 5, on screen and in its narration.
 
 **Structure by role (3.12):** each role opens with a scene of its own in two
-versions, the worse one first: reception at the desk (S02), the assistant and a
+versions, the worse one first: reception with the service representative (S02), the assistant and a
 tissue (S10), the dentist and Yossi's question (S11), the hygienist and Yossi's
 worry (S12). The shared chapter S05 (a delay in the waiting room) became the
 first reception case in S06 and its screen is in `archive/`. Every role sees
@@ -162,10 +162,11 @@ data is collected. To connect a destination later, implement
 ## Known limits
 
 - **Remotion licence.** Remotion requires a paid company licence for companies above a small size (see remotion.dev/license). This must be confirmed before production use; the prototype does not set `acknowledgeRemotionLicense`.
-- Narration for S09 has not been supplied; the screen says so. S08 plays its narration with the result (8.12).
+- Narration for S09 and the introduction to the S03 exercise (`AUDIO-S03-EX-01`, 10.12) has not been supplied; S09 says so, and the exercise shows its instruction on screen. S08 plays its narration with the result (8.12).
+- Review of 10.12: the learner is addressed in the masculine plural (it was the singular from 2.12), the assessment is called "מבדק" (it was "אתגר"), and "דלפק" is no longer used: the patient comes to the service representative. The screen was changed first; the recordings follow. Every recording whose words now differ from the screen, the new recordings (`AUDIO-S03-EX-01`, played at the start of the S03 exercise and not supplied yet) and the clips to replace are listed under Open in `docs/narration-changes.md`. Captions still transcribe the recordings as they are. Station 4 of the journey has one extra point for hygienists (`rolePoints`, untimed). The note that the assessment questions await approval is shown only where draft content is allowed. In the assessment, the correct answers of Q-S08-01 and Q-S08-05 are now the longest, as the review words them; kept as written and raised with the reviewers.
 - Clinicians in gloves (10.12): the assistant's versions A and B, the dentist's version A and the hygienist's version A were replaced by versions with gloves (same sound, so the captions are unchanged). Two clips still show bare hands: `VID-AST-REQUEST-01` and `VID-HYG-COMPARE-B-01` (about 3 to 6 s). `VID-CLN-EXPLAIN-01` (the dentist with a tablet) is kept without gloves by decision (`docs/narration-changes.md`).
 - Review of 7.12: chapters are no longer numbered; the "טעון אישור" badge and the note under the transcript are not shown to learners in any build (the approval status stays in the content and `VITE_ALLOW_DRAFT` still decides whether drafts are shown); caption cues carry no closing full stop; wording was updated in S03, S04 and S06. The re-recorded narration arrived on 8.12 (ten recordings, including `AUDIO-S02-03-REC` and `AUDIO-S08`); captions and on-screen timings follow it (`docs/narration-changes.md`, Resolved).
-- Review of 2.12: the on-screen wording was updated (service "principles" instead of "values", the learner addressed in the masculine singular, new points in journey stations 1, 2 and 5, no closing full stops). The recordings and their captions still carry the earlier wording until they are re-recorded; each one is listed with its new script in `docs/narration-changes.md`.
+- Review of 2.12: the on-screen wording was updated (service "principles" instead of "values", the learner addressed in the masculine singular, replaced by the plural on 10.12, new points in journey stations 1, 2 and 5, no closing full stops). The recordings and their captions still carry the earlier wording until they are re-recorded; each one is listed with its new script in `docs/narration-changes.md`.
 - Review of 30.11: the corrected narration and clips are in place. One item remains: the receptionist stands in the S02 comparison clips and should be seated (`docs/narration-changes.md`).
 - The 11 assessment questions were written for the build (`proposed: true`) and need SME approval. See `docs/content-coverage.md`.
 - V03's burned-in subtitle is cropped out of the web copy; a clean regeneration is preferable. The clinic logo in the videos is AI-generated and needs Maccabident's confirmation. See `docs/media-audit.md`.

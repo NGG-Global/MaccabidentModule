@@ -64,7 +64,7 @@ for (const role of ['reception', 'assistant', 'dentist', 'hygienist'] as Role[])
     await seedProgress(page, { role, currentScreenId: 'S06', ...DONE_S04 });
 
     // S06 — only this role's cases; reception opens with the delay in the waiting room.
-    await expect(heading(page, 'תרחישים מהעבודה שלך')).toBeVisible();
+    await expect(heading(page, 'תרחישים מהעבודה שלכם')).toBeVisible();
     const cases = CASES[role];
     for (const [i, id] of cases.entries()) {
       await expect(page.getByTestId('scenario')).toHaveAttribute('data-scenario-id', id);
@@ -110,7 +110,7 @@ for (const role of ['reception', 'assistant', 'dentist', 'hygienist'] as Role[])
     }
 
     // S08 — fail first (3 of 5 = 60), review, retry and pass (4 of 5 = 80, the threshold).
-    await expect(heading(page, 'האתגר המסכם')).toBeVisible();
+    await expect(heading(page, 'המבדק המסכם')).toBeVisible();
     await takeAssessment(page, [0, 3]);
     await expect(page.getByTestId('assessment-score')).toHaveAttribute('data-passed', 'false');
     await expect(page.getByTestId('assessment-score')).toContainText('60');
@@ -157,14 +157,14 @@ test('the end screen does not report completion without a passed assessment, and
   await seedProgress(page, { role: 'dentist', currentScreenId: 'S09', ...DONE_S04, completed: [...DONE_S04.completed, 'S06', 'S08'], answers: { ...DONE_S04.answers, 'SC-CLN-02': ['B'] }, attempts: [failedAttempt] });
   await expect(page.getByTestId('completion-status')).toHaveAttribute('data-complete', 'false');
   await page.getByTestId('back-to-assessment').click();
-  await expect(heading(page, 'האתגר המסכם')).toBeVisible();
+  await expect(heading(page, 'המבדק המסכם')).toBeVisible();
   await expect(page.getByTestId('assessment-review')).toBeVisible();
 });
 
 test('progress saved with the earlier role "clinician" resumes as a dentist, on the same cases', async ({ page }) => {
   const { events } = collectEvents(page);
   await seedProgress(page, { role: 'clinician', currentScreenId: 'S06', ...DONE_S04 });
-  await expect(heading(page, 'תרחישים מהעבודה שלך')).toBeVisible();
+  await expect(heading(page, 'תרחישים מהעבודה שלכם')).toBeVisible();
   await expect(page.getByTestId('resume-notice')).toBeVisible();
   await expect(page.getByTestId('scenario')).toHaveAttribute('data-scenario-id', 'SC-CLN-02'); // the dentist's case
   // seedProgress opens the cover first (no role yet); the resumed screen is reported with the current role.
@@ -225,7 +225,7 @@ test('the whole course in one run, S00 to S09: eight chapters, no S05 or S07, as
   await seen('בידיים טובות');
   await next(page).click();
 
-  await seen('מה התפקיד שלך במרפאה?');
+  await seen('מה התפקיד שלכם במרפאה?');
   await expect(chapters.nth(5)).toContainText('תרחישי תפקיד – טרם הושלם');
   await expect(chapters.filter({ hasText: '– הושלם' })).toHaveCount(1); // the opening only
   await page.getByText('סייע/ת', { exact: true }).click();
@@ -252,7 +252,7 @@ test('the whole course in one run, S00 to S09: eight chapters, no S05 or S07, as
   await forward(page, 'לסיכום הפרק').click();
   await next(page).click();
 
-  await seen('תרחישים מהעבודה שלך');
+  await seen('תרחישים מהעבודה שלכם');
   // Arriving at the role cases, the chapter is the current one, not a finished one.
   await expect(chapters.nth(5)).toContainText('תרחישי תפקיד – פרק נוכחי');
   await expect(page.locator('body')).not.toContainText('טעון אישור');
@@ -265,7 +265,7 @@ test('the whole course in one run, S00 to S09: eight chapters, no S05 or S07, as
   }
 
   // Straight from the role scenarios to the assessment: the removed chapters do not appear.
-  await seen('האתגר המסכם');
+  await seen('המבדק המסכם');
   await expect(page.locator('#main')).not.toContainText('איך אנחנו לומדים ומשתפרים');
   // Chapters carry no number of their own (review of 7.12): the header's steps are the only count.
   await expect(page.locator('#main')).not.toContainText(/פרק\s*\d/);
