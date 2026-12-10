@@ -113,10 +113,16 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
   await expect(page.getByTestId('stage-ended')).toBeVisible();
   await expect(forward(page, 'לתרגול')).toHaveAttribute('data-ready', 'true'); // the step is done: continue is highlighted
   await forward(page, 'לתרגול').click();
-  // Review of 10.12: an instruction under the prompt. Its recording (AUDIO-S03-EX-01) is not supplied yet: the stage skips it, and a line says so.
+  // Review of 10.12: an instruction under the prompt, and a spoken start (AUDIO-S03-EX-01, recorded on 10.12) whose caption shows in its place while it plays.
   await expect(page.getByTestId('exercise-instruction')).toHaveText('לכל פעולה, בחרו את העיקרון שהיא מבטאת בעיקר. פעולה יכולה לבטא יותר מעיקרון אחד');
-  await waitForStage(page, (s) => s.key === 'exerciseIntro' && s.status === 'ended');
-  await expect(page.getByTestId('exercise-intro-missing')).toBeVisible();
+  await waitForStage(page, (s) => s.key === 'exerciseIntro' && s.status === 'playing');
+  await expect(page.getByTestId('exercise-intro')).toBeVisible();
+  await expect(page.getByTestId('exercise-intro-missing')).toHaveCount(0);
+  await expect(page.getByTestId('exercise-intro-caption')).toContainText(/עכשיו תורכם|לפניכם שש פעולות/);
+  // The values were watched to the end: that step stays done while the introduction plays.
+  await expect(page.getByRole('list', { name: 'שלבי המסך' }).getByRole('button', { name: 'צפייה – הושלם' })).toBeVisible();
+  await expect(page.getByTestId('exercise-intro-caption')).toContainText('לפניכם שש פעולות');
+  await expectFitsWindow(page, 'S03 exercise, its start speaking');
   await expect(next(page)).toBeDisabled();
   await openAction(page, 'delay-update');
   await page.getByTestId('match-delay-update').getByRole('button', { name: 'מלווים אותך לאורך הדרך' }).click();
@@ -124,7 +130,8 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
   await page.getByTestId('match-delay-update').getByRole('button', { name: 'רואים אותך' }).click();
   await matchAllPrinciples(page);
   await expect(page.getByTestId('match-progress')).toHaveText('6 מתוך 6 הותאמו');
-  await waitForStage(page, (s) => s.key === 'exerciseFeedback' && s.status === 'playing'); // spoken feedback after the exercise
+  // The spoken summary follows at once, in place of the introduction if that is still speaking.
+  await waitForStage(page, (s) => s.key === 'exerciseFeedback' && s.status === 'playing');
   await expect(page.getByTestId('exercise-summary')).toBeVisible();
   await expectFitsWindow(page, 'S03 exercise');
   await next(page).click();
@@ -232,7 +239,7 @@ test('controls: mute, captions and transcript', async ({ page }) => {
   await expect(page.getByTestId('narration-line')).toHaveText('');
   await page.getByRole('button', { name: 'תמלול' }).click();
   // The transcript reads as sentences: a full stop between them, none at the end, and no note about how it was produced.
-  await expect(page.getByTestId('transcript')).toContainText('לפני שנתחיל, נשמח להכיר את התפקיד שלך במרפאה.');
+  await expect(page.getByTestId('transcript')).toContainText('לפני שנתחיל, נשמח להכיר את התפקיד שלכם במרפאה.');
   await expect(page.getByTestId('transcript').locator('li').first()).not.toHaveText(/\.$/);
   await expect(page.getByTestId('transcript')).not.toContainText('תמלול אוטומטי');
   await expect(page.getByTestId('transcript')).not.toContainText('ממתין להשוואה');

@@ -1,220 +1,200 @@
 {
   "AUDIO-S00-01": {
-    "status": "script-aligned",
-    "note": "Re-recorded 2026-12-02. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 1.68,
-        "text": "ברוך הבא למכבידנט"
+        "end": 2.88,
+        "text": "ברוכים הבאים ללומדת השירות של מכבידנט"
       },
       {
-        "start": 1.88,
-        "end": 5.11,
+        "start": 3.45,
+        "end": 6.34,
         "text": "בכל יום מגיעים למרפאות שלנו מטופלים שונים"
       },
       {
-        "start": 5.4,
-        "end": 7.56,
+        "start": 6.96,
+        "end": 8.74,
         "text": "חלקם מגיעים לבדיקה שגרתית"
       },
       {
-        "start": 7.73,
-        "end": 10.01,
+        "start": 9.28,
+        "end": 11.12,
         "text": "אחרים מגיעים לטיפול מורכב,"
       },
       {
-        "start": 10.12,
-        "end": 12.41,
+        "start": 11.63,
+        "end": 13.46,
         "text": "ואולי גם עם לא מעט חששות"
       },
       {
-        "start": 12.64,
-        "end": 14.93,
-        "text": "אבל יש משהו שמשותף לכולם:"
+        "start": 14.19,
+        "end": 16.08,
+        "text": "אבל יש משהו שמשותף לכולם"
       },
       {
-        "start": 15.2,
-        "end": 18.56,
+        "start": 16.79,
+        "end": 19.88,
         "text": "כל מטופל רוצה לדעת שהוא נמצא בידיים טובות"
       },
       {
-        "start": 18.56,
-        "end": 23.0,
+        "start": 20.57,
+        "end": 24.18,
         "text": "והחוויה הזאת לא מתחילה רק כשהוא מתיישב בכיסא הטיפולים,"
       },
       {
-        "start": 23.25,
-        "end": 24.95,
+        "start": 24.72,
+        "end": 26.16,
         "text": "היא מתחילה הרבה קודם"
       },
       {
-        "start": 25.18,
-        "end": 27.64,
-        "text": "במבט הראשון כשהוא נכנס למרפאה"
+        "start": 26.73,
+        "end": 28.9,
+        "text": "במבט הראשון כשהוא נכנס למרפאה,"
       },
       {
-        "start": 27.88,
-        "end": 29.94,
-        "text": "באופן שבו מקבלים את פניו"
+        "start": 29.44,
+        "end": 31.12,
+        "text": "באופן שבו מקבלים את פניו,"
       },
       {
-        "start": 30.13,
-        "end": 33.55,
-        "text": "בהסבר שהוא מקבל כשהוא לא בטוח מה עומד לקרות"
+        "start": 31.63,
+        "end": 34.66,
+        "text": "בהסבר שהוא מקבל כשהוא לא בטוח מה עומד לקרות,"
       },
       {
-        "start": 33.7,
-        "end": 37.75,
+        "start": 35.22,
+        "end": 39.04,
         "text": "ובדרך שבה אנחנו מלווים אותו גם אחרי שהטיפול יסתיים"
       },
       {
-        "start": 38.04,
-        "end": 41.75,
-        "text": "בדקות הקרובות נכיר את תפיסת השירות של מכבידנט,"
+        "start": 39.68,
+        "end": 42.42,
+        "text": "בדקות הקרובות נחזור לתפיסת השירות שלנו,"
       },
       {
-        "start": 41.75,
-        "end": 46.34,
-        "text": "ונראה איך הפעולות הקטנות שלנו יכולות להשפיע על חוויית המטופל"
+        "start": 42.82,
+        "end": 47.32,
+        "text": "ונראה איך הפעולות הקטנות שלנו משפיעות על חוויית המטופל ביום-יום"
       },
       {
-        "start": 46.54,
-        "end": 47.44,
-        "text": "והפעם,"
+        "start": 47.9,
+        "end": 50.4,
+        "text": "והפעם, אתם לא רק צופים מהצד,"
       },
       {
-        "start": 47.44,
-        "end": 49.04,
-        "text": "אתה לא רק צופה מהצד,"
+        "start": 51.15,
+        "end": 52.94,
+        "text": "אתם אלה שמקבלים את ההחלטות"
       },
       {
-        "start": 49.22,
-        "end": 51.34,
-        "text": "אתה זה שמקבל את ההחלטות"
-      },
-      {
-        "start": 51.56,
-        "end": 52.17,
-        "text": "מוכן?"
-      },
-      {
-        "start": 52.47,
-        "end": 53.29,
-        "text": "בוא נתחיל"
+        "start": 53.59,
+        "end": 55.18,
+        "text": "מוכנים? בואו נתחיל"
       }
     ]
   },
   "AUDIO-S01-01": {
-    "status": "script-aligned",
-    "note": "Re-recorded 2026-12-02. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 1.0,
-        "text": "לפני שנתחיל,"
+        "end": 3.57,
+        "text": "לפני שנתחיל, נשמח להכיר את התפקיד שלכם במרפאה"
       },
       {
-        "start": 1.0,
-        "end": 3.52,
-        "text": "נשמח להכיר את התפקיד שלך במרפאה"
-      },
-      {
-        "start": 3.85,
-        "end": 7.56,
+        "start": 4.11,
+        "end": 7.7,
         "text": "לכל אחד מאנשי הצוות יש חלק חשוב בחוויית המטופל,"
       },
       {
-        "start": 7.83,
-        "end": 11.31,
-        "text": "אבל בכל תפקיד אנחנו פוגשים מצבים קצת שונים"
+        "start": 8.32,
+        "end": 11.02,
+        "text": "אבל בכל תפקיד פוגשים מצבים קצת שונים"
       },
       {
-        "start": 11.71,
-        "end": 13.23,
-        "text": "בחר את התפקיד שלך,"
+        "start": 11.65,
+        "end": 13.02,
+        "text": "בחרו את התפקיד שלכם,"
       },
       {
-        "start": 13.23,
-        "end": 17.77,
-        "text": "כדי שבהמשך תוכל להתנסות בסיטואציות שקרובות לעבודה היומיומית שלך"
+        "start": 13.02,
+        "end": 17.9,
+        "text": "כדי שבהמשך תתנסו בסיטואציות שפוגשות אתכם בעבודה היומיומית שלכם"
       },
       {
-        "start": 18.13,
-        "end": 19.14,
-        "text": "אל דאגה,"
+        "start": 18.46,
+        "end": 21.16,
+        "text": "העקרונות ומסע המטופל משותפים לכולם,"
       },
       {
-        "start": 19.14,
-        "end": 22.46,
-        "text": "את תפיסת השירות ואת מסע המטופל נכיר יחד,"
-      },
-      {
-        "start": 22.47,
-        "end": 24.33,
-        "text": "בלי קשר לתפקיד שתבחר"
+        "start": 21.63,
+        "end": 23.22,
+        "text": "בלי קשר לתפקיד שתבחרו"
       }
     ]
   },
   "AUDIO-S02-01": {
-    "status": "script-aligned",
-    "note": "Re-recorded 2026-12-02. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 0.9,
-        "text": "הכר את יוסי"
+        "end": 1.0,
+        "text": "הכירו את יוסי"
       },
       {
-        "start": 1.17,
-        "end": 4.11,
+        "start": 1.58,
+        "end": 4.28,
         "text": "יוסי הגיע למרפאה לטיפול שנקבע מראש"
       },
       {
-        "start": 4.38,
-        "end": 7.89,
-        "text": "הוא לא מכיר את הצוות ולא לגמרי בטוח מה מצפה לו"
+        "start": 4.89,
+        "end": 8.14,
+        "text": "הוא עוד לא מכיר אותנו ולא לגמרי בטוח מה מצפה לו"
       },
       {
-        "start": 8.25,
-        "end": 11.61,
-        "text": "בוא נראה שתי דרכים שבהן הביקור שלו יכול להתחיל"
+        "start": 8.78,
+        "end": 12.14,
+        "text": "בואו נראה שתי דרכים שבהן הביקור שלו יכול להתחיל"
       },
       {
-        "start": 11.9,
-        "end": 14.26,
-        "text": "שים לב לא רק למה שאומרים לו,"
+        "start": 12.7,
+        "end": 14.78,
+        "text": "שימו לב לא רק למה שאומרים לו,"
       },
       {
-        "start": 14.43,
-        "end": 16.72,
+        "start": 15.24,
+        "end": 17.06,
         "text": "אלא גם למה שהוא עשוי להרגיש"
       }
     ]
   },
   "AUDIO-S02-02": {
     "status": "machine-transcribed",
-    "note": "Re-recorded 2026-12-08. Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 1.44,
-        "text": "ראית את שתי הגרסאות?"
+        "end": 1.4,
+        "text": "ראיתם את שתי הגרסאות?"
       },
       {
-        "start": 1.7,
-        "end": 3.12,
-        "text": "עכשיו תחשוב רגע"
+        "start": 2.01,
+        "end": 3.08,
+        "text": "עכשיו חשבו רגע"
       },
       {
-        "start": 3.45,
-        "end": 7.46,
+        "start": 3.6,
+        "end": 7.16,
         "text": "מה נעשה אחרת בגרסה השנייה, ואיך זה השפיע על יוסי?"
       },
       {
-        "start": 7.99,
-        "end": 9.92,
-        "text": "בחר את התשובה המתאימה ביותר"
+        "start": 7.69,
+        "end": 9.44,
+        "text": "בחרו את התשובה המתאימה ביותר"
       }
     ]
   },
@@ -259,98 +239,105 @@
     ]
   },
   "AUDIO-S03-01": {
-    "status": "script-aligned",
-    "note": "Re-recorded 2026-12-02. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 3.68,
+        "end": 3.54,
         "text": "תפיסת השירות של מכבידנט נקראת בידיים טובות"
       },
       {
-        "start": 3.96,
-        "end": 8.42,
+        "start": 4.25,
+        "end": 8.48,
         "text": "היא מבוססת על שלושה עקרונות שמלווים אותנו לאורך המפגש עם המטופל:"
       },
       {
-        "start": 8.75,
-        "end": 9.73,
+        "start": 9.16,
+        "end": 9.82,
         "text": "רואים אותך,"
       },
       {
-        "start": 9.87,
-        "end": 11.35,
-        "text": "מתאמצים למענך,"
+        "start": 10.28,
+        "end": 11.38,
+        "text": "מתאמצים למענך",
+        "runsOn": true
       },
       {
-        "start": 11.55,
-        "end": 13.56,
+        "start": 11.93,
+        "end": 13.46,
         "text": "ומלווים אותך לאורך הדרך"
       },
       {
-        "start": 13.85,
-        "end": 17.58,
-        "text": "בוא נראה איך כל אחד מהם בא לידי ביטוי בעבודה שלנו"
+        "start": 14.25,
+        "end": 17.72,
+        "text": "בואו נראה איך כל אחד מהם בא לידי ביטוי בעבודה שלנו"
       }
     ]
   },
   "AUDIO-S03-02": {
     "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 0.74,
+        "end": 0.72,
         "text": "רואים אותך"
       },
       {
-        "start": 1.14,
-        "end": 6.86,
-        "text": "המשמעות היא שאנחנו מזהים מראש את הצרכים של המטופל, גם כשהוא לא אומר אותם"
+        "start": 1.41,
+        "end": 5.14,
+        "text": "המשמעות היא שאנחנו מזהים מראש את הצרכים של המטופל,"
       },
       {
-        "start": 7.29,
-        "end": 10.1,
-        "text": "אנחנו מתייחסים אליו באופן אישי ומותאם,"
+        "start": 5.14,
+        "end": 6.92,
+        "text": "גם כשהוא לא אומר אותם"
       },
       {
-        "start": 10.16,
-        "end": 13.8,
+        "start": 7.39,
+        "end": 9.86,
+        "text": "אנחנו מסתכלים עליו ויוצרים קשר עין,"
+      },
+      {
+        "start": 10.35,
+        "end": 12.66,
+        "text": "מתייחסים אליו באופן אישי ומותאם,"
+      },
+      {
+        "start": 13.15,
+        "end": 16.42,
         "text": "פונים אליו בכבוד ומגלים חמלה במידת הצורך"
       },
       {
-        "start": 14.3,
-        "end": 17.68,
-        "text": "למשל, כשמטופל נראה מבולבל באזור ההמתנה,"
+        "start": 16.98,
+        "end": 19.1,
+        "text": "למשל, כשמטופל עומד ברחבה,"
       },
       {
-        "start": 17.8,
-        "end": 20.78,
+        "start": 19.42,
+        "end": 21.3,
+        "text": "מחפש ולא יודע לאן לפנות,"
+      },
+      {
+        "start": 21.79,
+        "end": 24.42,
         "text": "אפשר לפנות אליו ולבדוק אם הוא זקוק להכוונה"
       },
       {
-        "start": 21.23,
-        "end": 22.56,
-        "text": "או כשיש עיכוב,"
+        "start": 25.06,
+        "end": 28.26,
+        "text": "או כשיש עיכוב, אפשר לעדכן אותו באופן יזום,"
       },
       {
-        "start": 22.64,
-        "end": 24.64,
-        "text": "אפשר לעדכן אותו באופן יזום,"
-      },
-      {
-        "start": 24.74,
-        "end": 27.16,
+        "start": 28.61,
+        "end": 30.88,
         "text": "עוד לפני שהוא נאלץ לגשת ולשאול"
       },
       {
-        "start": 27.16,
-        "end": 28.38,
-        "text": "לפעמים,"
-      },
-      {
-        "start": 28.38,
-        "end": 32.4,
-        "text": "עצם הידיעה שמישהו שם לב אליך עושה הבדל גדול"
+        "start": 31.47,
+        "end": 35.74,
+        "text": "לפעמים, עצם הידיעה שמישהו שם לב אליו עושה הבדל גדול"
       }
     ]
   },
@@ -462,48 +449,53 @@
     ]
   },
   "AUDIO-S04-00": {
-    "status": "script-aligned",
-    "note": "Re-recorded 2026-12-02. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 2.34,
+        "end": 2.22,
         "text": "עד עכשיו הכרנו את עקרונות השירות,"
       },
       {
-        "start": 2.43,
-        "end": 5.49,
+        "start": 2.83,
+        "end": 5.7,
         "text": "אבל איך הם משתלבים בביקור אמיתי במרפאה?"
       },
       {
-        "start": 5.87,
+        "start": 6.3,
         "end": 7.22,
         "text": "כדי להבין את זה,"
       },
       {
-        "start": 7.22,
-        "end": 9.72,
+        "start": 7.48,
+        "end": 10.16,
         "text": "אנחנו מסתכלים על חוויית המטופל כמסע"
       },
       {
-        "start": 10.09,
-        "end": 15.34,
-        "text": "מסע שמתחיל עוד לפני המפגש הראשון וממשיך גם לאחר שהטיפול יסתיים"
+        "start": 10.78,
+        "end": 13.96,
+        "text": "מסע שמתחיל עוד לפני שהמטופל נכנס למרפאה,"
       },
       {
-        "start": 15.78,
-        "end": 20.15,
-        "text": "בכל נקודה במסע יש לנו הזדמנות להשפיע על החוויה של המטופל"
+        "start": 14.38,
+        "end": 16.74,
+        "text": "וממשיך גם אחרי שהטיפול מסתיים"
       },
       {
-        "start": 20.61,
-        "end": 24.42,
-        "text": "בוא נעבור יחד בין חמש נקודות המגע של הדיאלוג השירותי"
+        "start": 17.31,
+        "end": 21.44,
+        "text": "בכל תחנה במסע יש לנו הזדמנות להשפיע על החוויה של המטופל"
       },
       {
-        "start": 24.77,
-        "end": 27.83,
-        "text": "בחר תחנה במעגל כדי לגלות מה קורה בה"
+        "start": 22.09,
+        "end": 25.5,
+        "text": "בואו נעבור יחד בין חמש התחנות של הדיאלוג השירותי"
+      },
+      {
+        "start": 26.0,
+        "end": 28.68,
+        "text": "בחרו תחנה במסע כדי לגלות מה קורה בה"
       }
     ]
   },
@@ -555,42 +547,52 @@
   },
   "AUDIO-S04-02": {
     "status": "machine-transcribed",
-    "note": "Re-recorded 2026-12-08. Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 2.7,
+        "end": 2.84,
         "text": "התחנה השנייה היא יצירת הקשר עם המטופל"
       },
       {
-        "start": 3.06,
-        "end": 5.2,
-        "text": "כאן נבנה הקשר עם המטופל"
+        "start": 3.47,
+        "end": 4.82,
+        "text": "כאן נבנה הקשר איתו"
       },
       {
-        "start": 5.5,
-        "end": 9.74,
+        "start": 5.33,
+        "end": 9.1,
         "text": "קשר עין וחיוך, הצגה עצמית ופנייה למטופל בשמו",
         "runsOn": true
       },
       {
-        "start": 9.74,
-        "end": 12.52,
-        "text": "יכולים לעזור לו להרגיש רצוי ובטוח"
+        "start": 9.1,
+        "end": 12.28,
+        "text": "עוזרים לו להרגיש שרואים אותו ושהוא בידיים טובות"
       },
       {
-        "start": 13.02,
-        "end": 14.48,
+        "start": 13.06,
+        "end": 15.1,
+        "text": "הפנייה בשם משמשת גם לזיהוי,"
+      },
+      {
+        "start": 15.61,
+        "end": 19.62,
+        "text": "כך מוודאים שמי שעומד מולנו הוא המטופל שמופיע במערכת ניהול התורים"
+      },
+      {
+        "start": 20.25,
+        "end": 21.34,
         "text": "גם כשאנחנו עסוקים,"
       },
       {
-        "start": 14.84,
-        "end": 17.9,
+        "start": 21.36,
+        "end": 24.56,
         "text": "חשוב להראות למטופל שאנחנו מודעים לנוכחות שלו"
       },
       {
-        "start": 18.52,
-        "end": 22.3,
+        "start": 24.96,
+        "end": 28.68,
         "text": "המטרה היא ליצור מפגש אנושי ולא רק לבצע פעולה טכנית"
       }
     ]
@@ -703,62 +705,79 @@
   },
   "AUDIO-S04-05": {
     "status": "machine-transcribed",
-    "note": "Re-recorded 2026-12-08. Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 3.38,
+        "end": 3.72,
         "text": "התחנה החמישית היא המעקב והקשר לאחר הטיפול"
       },
       {
-        "start": 3.8,
-        "end": 7.74,
+        "start": 4.37,
+        "end": 8.52,
         "text": "יש מצבים שבהם השירות לא מסתיים כשהמטופל יוצא מהמרפאה"
       },
       {
-        "start": 8.04,
-        "end": 11.94,
-        "text": "כשהבטחנו למטופל משהו, אנחנו דואגים לקיים את ההבטחה"
-      },
-      {
-        "start": 12.36,
-        "end": 15.96,
-        "text": "למשל, אם רשמנו אותו לרשימת המתנה לתור מוקדם יותר,"
-      },
-      {
-        "start": 16.18,
-        "end": 19.14,
-        "text": "אנחנו עוקבים ומעדכנים אותו כשמתפנה תור"
-      },
-      {
-        "start": 19.52,
-        "end": 24.6,
-        "text": "אחרי טיפול מורכב, אנחנו גם יוצרים איתו קשר, בהתאם לתפקיד ולנהלים"
-      },
-      {
-        "start": 25.16,
-        "end": 28.56,
-        "text": "בסיום הביקור נשלח למטופל סקר שביעות רצון,"
-      },
-      {
-        "start": 28.93,
-        "end": 31.18,
-        "text": "שעוזר לנו להמשיך ולשפר את השירות"
-      },
-      {
-        "start": 31.7,
-        "end": 34.24,
-        "text": "המעקב עוזר לשמור על רצף השירות",
+        "start": 9.14,
+        "end": 11.88,
+        "text": "אחרי טיפול מורכב, אנחנו יוצרים איתו קשר",
         "runsOn": true
       },
       {
-        "start": 34.24,
-        "end": 37.2,
-        "text": "ולמנוע מצב שבו המטופל נשאר בלי מענה,"
+        "start": 11.88,
+        "end": 15.26,
+        "text": "כדי לבדוק איך הוא מרגיש, בהתאם לתפקיד ולנהלים"
       },
       {
-        "start": 37.44,
-        "end": 40.3,
+        "start": 15.89,
+        "end": 17.46,
+        "text": "כשהבטחנו למטופל משהו,"
+      },
+      {
+        "start": 17.73,
+        "end": 19.58,
+        "text": "אנחנו דואגים לקיים את ההבטחה"
+      },
+      {
+        "start": 20.16,
+        "end": 22.94,
+        "text": "למשל, כשמטופל מבקש תור מוקדם יותר,"
+      },
+      {
+        "start": 23.44,
+        "end": 25.7,
+        "text": "אפשר לרשום אותו אצלנו למעקב אישי",
+        "runsOn": true
+      },
+      {
+        "start": 26.08,
+        "end": 28.18,
+        "text": "ולעדכן אותו ברגע שמתפנה תור"
+      },
+      {
+        "start": 28.83,
+        "end": 32.1,
+        "text": "בסיום הביקור נשלח למטופל סקר שביעות רצון,"
+      },
+      {
+        "start": 32.35,
+        "end": 34.73,
+        "text": "שעוזר לנו להמשיך ולשפר את השירות"
+      },
+      {
+        "start": 35.41,
+        "end": 37.42,
+        "text": "המעקב שומר על רצף השירות",
+        "runsOn": true
+      },
+      {
+        "start": 37.42,
+        "end": 40.5,
+        "text": "ומונע מצב שבו המטופל נשאר בלי מענה,"
+      },
+      {
+        "start": 41.11,
+        "end": 44.02,
         "text": "וזה בדיוק הרעיון של ליווי לאורך הדרך"
       }
     ]
@@ -788,34 +807,65 @@
       }
     ]
   },
-  "AUDIO-S03-FB-01": {
-    "status": "script-aligned",
-    "note": "Re-recorded 2026-12-02. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
+  "AUDIO-S03-EX-01": {
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 0.93,
+        "end": 0.98,
+        "text": "עכשיו תורכם"
+      },
+      {
+        "start": 1.5,
+        "end": 4.06,
+        "text": "לפניכם שש פעולות מהעבודה במרפאה"
+      },
+      {
+        "start": 4.61,
+        "end": 7.98,
+        "text": "לכל פעולה, בחרו את העיקרון שהיא מבטאת בעיקר"
+      },
+      {
+        "start": 8.62,
+        "end": 9.38,
+        "text": "חשוב לדעת,"
+      },
+      {
+        "start": 9.85,
+        "end": 12.82,
+        "text": "במציאות העקרונות לא תמיד מופיעים בנפרד,"
+      },
+      {
+        "start": 13.21,
+        "end": 16.14,
+        "text": "ואותה פעולה יכולה לבטא יותר מעיקרון אחד"
+      },
+      {
+        "start": 16.83,
+        "end": 19.36,
+        "text": "לכן אנחנו מחפשים את העיקרון המרכזי"
+      }
+    ]
+  },
+  "AUDIO-S03-FB-01": {
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
+    "cues": [
+      {
+        "start": 0.0,
+        "end": 0.8,
         "text": "יפה מאוד"
       },
       {
-        "start": 1.07,
-        "end": 5.78,
-        "text": "חשוב לזכור שבמציאות שלושת העקרונות לא תמיד מופיעים בנפרד"
-      },
-      {
-        "start": 6.12,
-        "end": 9.19,
-        "text": "אותה פעולה יכולה לבטא יותר מעיקרון אחד"
-      },
-      {
-        "start": 9.56,
-        "end": 11.91,
+        "start": 1.41,
+        "end": 3.22,
         "text": "המטרה היא לא לשנן הגדרות,"
       },
       {
-        "start": 11.91,
-        "end": 16.05,
-        "text": "אלא לזהות הזדמנויות להפוך אותן להתנהגות שירותית טובה"
+        "start": 3.22,
+        "end": 7.32,
+        "text": "אלא לזהות הזדמנויות להפוך את העקרונות להתנהגות שירותית טובה"
       }
     ]
   },
@@ -835,38 +885,38 @@
     ]
   },
   "AUDIO-S05-01": {
-    "status": "script-aligned",
-    "note": "Re-recorded 2026-12-02. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 1.99,
+        "end": 1.8,
         "text": "יוסי כבר יושב באזור ההמתנה"
       },
       {
-        "start": 2.27,
-        "end": 5.27,
+        "start": 2.37,
+        "end": 4.74,
         "text": "התור שלו היה אמור להתחיל לפני 20 דקות,"
       },
       {
-        "start": 5.27,
-        "end": 7.4,
+        "start": 4.98,
+        "end": 6.78,
         "text": "אבל הוא עדיין לא נקרא להיכנס"
       },
       {
-        "start": 7.89,
-        "end": 9.5,
+        "start": 7.4,
+        "end": 8.68,
         "text": "הוא מסתכל שוב על השעון,"
       },
       {
-        "start": 9.5,
-        "end": 11.55,
-        "text": "קם מהכיסא ופונה אליך"
+        "start": 9.09,
+        "end": 10.74,
+        "text": "קם מהכיסא ופונה אליכם"
       },
       {
-        "start": 11.92,
-        "end": 13.49,
-        "text": "בוא נשמע מה יש לו לומר"
+        "start": 11.27,
+        "end": 12.4,
+        "text": "בואו נשמע מה יש לו לומר"
       }
     ]
   },
@@ -979,156 +1029,141 @@
     ]
   },
   "AUDIO-S06-REC1-01": {
-    "status": "script-aligned",
-    "note": "Re-recorded 2026-12-02 for the rewritten case. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 1.53,
-        "text": "יוסי סיים את הטיפול,"
+        "end": 1.32,
+        "text": "יוסי סיים את הטיפול"
       },
       {
-        "start": 1.53,
-        "end": 5.51,
-        "text": "והרופא הפנה אותו לדלפק הקבלה כדי לקבוע את המשך הטיפול"
+        "start": 1.82,
+        "end": 5.56,
+        "text": "הרופא ביקש ממנו לגשת לנציג השירות כדי לקבוע את המשך הטיפול,"
       },
       {
-        "start": 5.9,
-        "end": 6.94,
-        "text": "הוא ניגש אליך"
+        "start": 5.92,
+        "end": 6.78,
+        "text": "והוא ניגש אליכם"
       }
     ]
   },
   "AUDIO-S06-REC1-FB-A": {
-    "status": "script-aligned",
-    "note": "Re-recorded 2026-12-02 for the rewritten case. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 4.75,
+        "end": 4.3,
         "text": "השאלה מעבירה ליוסי את האחריות לזכור מה הרופא אמר ולהסביר את זה"
       },
       {
-        "start": 5.19,
-        "end": 7.4,
+        "start": 4.93,
+        "end": 6.54,
         "text": "המלצות הרופא מתועדות בתיק,"
       },
       {
-        "start": 7.44,
-        "end": 11.08,
-        "text": "ולכן נכון קודם להיכנס לתיק ולהציג לו אותן"
+        "start": 6.54,
+        "end": 10.02,
+        "text": "ולכן נכון קודם להיכנס לתיק ולשקף לו אותן"
       },
       {
-        "start": 11.46,
-        "end": 14.32,
+        "start": 10.54,
+        "end": 12.54,
         "text": "כך המטופל לא נשאר עם שאלות פתוחות"
       }
     ]
   },
   "AUDIO-S06-REC1-FB-B": {
     "status": "machine-transcribed",
-    "note": "Re-recorded 2026-12-08. Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 0.56,
+        "end": 0.68,
         "text": "מצוין!"
       },
       {
-        "start": 0.72,
-        "end": 5.9,
-        "text": "נכנסים לתיק, מציגים ליוסי את המלצות הרופא ומתאמים איתו את ההמשך"
+        "start": 1.18,
+        "end": 5.86,
+        "text": "נכנסים לתיק, משקפים ליוסי את המלצות הרופא ומתאמים איתו את ההמשך"
       },
       {
-        "start": 6.2,
-        "end": 8.68,
+        "start": 6.4,
+        "end": 8.32,
         "text": "הוא לא צריך לזכור או להסביר דבר,"
       },
       {
-        "start": 8.74,
-        "end": 12.32,
-        "text": "והמעבר מחדר הטיפולים לדלפק נשאר רציף"
+        "start": 8.34,
+        "end": 12.02,
+        "text": "והמעבר מחדר הטיפולים לנציג השירות נשאר רציף"
       },
       {
-        "start": 12.68,
-        "end": 16.36,
-        "text": "בנוסף, מראים לו שאפשר להמשיך גם באפליקציה"
+        "start": 12.59,
+        "end": 15.12,
+        "text": "מסבירים לו גם מה עליו לשלם על הטיפול ואיך,"
       },
       {
-        "start": 16.78,
-        "end": 20.42,
+        "start": 15.22,
+        "end": 17.68,
+        "text": "ומראים לו שאפשר להמשיך גם באפליקציה"
+      },
+      {
+        "start": 18.29,
+        "end": 21.36,
         "text": "כך מבטאים את העיקרון מלווים אותך לאורך הדרך"
       }
     ]
   },
   "AUDIO-S06-REC1-FB-C": {
-    "status": "script-aligned",
-    "note": "Re-recorded 2026-12-02 for the rewritten case. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 1.73,
-        "text": "האפליקציה יכולה לעזור,"
+        "end": 4.08,
+        "text": "האפליקציה יכולה לעזור, אבל הפנייה אליה לבדה לא מספיקה"
       },
       {
-        "start": 1.78,
-        "end": 4.51,
-        "text": "אבל הפניה אליה לבדה לא מספיקה"
+        "start": 4.61,
+        "end": 8.12,
+        "text": "ההמלצות כבר בתיק, ולכן נכון לשקף אותן ליוסי,"
       },
       {
-        "start": 4.83,
-        "end": 6.33,
-        "text": "ההמלצות כבר בתיק,"
-      },
-      {
-        "start": 6.34,
-        "end": 8.54,
-        "text": "ולכן נכון להציג אותן ליוסי,"
-      },
-      {
-        "start": 8.78,
-        "end": 11.99,
+        "start": 8.14,
+        "end": 11.16,
         "text": "להסביר את השלב הבא ולתאם איתו את ההמשך"
       }
     ]
   },
   "AUDIO-S06-REC2-01": {
-    "status": "script-aligned",
-    "note": "Re-recorded 2026-12-02 for the rewritten case. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording. To check by listening: the transcription heard \"עם מתפני תור\" and \"ומתפני תור\"; the caption has \"אם מתפנה תור\" and \"ומתפנה תור\".",
     "cues": [
       {
         "start": 0.0,
-        "end": 2.83,
-        "text": "לפני שבוע יוסי ביקש תור מוקדם יותר"
+        "end": 2.5,
+        "text": "לפני שבוע, יוסי ביקש תור מוקדם יותר"
       },
       {
-        "start": 3.13,
-        "end": 5.15,
-        "text": "רשמת אותו לרשימת ההמתנה,"
+        "start": 3.17,
+        "end": 7.2,
+        "text": "רשמתם אותו ברשימת ההמתנה במערכת, וגם אצלכם, למעקב אישי,"
       },
       {
-        "start": 5.15,
-        "end": 7.54,
-        "text": "והבטחת לעדכן אותו אם יתפנה תור"
+        "start": 7.69,
+        "end": 9.6,
+        "text": "והבטחתם לעדכן אותו אם מתפנה תור"
       },
       {
-        "start": 7.98,
-        "end": 8.59,
-        "text": "היום,"
+        "start": 10.23,
+        "end": 14.36,
+        "text": "היום, במהלך העבודה, אתם רואים ביטול, ומתפנה תור שמתאים לו"
       },
       {
-        "start": 8.59,
-        "end": 9.65,
-        "text": "במהלך העבודה,"
-      },
-      {
-        "start": 9.65,
-        "end": 12.13,
-        "text": "אתה רואה שהתפנה תור שמתאים לו"
-      },
-      {
-        "start": 12.48,
-        "end": 13.97,
+        "start": 14.99,
+        "end": 16.04,
         "text": "מה נכון לעשות עכשיו?"
       }
     ]
@@ -1165,64 +1200,59 @@
     ]
   },
   "AUDIO-S06-REC2-FB-B": {
-    "status": "script-aligned",
-    "note": "Re-recorded 2026-12-02 for the rewritten case. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 0.54,
-        "text": "נכון"
-      },
-      {
-        "start": 0.71,
         "end": 2.32,
-        "text": "מקיימים את מה שהבטחנו:"
+        "text": "נכון, מקיימים את מה שהבטחנו,"
       },
       {
-        "start": 2.6,
-        "end": 4.73,
-        "text": "יוצרים קשר בערוץ המאושר,"
+        "start": 2.75,
+        "end": 6.68,
+        "text": "פונים ישירות ליוסי, מציעים לו את התור ומתעדים את העדכון"
       },
       {
-        "start": 4.76,
-        "end": 7.43,
-        "text": "מציעים את התור ומתעדים את העדכון"
-      },
-      {
-        "start": 7.76,
-        "end": 10.89,
+        "start": 7.23,
+        "end": 9.86,
         "text": "כך יוסי יודע שכשאומרים לו נעדכן אותך,"
       },
       {
-        "start": 10.95,
-        "end": 12.17,
+        "start": 10.15,
+        "end": 11.0,
         "text": "זה באמת קורה"
       }
     ]
   },
   "AUDIO-S06-REC2-FB-C": {
-    "status": "script-aligned",
-    "note": "Re-recorded 2026-12-02 for the rewritten case. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 1.51,
+        "end": 1.44,
         "text": "הרצון לעזור מובן,"
       },
       {
-        "start": 1.68,
+        "start": 1.95,
         "end": 5.16,
         "text": "אבל שיבוץ בלי לשאול את יוסי עלול לא להתאים לו,"
       },
       {
-        "start": 5.48,
-        "end": 9.11,
+        "start": 5.73,
+        "end": 8.96,
         "text": "ושליחת הודעות לכל מספר בתיק פוגעת בפרטיות"
       },
       {
-        "start": 9.4,
-        "end": 13.06,
-        "text": "מציעים את התור בערוץ המאושר ומחכים לתשובה שלו"
+        "start": 9.79,
+        "end": 10.98,
+        "text": "פונים ישירות ליוסי,"
+      },
+      {
+        "start": 11.39,
+        "end": 13.76,
+        "text": "מציעים לו את התור ומחכים לתשובה שלו"
       }
     ]
   },
@@ -1327,28 +1357,33 @@
     ]
   },
   "AUDIO-S06-AST2-01": {
-    "status": "script-aligned",
-    "note": "Re-recorded 2026-12-02. Cue text is the script the recording was made from; timings are aligned to the pauses in the audio. Pending a word-for-word check by speech-to-text.",
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 1.07,
+        "end": 0.96,
         "text": "הטיפול התחיל"
       },
       {
-        "start": 1.27,
-        "end": 6.32,
-        "text": "במהלכו אתה מבחין שיוסי נע באי-נוחות ומנסה לסמן משהו בידו"
+        "start": 1.5,
+        "end": 4.28,
+        "text": "במהלכו אתם מבחינים שיוסי מרים את יד שמאל,"
       },
       {
-        "start": 6.71,
-        "end": 8.96,
+        "start": 4.61,
+        "end": 6.18,
+        "text": "הסימן המוסכם לאי-נוחות"
+      },
+      {
+        "start": 6.78,
+        "end": 8.72,
         "text": "הרופא מרוכז בפעולה שהוא מבצע"
       },
       {
-        "start": 9.28,
-        "end": 10.35,
-        "text": "איך תפעל?"
+        "start": 9.25,
+        "end": 9.8,
+        "text": "איך תפעלו?"
       }
     ]
   },
@@ -1879,105 +1914,108 @@
   },
   "AUDIO-S10-01": {
     "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 0.82,
-        "text": "הכר את יוסי"
+        "end": 0.92,
+        "text": "הכירו את יוסי"
       },
       {
-        "start": 1.36,
-        "end": 4.6,
+        "start": 1.44,
+        "end": 4.52,
         "text": "הוא כבר יושב בכיסא הטיפולים, והסייעת מכינה את הכלים"
       },
       {
-        "start": 5.02,
-        "end": 6.5,
+        "start": 5.16,
+        "end": 6.2,
         "text": "יוסי מבקש טישו"
       },
       {
-        "start": 6.86,
-        "end": 10.6,
-        "text": "בוא נראה שתי דרכים שבהן הרגע הזה יכול להתנהל"
+        "start": 6.83,
+        "end": 9.94,
+        "text": "בואו נראה שתי דרכים שבהן הרגע הזה יכול להתנהל"
       },
       {
-        "start": 10.88,
-        "end": 13.28,
-        "text": "שים לב לא רק למה שאומרים לו,"
+        "start": 10.47,
+        "end": 12.3,
+        "text": "שימו לב לא רק למה שאומרים לו,"
       },
       {
-        "start": 13.44,
-        "end": 15.6,
+        "start": 12.44,
+        "end": 14.32,
         "text": "אלא גם למה שהוא עשוי להרגיש"
       }
     ]
   },
   "AUDIO-S11-01": {
     "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 0.84,
-        "text": "הכר את יוסי"
+        "end": 0.98,
+        "text": "הכירו את יוסי"
       },
       {
-        "start": 1.42,
-        "end": 4.38,
+        "start": 1.53,
+        "end": 4.62,
         "text": "הוא יושב בכיסא הטיפולים, והטיפול עוד לא התחיל"
       },
       {
-        "start": 4.58,
-        "end": 6.06,
+        "start": 5.15,
+        "end": 6.36,
         "text": "יש לו שאלה לרופא"
       },
       {
-        "start": 6.34,
-        "end": 9.5,
-        "text": "בוא נראה שתי דרכים שבהן הרופא יכול לענות"
+        "start": 7.0,
+        "end": 10.0,
+        "text": "בואו נראה שתי דרכים שבהן הרופא יכול לענות"
       },
       {
-        "start": 9.8,
-        "end": 12.32,
-        "text": "שים לב לא רק למה שאומרים לו,"
+        "start": 10.72,
+        "end": 12.88,
+        "text": "שימו לב לא רק למה שאומרים לו,"
       },
       {
-        "start": 12.48,
-        "end": 14.86,
+        "start": 13.34,
+        "end": 15.3,
         "text": "אלא גם למה שהוא עשוי להרגיש"
       }
     ]
   },
   "AUDIO-S12-01": {
     "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 0.88,
-        "text": "הכר את יוסי"
+        "end": 0.98,
+        "text": "הכירו את יוסי"
       },
       {
-        "start": 1.02,
-        "end": 3.36,
+        "start": 1.53,
+        "end": 3.51,
         "text": "הוא הגיע לניקוי אבנית אצל השיננית"
       },
       {
-        "start": 3.74,
-        "end": 7.24,
+        "start": 4.26,
+        "end": 7.26,
         "text": "לפני שמתחילים, הוא משתף במשהו שמטריד אותו"
       },
       {
-        "start": 7.56,
-        "end": 11.02,
-        "text": "בוא נראה שתי דרכים שבהן השיננית יכולה להגיב"
+        "start": 7.9,
+        "end": 11.04,
+        "text": "בואו נראה שתי דרכים שבהן השיננית יכולה להגיב"
       },
       {
-        "start": 11.26,
-        "end": 13.56,
-        "text": "שים לב לא רק למה שאומרים לו,"
+        "start": 11.64,
+        "end": 13.78,
+        "text": "שימו לב לא רק למה שאומרים לו,"
       },
       {
-        "start": 13.82,
-        "end": 15.94,
+        "start": 14.27,
+        "end": 16.22,
         "text": "אלא גם למה שהוא עשוי להרגיש"
       }
     ]
@@ -1994,77 +2032,129 @@
   },
   "AUDIO-S08": {
     "status": "machine-transcribed",
-    "note": "Re-recorded 2026-12-08. Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 1.72,
-        "text": "סיימת את האתגר המסכם"
+        "end": 1.68,
+        "text": "סיימתם את המבדק המסכם"
       },
       {
-        "start": 1.94,
-        "end": 5.96,
-        "text": "על המסך מופיעים הציון שלך וסקירה של כל ההחלטות"
+        "start": 2.27,
+        "end": 6.12,
+        "text": "על המסך מופיעים הציון שלכם וסקירה של כל ההחלטות,"
       },
       {
-        "start": 6.22,
-        "end": 9.42,
-        "text": "מה בחרת, מה התשובה המומלצת ולמה"
+        "start": 6.63,
+        "end": 9.5,
+        "text": "מה בחרתם, מה התשובה המומלצת ולמה"
       },
       {
-        "start": 9.82,
-        "end": 13.32,
-        "text": "כדאי לקרוא גם את ההסברים לשאלות שעליהן ענית נכון,"
+        "start": 10.21,
+        "end": 13.48,
+        "text": "כדאי לקרוא גם את ההסברים לשאלות שעליהן עניתם נכון,"
       },
       {
-        "start": 13.34,
-        "end": 15.36,
-        "text": "כי הם מחזקים את מה שלמדת"
+        "start": 13.66,
+        "end": 15.62,
+        "text": "כי הם מחזקים את מה שלמדתם"
       },
       {
-        "start": 15.66,
-        "end": 18.16,
-        "text": "אם עוד לא עברת, אפשר לנסות שוב"
+        "start": 16.16,
+        "end": 18.38,
+        "text": "אם עוד לא עברתם, אפשר לנסות שוב"
+      }
+    ]
+  },
+  "AUDIO-S09": {
+    "status": "machine-transcribed",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
+    "cues": [
+      {
+        "start": 0.0,
+        "end": 4.02,
+        "text": "ליווינו את יוסי מהרגע שנכנס למרפאה ועד שיצא ממנה"
+      },
+      {
+        "start": 4.47,
+        "end": 7.66,
+        "text": "ראינו שהחוויה שלו נבנתה מהרבה רגעים קטנים"
+      },
+      {
+        "start": 8.21,
+        "end": 12.3,
+        "text": "מבט, ברכה, הסבר ועדכון שהגיע בזמן"
+      },
+      {
+        "start": 12.88,
+        "end": 16.06,
+        "text": "בכל אחד מהרגעים האלה יש לנו הזדמנות להשפיע"
+      },
+      {
+        "start": 16.72,
+        "end": 17.32,
+        "text": "רואים אותך,"
+      },
+      {
+        "start": 17.76,
+        "end": 18.86,
+        "text": "מתאמצים למענך",
+        "runsOn": true
+      },
+      {
+        "start": 19.19,
+        "end": 20.86,
+        "text": "ומלווים אותך לאורך הדרך"
+      },
+      {
+        "start": 21.45,
+        "end": 25.08,
+        "text": "שלושה עקרונות שמזכירים לכל מטופל שהוא בידיים טובות"
+      },
+      {
+        "start": 25.7,
+        "end": 26.78,
+        "text": "תודה שהצטרפתם,"
+      },
+      {
+        "start": 27.09,
+        "end": 28.9,
+        "text": "ובהצלחה בעבודה היומיומית"
       }
     ]
   },
   "AUDIO-S02-03-REC": {
     "status": "machine-transcribed",
-    "note": "Re-recorded 2026-12-08. Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
+    "note": "Re-recorded 2026-12-10 (review of 10.12). Cues are the local speech-to-text transcription of the recording, split at its pauses, with spelling corrections only; checked word for word against the recording.",
     "cues": [
       {
         "start": 0.0,
-        "end": 5.04,
-        "text": "בשתי הגרסאות יוסי הגיע לאותה מרפאה, לאותו תור ולאותו טיפול,"
+        "end": 5.02,
+        "text": "בשתי הגרסאות, יוסי הגיע לאותה מרפאה, לאותו תור ולאותו טיפול,"
       },
       {
-        "start": 5.24,
-        "end": 7.56,
+        "start": 5.43,
+        "end": 7.38,
         "text": "אבל חוויית השירות שלו הייתה שונה"
       },
       {
-        "start": 7.92,
-        "end": 9.18,
-        "text": "כשאנחנו עוצרים,"
+        "start": 8.08,
+        "end": 11.16,
+        "text": "כשאנחנו עוצרים, מקבלים את המטופל בקשר עין,"
       },
       {
-        "start": 9.64,
-        "end": 13.0,
-        "text": "מקבלים את המטופל בקשר עין, בחיוך ובברכה,"
+        "start": 11.28,
+        "end": 14.74,
+        "text": "בחיוך ובברכה, בודקים עבורו ומכוונים אותו,"
       },
       {
-        "start": 13.12,
-        "end": 15.02,
-        "text": "ולוקחים על עצמנו את הבירור,"
+        "start": 15.07,
+        "end": 18.28,
+        "text": "אנחנו לוקחים אחריות ועוזרים לו להרגיש שרואים אותו,"
       },
       {
-        "start": 15.42,
-        "end": 17.44,
-        "text": "אנחנו עוזרים לו להרגיש שרואים אותו"
-      },
-      {
-        "start": 17.72,
-        "end": 22.08,
+        "start": 18.91,
+        "end": 22.58,
         "text": "וזה בדיוק המקום שבו תפיסת השירות שלנו מתחילה לקבל משמעות"
       }
     ]

@@ -119,8 +119,10 @@ export function ValueSeeing(props: ValueSeeingPropsT & CommonProps) {
   const c = useClock(props.reducedMotion);
   const { u, t, portrait } = c;
   const a0 = props.actions[0]!.at;
+  // The lens widens with each action, from 15% to 31% at the last, whatever their number; then the scene opens.
+  const step = 16 / Math.max(1, props.actions.length - 1);
   const radius =
-    t < a0 ? 0 : t < props.closing.at ? 15 + 8 * activeIndex(props.actions, t) : interpolate(c.move(props.closing.at, { damping: 40, stiffness: 30 }), [0, 1], [31, 120]);
+    t < a0 ? 0 : t < props.closing.at ? 15 + step * activeIndex(props.actions, t) : interpolate(c.move(props.closing.at, { damping: 40, stiffness: 30 }), [0, 1], [31, 120]);
   const lensIn = c.move(a0, { damping: 18, stiffness: 90 });
   const r = t < a0 ? 0 : t < props.closing.at ? radius * lensIn : radius;
   const src = url(props, props.photoId);
@@ -138,19 +140,21 @@ export function ValueSeeing(props: ValueSeeingPropsT & CommonProps) {
           bottom: 0,
           right: 0,
           width: portrait ? '100%' : '50%',
-          padding: `${(portrait ? 560 : 110) * u}px ${(portrait ? 70 : 100) * u}px ${70 * u}px`,
+          // In portrait the column is tighter, so four actions, an example in two parts or the closing line fit the frame.
+          padding: `${(portrait ? 530 : 110) * u}px ${(portrait ? 70 : 100) * u}px ${70 * u}px`,
           display: 'flex',
           flexDirection: 'column',
-          gap: 30 * u,
+          gap: (portrait ? 20 : 30) * u,
           background: portrait ? 'none' : 'linear-gradient(to left, rgba(11,31,58,0.92) 55%, rgba(11,31,58,0))',
         }}
       >
         <ValueHeader number={props.number} name={props.name} c={c} light />
         <Words text={props.lead.text} at={props.lead.at} clock={c} style={{ fontSize: 44 * u, color: color.mist, lineHeight: 1.3 }} />
-        <div style={{ display: 'flex', gap: 22 * u, flexWrap: 'wrap' }}>
-          {props.actions.map((a, i) => (
-            <span key={a.at} style={{ display: 'flex', alignItems: 'center', gap: 22 * u, fontSize: 46 * u, fontWeight: 700, opacity: c.enter(a.at) }}>
-              {i > 0 && <span style={{ width: 10 * u, height: 10 * u, borderRadius: 99, background: color.violet }} />}
+        <div style={{ display: 'flex', columnGap: 22 * u, rowGap: (portrait ? 14 : 22) * u, flexWrap: 'wrap' }}>
+          {/* Every action has its mark: the list wraps, and a first line without one reads as a different kind of item. */}
+          {props.actions.map((a) => (
+            <span key={a.at} style={{ display: 'flex', alignItems: 'center', gap: 22 * u, fontSize: (portrait ? 40 : 46) * u, fontWeight: 700, opacity: c.enter(a.at) }}>
+              <span style={{ width: 10 * u, height: 10 * u, borderRadius: 99, background: color.violet, flexShrink: 0 }} />
               {a.text}
             </span>
           ))}

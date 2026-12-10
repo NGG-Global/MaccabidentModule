@@ -22,6 +22,18 @@ const openBefore1012 = (doc: string) => {
   return from === -1 ? open : open.slice(0, from) + open.slice(to);
 };
 
+/** The cue of a recording in which `phrase` is said; a timed line that names it appears within that cue. */
+const cueOf = (audioId: string, phrase: string) => {
+  const cue = content.captions[audioId]!.cues.find((c) => c.text.includes(phrase));
+  if (!cue) throw new Error(`${audioId} does not say "${phrase}"`);
+  return cue;
+};
+const expectSaid = (at: number, audioId: string, phrase: string) => {
+  const cue = cueOf(audioId, phrase);
+  expect(at, `${audioId} "${phrase}"`).toBeGreaterThanOrEqual(cue.start);
+  expect(at, `${audioId} "${phrase}"`).toBeLessThan(cue.end);
+};
+
 const problemsOf = (run: () => unknown): string[] => {
   try {
     run();
@@ -72,10 +84,12 @@ describe('shipped content', () => {
     expect(beat.audioId).toBe('AUDIO-S02-03-REC');
     expect(content.media['AUDIO-S02-03-REC']).toMatchObject({ kind: 'audio', status: 'ready', src: 'AUDIO-S02-03-REC.mp3', captionsId: 'AUDIO-S02-03-REC' });
     const spoken = content.captions['AUDIO-S02-03-REC']!.cues.map((c) => c.text).join(' ');
-    expect(spoken).toContain('מקבלים את המטופל בקשר עין, בחיוך ובברכה, ולוקחים על עצמנו את הבירור');
+    // Re-recorded on 10.12 for the screen of 10.12: the third practice is "בודקים עבורו ומכוונים".
+    expect(spoken).toContain('מקבלים את המטופל בקשר עין, בחיוך ובברכה, בודקים עבורו ומכוונים אותו');
     const props = beat.visual.props as { practices: { at: number; text: string }[] };
-    // Review of 10.12: the screen leads; the recording still says "לוקחים את הבירור" and is listed as open.
     expect(props.practices.map((p) => p.text)).toEqual(['קשר עין וחיוך', 'ברכה אישית', 'בודקים עבורו ומכוונים']);
+    // Each practice appears where it is said.
+    props.practices.forEach((p, i) => expectSaid(p.at, 'AUDIO-S02-03-REC', ['בקשר עין', 'ובברכה', 'בודקים עבורו'][i]!));
     // Every line appears while it is said, and within the recording.
     const ats = JSON.stringify(beat.visual.props).match(/"at":([\d.]+)/g)!.map((m) => Number(m.slice(5)));
     expect(ats).toEqual([...ats].sort((x, y) => x - y));
@@ -89,9 +103,8 @@ describe('shipped content', () => {
       ...['S00', 'S01', 'S02', 'S10', 'S11', 'S12', 'S03', 'S04'].flatMap((id) => Object.values(content.screens[id]!.sequences).flat()),
       ...Object.values(content.scenarios).flatMap((s) => [...s.situation, ...(s.ask ?? []), ...s.options.flatMap((o) => o.feedbackBeats)]),
     ];
-    // The introduction to the S03 exercise is a new recording of the review of 10.12, not supplied yet.
-    const notSupplied = ['AUDIO-S03-EX-01'];
-    for (const id of notSupplied) expect(content.media[id], id).toMatchObject({ kind: 'audio', status: 'missing' });
+    // Every recording is supplied, the introduction to the S03 exercise included (10.12).
+    const notSupplied: string[] = [];
     for (const beat of beats) {
       if (beat.kind === 'composition') continue;
       const asset = content.media[beat.kind === 'narration' ? beat.audioId : beat.mediaId]!;
@@ -141,10 +154,18 @@ describe('shipped content', () => {
       expect(scenarioIdsFor(content.screens.S06!, roleInfoOf(content.roles, id)), id).toEqual(['SC-CLN-02']);
   });
 
-  it('plays the S08 narration with the result, and names the S09 narration as not supplied rather than inventing it', () => {
+  it('plays the S08 narration with the result, and the S09 narration with the closing, its lines timed to it (10.12)', () => {
     expect(content.media['AUDIO-S08']).toMatchObject({ status: 'ready', src: 'AUDIO-S08.mp3', captionsId: 'AUDIO-S08' });
     expect(content.screens.S08!.sequences.result).toEqual([expect.objectContaining({ kind: 'narration', audioId: 'AUDIO-S08' })]);
-    expect(content.media['AUDIO-S09']?.status).toBe('missing');
+    expect(content.media['AUDIO-S09']).toMatchObject({ status: 'ready', src: 'AUDIO-S09.mp3', captionsId: 'AUDIO-S09' });
+    const enter = content.screens.S09!.sequences.enter!;
+    expect(enter.map((b) => b.kind)).toEqual(['video', 'narration']);
+    const closing = enter[1]!;
+    if (closing.kind !== 'narration' || closing.visual?.id !== 'closing') throw new Error('S09 must close on its narration');
+    const props = closing.visual.props as { values: { at: number; text: string }[]; title: { at: number }; thanks: { at: number } };
+    props.values.forEach((v, i) => expectSaid(v.at, 'AUDIO-S09', ['רואים אותך', 'מתאמצים למענך', 'ומלווים אותך'][i]!));
+    expectSaid(props.title.at, 'AUDIO-S09', 'בידיים טובות');
+    expectSaid(props.thanks.at, 'AUDIO-S09', 'תודה שהצטרפתם');
   });
 
   it('keeps the removed "learning and improving" section out of the course', () => {
@@ -421,7 +442,7 @@ describe('review of 2.12', () => {
     expect([...learnerText, ...mediaText, ...cueText].filter(([, text]) => /\.["”]?$/.test(text)).map(([where]) => where)).toEqual([]);
     // Only the last full stop went: sentences inside one string keep theirs, and questions keep their mark.
     expect(content.captions['VID-REC-CLOSING-01']!.cues.map((c) => c.text)).toContain('הרופא המליץ על המשך טיפול. בוא נקבע את זה יחד');
-    expect(content.captions['AUDIO-S02-02']!.cues[0]!.text).toBe('ראית את שתי הגרסאות?');
+    expect(content.captions['AUDIO-S02-02']!.cues[0]!.text).toBe('ראיתם את שתי הגרסאות?');
   });
 
   it('still reads as sentences in the transcript: a full stop between cues that end a sentence, none after the last', () => {
@@ -429,11 +450,12 @@ describe('review of 2.12', () => {
     const transcript = joinCues(cues);
     expect(transcript).toMatch(/^התחנה הראשונה היא ההיערכות לקבלת המטופל\. עוד לפני שהמטופל נכנס, אנחנו יכולים/);
     expect(transcript).toMatch(/שירות טוב מתחיל בהכנה טובה$/);
-    expect(joinCues(content.captions['AUDIO-S02-02']!.cues)).toBe('ראית את שתי הגרסאות? עכשיו תחשוב רגע. מה נעשה אחרת בגרסה השנייה, ואיך זה השפיע על יוסי? בחר את התשובה המתאימה ביותר');
+    expect(joinCues(content.captions['AUDIO-S02-02']!.cues)).toBe('ראיתם את שתי הגרסאות? עכשיו חשבו רגע. מה נעשה אחרת בגרסה השנייה, ואיך זה השפיע על יוסי? בחרו את התשובה המתאימה ביותר');
     // A cue that stops mid-sentence is marked, so no full stop is put in the middle of the sentence.
     expect(joinCues(content.captions['AUDIO-S03-03']!.cues)).toContain('זה אומר לעשות את המיטב במסגרת התפקיד והאפשרויות שלנו כדי למצוא מענה מתאים');
     const midSentence = Object.entries(content.captions).flatMap(([id, file]) => file.cues.filter((c) => c.runsOn).map(() => id));
-    expect(midSentence).toEqual(['AUDIO-S03-03', 'AUDIO-S04-02', 'AUDIO-S04-05', 'AUDIO-S05-FB-B', 'AUDIO-S06-CLN1-FB-B']);
+    expect(midSentence).toEqual(['AUDIO-S03-01', 'AUDIO-S03-03', 'AUDIO-S04-02', 'AUDIO-S04-05', 'AUDIO-S04-05', 'AUDIO-S04-05', 'AUDIO-S05-FB-B', 'AUDIO-S06-CLN1-FB-B', 'AUDIO-S09']);
+    expect(joinCues(content.captions['AUDIO-S04-05']!.cues)).toContain('אחרי טיפול מורכב, אנחנו יוצרים איתו קשר כדי לבדוק איך הוא מרגיש');
     for (const [id, file] of Object.entries(content.captions)) expect(joinCues(file.cues), id).not.toMatch(/[,:]\.|\.\.|\.$/);
   });
 
@@ -463,13 +485,16 @@ describe('review of 2.12', () => {
 
   it('gives journey stations 1, 2 and 5 the points agreed in the reviews of 2.12 and 7.12', () => {
     expect(points('prep')).toEqual(['סביבת עבודה מסודרת', 'תג שם גלוי', 'מערכות פועלות ומערכת ניהול התורים מוכנה', 'היכרות עם המידע הרלוונטי ועדכון על עיכובים צפויים']);
-    // Worded again on 10.12, in place: the order and timing follow the recordings until they are re-recorded.
+    // Worded again on 10.12 and re-recorded the same day: the points follow the order in which the recordings say them.
     expect(points('contact')).toEqual(['קשר עין וחיוך', 'הצגה עצמית', 'פנייה למטופל בשמו, גם כדי לוודא את זהותו']);
     expect(points('followup')).toEqual([
-      'עמידה במה שהבטחנו: מי שרשמנו אצלנו למעקב אישי מקבל עדכון כשמתפנה תור',
       'יצירת קשר אחרי טיפול מורכב, כדי לבדוק איך המטופל מרגיש, בהתאם לתפקיד ולנהלים',
+      'עמידה במה שהבטחנו: מי שרשמנו אצלנו למעקב אישי מקבל עדכון כשמתפנה תור',
       'בסיום הביקור נשלח למטופל סקר שביעות רצון, שעוזר לנו להמשיך ולשפר את השירות',
     ]);
+    const at = (id: string) => journey().find((s) => s.id === id)!.points.map((p) => p.at!);
+    at('contact').forEach((t, i) => expectSaid(t, 'AUDIO-S04-02', ['קשר עין וחיוך', 'הצגה עצמית', 'ופנייה למטופל בשמו'][i]!));
+    at('followup').forEach((t, i) => expectSaid(t, 'AUDIO-S04-05', ['אחרי טיפול מורכב', 'כשהבטחנו למטופל', 'סקר שביעות רצון'][i]!));
   });
 
   it('acknowledges the wait, not the feeling, in the feedback for the preferred answer to the delay', () => {
@@ -507,22 +532,24 @@ describe('review of 7.12', () => {
     const open = openBefore1012(doc);
     const resolved = doc.slice(doc.indexOf('**8.12'), doc.indexOf('**3.12'));
     const ids = ['AUDIO-S03-04', 'AUDIO-S04-01', 'AUDIO-S04-02', 'AUDIO-S04-04', 'AUDIO-S04-05', 'AUDIO-S02-03-REC', 'AUDIO-S02-02', 'AUDIO-S06-REC1-FB-B', 'AUDIO-S05-FB-B', 'AUDIO-S08'];
+    // Six of them were recorded again on 10.12, in the plural; see 'review of 10.12'.
+    const again = ['AUDIO-S04-02', 'AUDIO-S04-05', 'AUDIO-S02-03-REC', 'AUDIO-S02-02', 'AUDIO-S06-REC1-FB-B', 'AUDIO-S08'];
     for (const id of ids) {
       expect(open, id).not.toContain(`\`${id}\``);
       expect(resolved.split('\n').filter((line) => line.startsWith(`| \`${id}\``)), id).toHaveLength(1);
       expect(content.media[id], id).toMatchObject({ status: 'ready', src: `${id}.mp3`, captionsId: id });
-      expect(content.media[id]!.source, id).toMatch(/^ElevenLabs_2026-12-08T.*\.mp3 \(delivered 2026-12-08\)$/);
+      const day = again.includes(id) ? '2026-12-10' : '2026-12-08';
+      expect(content.media[id]!.source, id).toMatch(new RegExp(`^ElevenLabs_${day}T.*\\.mp3 \\(delivered ${day}\\)$`));
       expect(content.media[id]!.verification, id).toMatch(/word for word by local speech-to-text/);
       expect(content.captions[id]?.status, id).toBe('machine-transcribed');
       expect(fs.existsSync(path.resolve(__dirname, `../../public/media/${id}.mp3`)), id).toBe(true);
     }
-    expect(open).toContain('`AUDIO-S09`');
     const said = (id: string) => content.captions[id]!.cues.map((c) => c.text).join(' ');
     expect(said('AUDIO-S03-04')).toContain('בכל שלב אנחנו מבררים אם יש למטופל צורך נוסף');
     expect(said('AUDIO-S04-01')).toContain('סביבת עבודה מסודרת');
-    expect(said('AUDIO-S04-02')).toContain('כאן נבנה הקשר עם המטופל');
+    expect(said('AUDIO-S04-02')).toContain('כאן נבנה הקשר איתו');
     expect(said('AUDIO-S04-04')).toContain('מה עליו לעשות בהמשך');
-    expect(said('AUDIO-S04-05')).toContain('אחרי טיפול מורכב, אנחנו גם יוצרים איתו קשר, בהתאם לתפקיד ולנהלים');
+    expect(said('AUDIO-S04-05')).toContain('אחרי טיפול מורכב, אנחנו יוצרים איתו קשר כדי לבדוק איך הוא מרגיש, בהתאם לתפקיד ולנהלים');
     expect(said('AUDIO-S04-05')).not.toContain('סדרת טיפולים');
   });
 
@@ -600,7 +627,8 @@ describe('reception cases rewritten (2.12)', () => {
   it('has the new recordings of both cases, with captions, and lists them as resolved', () => {
     const ids = ['REC1-01', 'REC1-FB-A', 'REC1-FB-B', 'REC1-FB-C', 'REC2-01', 'REC2-FB-A', 'REC2-FB-B', 'REC2-FB-C'].map((x) => `AUDIO-S06-${x}`);
     for (const id of ids) expect(content.captions[id]?.cues.length, id).toBeGreaterThan(0);
-    expect(content.captions['AUDIO-S06-REC1-01']!.cues.map((c) => c.text).join(' ')).toContain('הרופא הפנה אותו לדלפק הקבלה');
+    // Recorded again on 10.12 without "דלפק".
+    expect(content.captions['AUDIO-S06-REC1-01']!.cues.map((c) => c.text).join(' ')).toContain('הרופא ביקש ממנו לגשת לנציג השירות');
     expect(content.captions['AUDIO-S06-REC2-01']!.cues.map((c) => c.text).join(' ')).toContain('רשימת ההמתנה');
     const doc = fs.readFileSync(path.resolve(__dirname, '../../docs/narration-changes.md'), 'utf8');
     const open = openBefore1012(doc);
@@ -798,9 +826,10 @@ describe('review of 7.12, questions and exercises', () => {
       return beat.kind === 'narration' && beat.visual ? (beat.visual.props as { points: unknown[] }).points.length : -1;
     };
     expect(b('SC-REC-01').text).toMatch(/את התורים תוכל לראות גם באפליקציה"$/);
-    expect(b('SC-REC-01').feedback).toMatch(/בנוסף, מראים לו שאפשר להמשיך גם באפליקציה$/);
+    // Recorded again on 10.12 with the payment, which became a point of its own.
+    expect(b('SC-REC-01').feedback).toMatch(/מסבירים לו גם מה עליו לשלם על הטיפול ואיך, ומראים לו שאפשר להמשיך גם באפליקציה$/);
     expect(b('SC-COM-01').feedback).toMatch(/ועוד יותר טוב, לעדכן אותו על העיכוב באופן יזום, עוד לפני שהוא נאלץ לגשת ולשאול$/);
-    expect([points('SC-REC-01'), points('SC-COM-01')]).toEqual([4, 4]);
+    expect([points('SC-REC-01'), points('SC-COM-01')]).toEqual([5, 4]);
     const timed = (id: string, audioId: string, word: string) => {
       const beat = b(id).feedbackBeats[0]!;
       const last = beat.kind === 'narration' && beat.visual ? (beat.visual.props as { points: { at: number }[] }).points.at(-1)!.at : -1;
@@ -878,22 +907,25 @@ describe('review of 10.12', () => {
     expect(singular('בהתאם לתפקיד ולנהלים. הבטחת זמן שאין דרך לאמת. בחרו, ענו ונסו')).toEqual([]);
   });
 
-  it('no longer says "דלפק" or "אתגר" in anything the learner sees, captions aside', () => {
-    expect([...learnerText, ...mediaText].filter(([, text]) => /דלפק|אתגר/.test(text)).map(([where]) => where)).toEqual([]);
+  it('no longer says "דלפק" or "אתגר" in anything the learner sees or hears', () => {
+    const cues = Object.entries(content.captions).flatMap(([id, file]) => file.cues.map((cue, i): [string, string] => [`captions.${id}[${i}]`, cue.text]));
+    expect([...learnerText, ...mediaText, ...cues].filter(([, text]) => /דלפק|אתגר/.test(text)).map(([where]) => where)).toEqual([]);
     expect([content.screens.S08!.chapter, content.screens.S08!.title]).toEqual(['מבדק מסכם', 'המבדק המסכם']);
     expect(content.scenarios['SC-REC-01']!.place).toBe('נציג השירות');
-    // Captions transcribe the recordings, which still say it; they are listed under Open.
-    expect(content.captions['AUDIO-S08']!.cues[0]!.text).toContain('האתגר המסכם');
+    // The recordings that said them were recorded again on 10.12.
+    expect(content.captions['AUDIO-S08']!.cues[0]!.text).toBe('סיימתם את המבדק המסכם');
   });
 
-  it('opens the S03 exercise with its instruction and a slot for its recording, not supplied yet', () => {
+  it('opens the S03 exercise with its instruction and its recording (10.12)', () => {
     const s03 = content.screens.S03!;
     const interaction = s03.interaction;
     if (interaction?.type !== 'valuesMatch') throw new Error('S03 must be the principles exercise');
     expect(interaction.instruction).toBe('לכל פעולה, בחרו את העיקרון שהיא מבטאת בעיקר. פעולה יכולה לבטא יותר מעיקרון אחד');
     expect(s03.sequences[interaction.introSequence!]).toEqual([{ kind: 'narration', audioId: 'AUDIO-S03-EX-01', label: 'פתיחת התרגול' }]);
-    expect(content.media['AUDIO-S03-EX-01']).toMatchObject({ kind: 'audio', status: 'missing' });
-    expect(content.media['AUDIO-S03-EX-01']!.src).toBeUndefined();
+    expect(content.media['AUDIO-S03-EX-01']).toMatchObject({ kind: 'audio', status: 'ready', src: 'AUDIO-S03-EX-01.mp3', captionsId: 'AUDIO-S03-EX-01' });
+    // The instruction on screen is what the recording says, shortened.
+    cueOf('AUDIO-S03-EX-01', 'לכל פעולה, בחרו את העיקרון שהיא מבטאת בעיקר');
+    cueOf('AUDIO-S03-EX-01', 'פעולה יכולה לבטא יותר מעיקרון אחד');
     // Feedback for a correct match no longer repeats the principle: the chip shows it.
     expect(interaction.items.map((i) => i.feedback)).toEqual([
       'שמים לב למטופל שמחפש את דרכו וניגשים אליו, עוד לפני שביקש עזרה',
@@ -915,9 +947,7 @@ describe('review of 10.12', () => {
     expect(closing.rolePoints).toEqual({ hygienist: [{ text: 'מסבירים על התשלום בקישור שיישלח, ועל האפשרות לקבוע את התור הבא באופן עצמאי באפליקציה' }] });
     expect(closing.points.map((p) => p.at)).toEqual([16.46, 18.18, 19.98]);
     expect(interaction.stages.filter((s) => s.rolePoints).map((s) => s.id)).toEqual(['closing']);
-    // Stations 2 and 5: new words in place, same order and timing.
-    expect(interaction.stages.find((s) => s.id === 'contact')!.points.map((p) => p.at)).toEqual([5.5, 7.22, 8.34]);
-    expect(interaction.stages.find((s) => s.id === 'followup')!.points.map((p) => p.at)).toEqual([8.04, 19.52, 25.16]);
+    // Stations 2 and 5 were recorded again; their timing is checked against the captions in 'review of 2.12'.
   });
 
   it('rejects more than five points for a role on one station, and an unknown role', () => {
@@ -960,38 +990,47 @@ describe('review of 10.12', () => {
     }
   });
 
-  it('lists every recording that now differs from the screen under Open, as the new script of 10.12', () => {
+  it('takes the twenty-six recordings of 10.12 as resolved, and keeps the two not supplied under Open', () => {
     const doc = fs.readFileSync(path.resolve(__dirname, '../../docs/narration-changes.md'), 'utf8');
     const open = doc.slice(doc.indexOf('## Open'), doc.indexOf('## Resolved'));
-    const leads = open.slice(open.indexOf('**Review of 10.12, the screen leads.**'), open.indexOf('**Review of 10.12, waits for new recordings.**'));
-    const waits = open.slice(open.indexOf('**Review of 10.12, waits for new recordings.**'), open.indexOf('**Review of 10.12, clips awaiting replacement.**'));
+    const leads = open.slice(open.indexOf('**Review of 10.12, the screen leads.**'), open.indexOf('**Review of 10.12, clips awaiting replacement.**'));
     const clips = open.slice(open.indexOf('**Review of 10.12, clips awaiting replacement.**'), open.indexOf('**Clinicians in gloves (10.12).**'));
-    const logged = [
+    const resolved = doc.slice(doc.indexOf('**10.12, re-recorded narration (review of 10.12).**'), doc.indexOf('**10.12, clinicians in gloves.**'));
+    expect(leads.length).toBeGreaterThan(0);
+    expect(resolved.length).toBeGreaterThan(0);
+    expect(open).not.toContain('waits for new recordings');
+    const recorded = [
       'AUDIO-S00-01', 'AUDIO-S01-01', 'AUDIO-S02-01', 'AUDIO-S10-01', 'AUDIO-S11-01', 'AUDIO-S12-01', 'AUDIO-S02-02', 'AUDIO-S02-03-REC',
       'AUDIO-S03-01', 'AUDIO-S03-02', 'AUDIO-S03-EX-01', 'AUDIO-S03-FB-01', 'AUDIO-S04-00', 'AUDIO-S04-02', 'AUDIO-S04-05',
-      'AUDIO-S05-01', 'AUDIO-S05-02', 'AUDIO-S06-AST1-01', 'AUDIO-S06-AST2-01',
-      'AUDIO-S06-REC1-01', 'AUDIO-S06-REC1-FB-A', 'AUDIO-S06-REC1-FB-B', 'AUDIO-S06-REC1-FB-C',
-      'AUDIO-S06-REC2-01', 'AUDIO-S06-REC2-FB-B', 'AUDIO-S06-REC2-FB-C', 'AUDIO-S08',
+      'AUDIO-S05-01', 'AUDIO-S06-AST2-01', 'AUDIO-S06-REC1-01', 'AUDIO-S06-REC1-FB-A', 'AUDIO-S06-REC1-FB-B', 'AUDIO-S06-REC1-FB-C',
+      'AUDIO-S06-REC2-01', 'AUDIO-S06-REC2-FB-B', 'AUDIO-S06-REC2-FB-C', 'AUDIO-S08', 'AUDIO-S09',
     ];
-    for (const id of logged) expect(leads, id).toContain(`\`${id}\``);
-    expect(leads).toContain('New script of 10.12');
-    // Every recording that addresses the learner in the singular, or still says "דלפק" or "אתגר", is among them.
-    // The line "שמישהו שם לב אליך" (AUDIO-S03-02) speaks from the patient's side; that recording is listed for its example.
+    for (const id of recorded) {
+      expect(resolved, id).toContain(`\`${id}\``);
+      expect(open, id).not.toContain(`\`${id}\``);
+      expect(content.media[id], id).toMatchObject({ kind: 'audio', status: 'ready', src: `${id}.mp3`, captionsId: id });
+      expect(content.media[id]!.source, id).toMatch(/^ElevenLabs_2026-12-10T.*\.mp3 \(delivered 2026-12-10\)$/);
+      expect(content.media[id]!.durationSec, id).toBeGreaterThan(0);
+      expect(content.captions[id]?.status, id).toBe('machine-transcribed');
+      expect(fs.existsSync(path.resolve(__dirname, `../../public/media/${id}.mp3`)), id).toBe(true);
+    }
+    const notSupplied = ['AUDIO-S05-02', 'AUDIO-S06-AST1-01'];
+    for (const id of notSupplied) expect(leads, id).toContain(`\`${id}\``);
+    // Every recording that still addresses the learner in the singular, or says "דלפק" or "אתגר", is among those two.
     const said = Object.entries(content.captions).filter(([id]) => id.startsWith('AUDIO-'));
     const due = said.filter(([, file]) => file.cues.some((c) => singular(c.text).length > 0 || /דלפק|אתגר/.test(c.text))).map(([id]) => id);
-    expect(due.length).toBeGreaterThan(10);
-    for (const id of due) expect(logged, id).toContain(id);
-    for (const id of ['AUDIO-S03-02', 'AUDIO-S03-EX-01', 'AUDIO-S03-FB-01', 'AUDIO-S04-05', 'AUDIO-S06-REC1-FB-B', 'AUDIO-S09']) expect(waits, id).toContain(`\`${id}\``);
+    expect(due).toEqual(['AUDIO-S05-02']);
     for (const id of ['VID-COMPARE-A-01', 'VID-COMPARE-B-01', 'VID-WAIT-01', 'VID-REC-CLOSING-01', 'VID-AST-WELCOME-01', 'VID-AST-REQUEST-01', 'VID-AST-COMPARE-B-01', 'VID-HYG-COMPARE-A-01', 'VID-HYG-COMPARE-B-01', 'VID-SERVICE-01'])
       expect(clips, id).toContain(`\`${id}\``);
   });
 
-  it('keeps the captions of every recording as recorded: no caption was edited for this review', () => {
-    // The screen leads this round; captions still transcribe the recordings, so they keep the old words.
+  it('keeps the captions to what is said: the plural where it was recorded again, the old words where it was not', () => {
     const text = (id: string) => content.captions[id]!.cues.map((c) => c.text).join(' ');
-    expect(text('AUDIO-S02-01')).toContain('הכר את יוסי');
-    expect(text('AUDIO-S06-REC1-01')).toContain('לדלפק הקבלה');
-    expect(text('AUDIO-S06-REC2-FB-B')).toContain('בערוץ המאושר');
+    expect(text('AUDIO-S02-01')).toContain('הכירו את יוסי');
+    expect(text('AUDIO-S06-REC1-01')).not.toContain('דלפק');
+    expect(text('AUDIO-S06-REC2-FB-B')).toContain('מציעים לו את התור ומתעדים את העדכון');
+    expect(text('AUDIO-S05-02')).toBe('איך היית מגיב ליוסי?');
+    expect(content.captions['AUDIO-S05-02']!.status).toBe('script-aligned');
   });
 
   it('says where progress is kept in the web build, and leaves the LMS wording', () => {

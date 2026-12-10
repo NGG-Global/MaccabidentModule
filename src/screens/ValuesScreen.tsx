@@ -64,15 +64,19 @@ export function ValuesScreen({ screen, state, dispatch, done }: ScreenProps) {
   const introPlayed = useRef(done);
   // The exercise summary is spoken once every action is matched. It waits for narration that is
   // actually playing; a value narration the learner paused by moving to the exercise does not hold it back.
+  // The introduction to the exercise does not hold it back either: once all are matched it has nothing left to say.
   useEffect(() => {
     if (step !== 'exercise' || !feedbackKey || feedbackPlayed.current || !solvedAll) return;
-    if (stage.state.status === 'playing') return;
+    if (stage.state.status === 'playing' && stage.state.key !== introKey) return;
     feedbackPlayed.current = true;
     stage.run(feedbackKey, { autoplay: true });
-  }, [step, solvedAll, feedbackKey, stage]);
+  }, [step, solvedAll, feedbackKey, introKey, stage]);
 
   const onEnter = stage.state.key === 'enter';
   const watchEnded = onEnter && stage.state.status === 'ended';
+  // Once watched to the end, the first step stays done: the introduction to the exercise replaces the sequence.
+  const [watched, setWatched] = useState(false);
+  if (watchEnded && !watched) setWatched(true);
   const goExercise = () => {
     setStep('exercise');
     // The introduction to the exercise is spoken the first time it is reached. A recording not yet
@@ -88,7 +92,7 @@ export function ValuesScreen({ screen, state, dispatch, done }: ScreenProps) {
   };
 
   const steps: StepInfo[] = [
-    { label: ui.values.steps[0]!, reachable: true, done: watchEnded || solvedAll },
+    { label: ui.values.steps[0]!, reachable: true, done: watched || watchEnded || solvedAll },
     { label: ui.values.steps[1]!, reachable: true, done: solvedAll },
   ];
 
