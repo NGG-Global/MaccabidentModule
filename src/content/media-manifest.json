@@ -210,7 +210,7 @@
     "src": "VID-CLN-EXPLAIN-01.mp4",
     "posterId": "POSTER-VID-CLN-EXPLAIN-01",
     "captionsId": "VID-CLN-EXPLAIN-01",
-    "notes": "AI-generated dental image on the tablet needs clinical review; check that Yossi is the same character. Not yet replaced on 2026-12-10: the dentist holds the tablet without gloves, while in version A (VID-DEN-COMPARE-A-01) he wears them.",
+    "notes": "AI-generated dental image on the tablet needs clinical review; check that Yossi is the same character. The dentist holds the tablet without gloves; kept as it is by decision of 2026-12-10 (he explains with a tablet before treating, and gloves are not worn to handle a tablet).",
     "durationSec": 10.026,
     "approvalStatus": "DRAFT"
   },
@@ -394,7 +394,7 @@
     "captionsId": "VID-DEN-COMPARE-A-01",
     "durationSec": 10,
     "approvalStatus": "DRAFT",
-    "notes": "The dentist answers with general reassurance and starts (version A, the response to avoid). Since 2026-12-10 he wears blue gloves. Version B is VID-CLN-EXPLAIN-01, in which he holds a tablet without gloves."
+    "notes": "The dentist answers with general reassurance and starts (version A, the response to avoid). Since 2026-12-10 he wears blue gloves. Version B is VID-CLN-EXPLAIN-01, in which he holds a tablet without gloves (kept as it is by decision of 2026-12-10)."
   },
   {
     "id": "POSTER-VID-DEN-COMPARE-A-01",

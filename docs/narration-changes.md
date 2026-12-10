@@ -6,13 +6,12 @@ here until new media replaces the old.
 ## Open
 
 **Clinicians in gloves (10.12).** Four clips were replaced by versions in which the clinician wears gloves (see
-Resolved). Three clips in which a clinician appears were not part of the delivery and still show bare hands.
+Resolved). Two clips in which a clinician appears were not part of the delivery and still show bare hands.
 
 | Media | Where | Now | Should be |
 |---|---|---|---|
 | `VID-AST-REQUEST-01` | S10, Yossi's request before the two versions | The assistant arranges the instruments with bare hands; in versions A and B, which follow it, she wears gloves | The same clip with the assistant in gloves, same line: "סליחה, אפשר לקבל טישו?" |
 | `VID-HYG-COMPARE-B-01` | S12, version B | The hygienist wears white gloves at the start and the end, but her hand appears bare while she gestures to Yossi (about 3 to 6 s) | Gloves throughout, same dialogue |
-| `VID-CLN-EXPLAIN-01` | S11, version B | The dentist holds the tablet without gloves; in version A he wears them | To be decided: gloves throughout for consistency with version A, or kept as it is, since the dentist explains with a tablet before treating |
 
 **Other open items.**
 
@@ -34,6 +33,7 @@ the assistant also has no burned-in subtitle, which closes the open item of 3.12
 | `VID-AST-COMPARE-B-01` | S10, version B | The assistant wears gloves | None |
 | `VID-DEN-COMPARE-A-01` | S11, version A | The dentist wears gloves | None |
 | `VID-HYG-COMPARE-A-01` | S12, version A | The hygienist wears gloves | None |
+| `VID-CLN-EXPLAIN-01` | S11, version B | Not changed, by decision of 10.12: the dentist explains the treatment with a tablet before treating, and gloves are not worn to handle a tablet | None |
 
 **8.12, re-recorded narration (reviews of 7.12).** Ten recordings arrived on 8.12 and were identified by their
 content and checked word for word by local speech-to-text (a Hebrew Whisper model; no file left the session). Their
