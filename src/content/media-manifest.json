@@ -210,7 +210,7 @@
     "src": "VID-CLN-EXPLAIN-01.mp4",
     "posterId": "POSTER-VID-CLN-EXPLAIN-01",
     "captionsId": "VID-CLN-EXPLAIN-01",
-    "notes": "AI-generated dental image on the tablet needs clinical review; check that Yossi is the same character.",
+    "notes": "AI-generated dental image on the tablet needs clinical review; check that Yossi is the same character. The dentist holds the tablet without gloves; kept as it is by decision of 2026-12-10 (he explains with a tablet before treating, and gloves are not worn to handle a tablet).",
     "durationSec": 10.026,
     "approvalStatus": "DRAFT"
   },
@@ -322,7 +322,7 @@
     "captionsId": "VID-AST-REQUEST-01",
     "durationSec": 4.83,
     "approvalStatus": "DRAFT",
-    "notes": "Yossi's request, \"סליחה, אפשר לקבל טישו?\", before the two versions of the assistant's opening scene (S10). Cut from the first version B."
+    "notes": "Yossi's request, \"סליחה, אפשר לקבל טישו?\", before the two versions of the assistant's opening scene (S10). Cut from the first version B. Not yet replaced on 2026-12-10: the assistant arranges the instruments with bare hands, just before versions A and B, in which she wears gloves."
   },
   {
     "id": "POSTER-VID-AST-REQUEST-01",
@@ -339,14 +339,14 @@
     "kind": "video",
     "status": "ready",
     "alt": "גרסה א: יוסי מבקש טישו, והסייעת מפנה אותו לקחת בעצמו וממשיכה בעבודה",
-    "source": "113640774_1796293586220957.mp4",
-    "verification": "Added 2026-12-03. Dialogue checked by local speech-to-text (Hebrew Whisper model); captions are that transcription, corrected by hand where needed. Web copy encoded to 720p H.264 (High), keyframe every second, AAC 160 kb/s; the original upload is unchanged.",
+    "source": "629790213_1796860364401743.mp4",
+    "verification": "Replaced 2026-12-10 by a version in which the assistant wears gloves, as requested. Checked frame by frame: gloves throughout. Its sound track is the same recording as the clip it replaces (aligned waveform comparison, correlation 0.85–0.99 over the speech), so the dialogue and the captions are unchanged. Web copy encoded to 720p H.264 (High, CRF 23), keyframe every second; the audio track (AAC, 48 kHz) is copied unchanged; the original upload is unchanged.",
     "src": "VID-AST-COMPARE-A-01.mp4",
     "posterId": "POSTER-VID-AST-COMPARE-A-01",
     "captionsId": "VID-AST-COMPARE-A-01",
     "durationSec": 10,
     "approvalStatus": "DRAFT",
-    "notes": "The assistant points Yossi to the tissues and carries on (version A, the response to avoid). The upload has a burned-in subtitle with misspelt Hebrew from 1.3 to 3.2 s; the web copy is cropped to 1610×906 from the top centre to remove it. A clean regeneration is preferable."
+    "notes": "The assistant points Yossi to the tissues and carries on (version A, the response to avoid). Since 2026-12-10 she wears white gloves. The new upload has no burned-in subtitle, so the web copy shows the whole frame and is no longer cropped (the earlier upload carried misspelt Hebrew from 1.3 to 3.2 s and was cropped to 1610×906)."
   },
   {
     "id": "POSTER-VID-AST-COMPARE-A-01",
@@ -354,7 +354,7 @@
     "status": "ready",
     "src": "POSTER-VID-AST-COMPARE-A-01.jpg",
     "alt": "גרסה א: יוסי מבקש טישו, והסייעת מפנה אותו לקחת בעצמו וממשיכה בעבודה",
-    "source": "Frame at 0.6 s from 113640774_1796293586220957.mp4",
+    "source": "Frame at 0.6 s from 629790213_1796860364401743.mp4 (gloved version, 2026-12-10)",
     "verification": "Extracted frame",
     "approvalStatus": "DRAFT"
   },
@@ -363,14 +363,14 @@
     "kind": "video",
     "status": "ready",
     "alt": "גרסה ב: הסייעת מביאה ליוסי טישו ובודקת שהוא מרגיש בסדר",
-    "source": "64254083_1796304603751180.mp4",
-    "verification": "Replaced 2026-12-03. Checked by local speech-to-text (a Hebrew Whisper model); captions are that transcription. Web copy encoded to 720p H.264 (High), keyframe every second, AAC 160 kb/s; the original upload is unchanged.",
+    "source": "312497972_1796860465187921.mp4",
+    "verification": "Replaced 2026-12-10 by a version in which the assistant wears gloves, as requested. Checked frame by frame: gloves throughout. Its sound track is the same recording as the clip it replaces (aligned waveform comparison, correlation 0.85–0.99 over the speech), so the dialogue and the captions are unchanged. Web copy encoded to 720p H.264 (High, CRF 23), keyframe every second; the audio track (AAC, 48 kHz) is copied unchanged; the original upload is unchanged.",
     "src": "VID-AST-COMPARE-B-01.mp4",
     "posterId": "POSTER-VID-AST-COMPARE-B-01",
     "captionsId": "VID-AST-COMPARE-B-01",
     "durationSec": 10.0,
     "approvalStatus": "DRAFT",
-    "notes": "The assistant brings Yossi a tissue: \"בטח, הנה, אתה מרגיש בסדר? צריך עוד משהו?\" (version B, the preferred response). Replaces the first version B, which also held Yossi's request; the request is now its own clip, VID-AST-REQUEST-01."
+    "notes": "The assistant brings Yossi a tissue: \"בטח, הנה, אתה מרגיש בסדר? צריך עוד משהו?\" (version B, the preferred response). Since 2026-12-10 she wears blue gloves. Yossi's request is its own clip, VID-AST-REQUEST-01, in which the assistant's hands are still bare."
   },
   {
     "id": "POSTER-VID-AST-COMPARE-B-01",
@@ -378,7 +378,7 @@
     "status": "ready",
     "src": "POSTER-VID-AST-COMPARE-B-01.jpg",
     "alt": "גרסה ב: הסייעת מביאה ליוסי טישו ובודקת שהוא מרגיש בסדר",
-    "source": "Frame at 0.6 s from 64254083_1796304603751180.mp4",
+    "source": "Frame at 0.6 s from 312497972_1796860465187921.mp4 (gloved version, 2026-12-10)",
     "verification": "Extracted frame",
     "approvalStatus": "DRAFT"
   },
@@ -387,14 +387,14 @@
     "kind": "video",
     "status": "ready",
     "alt": "גרסה א: הרופא עונה ליוסי בהרגעה כללית ומתחיל בטיפול",
-    "source": "780965268_1796293117672499.mp4",
-    "verification": "Added 2026-12-03. Dialogue checked by local speech-to-text (Hebrew Whisper model); captions are that transcription, corrected by hand where needed. Web copy encoded to 720p H.264 (High), keyframe every second, AAC 160 kb/s; the original upload is unchanged.",
+    "source": "869040665_1796860629446520.mp4",
+    "verification": "Replaced 2026-12-10 by a version in which the dentist wears gloves, as requested. Checked frame by frame: gloves throughout. Its sound track is the same recording as the clip it replaces (aligned waveform comparison, correlation 0.85–0.99 over the speech), so the dialogue and the captions are unchanged. Web copy encoded to 720p H.264 (High, CRF 23), keyframe every second; the audio track (AAC, 48 kHz) is copied unchanged; the original upload is unchanged.",
     "src": "VID-DEN-COMPARE-A-01.mp4",
     "posterId": "POSTER-VID-DEN-COMPARE-A-01",
     "captionsId": "VID-DEN-COMPARE-A-01",
     "durationSec": 10,
     "approvalStatus": "DRAFT",
-    "notes": "The dentist answers with general reassurance and starts (version A, the response to avoid). Version B is VID-CLN-EXPLAIN-01."
+    "notes": "The dentist answers with general reassurance and starts (version A, the response to avoid). Since 2026-12-10 he wears blue gloves. Version B is VID-CLN-EXPLAIN-01, in which he holds a tablet without gloves (kept as it is by decision of 2026-12-10)."
   },
   {
     "id": "POSTER-VID-DEN-COMPARE-A-01",
@@ -402,7 +402,7 @@
     "status": "ready",
     "src": "POSTER-VID-DEN-COMPARE-A-01.jpg",
     "alt": "גרסה א: הרופא עונה ליוסי בהרגעה כללית ומתחיל בטיפול",
-    "source": "Frame at 0.6 s from 780965268_1796293117672499.mp4",
+    "source": "Frame at 0.6 s from 869040665_1796860629446520.mp4 (gloved version, 2026-12-10)",
     "verification": "Extracted frame",
     "approvalStatus": "DRAFT"
   },
@@ -411,14 +411,14 @@
     "kind": "video",
     "status": "ready",
     "alt": "גרסה א: השיננית מבטלת את החשש של יוסי ומתחילה בטיפול",
-    "source": "843446384_1796294973018913.mp4",
-    "verification": "Added 2026-12-03. Dialogue checked by local speech-to-text (Hebrew Whisper model); captions are that transcription, corrected by hand where needed. Web copy encoded to 720p H.264 (High), keyframe every second, AAC 160 kb/s; the original upload is unchanged.",
+    "source": "837994390_1796860279203132.mp4",
+    "verification": "Replaced 2026-12-10 by a version in which the hygienist wears gloves, as requested. Checked frame by frame: gloves throughout. Its sound track is the same recording as the clip it replaces (aligned waveform comparison, correlation 0.85–0.99 over the speech), so the dialogue and the captions are unchanged. One word (\"בואו נתחיל\", about 4.4 s) falls one frame (0.04 s) later than before. Web copy encoded to 720p H.264 (High, CRF 23), keyframe every second; the audio track (AAC, 48 kHz) is copied unchanged; the original upload is unchanged.",
     "src": "VID-HYG-COMPARE-A-01.mp4",
     "posterId": "POSTER-VID-HYG-COMPARE-A-01",
     "captionsId": "VID-HYG-COMPARE-A-01",
     "durationSec": 10,
     "approvalStatus": "DRAFT",
-    "notes": "The hygienist dismisses Yossi's worry and starts (version A, the response to avoid)."
+    "notes": "The hygienist dismisses Yossi's worry and starts (version A, the response to avoid). Since 2026-12-10 she wears white gloves."
   },
   {
     "id": "POSTER-VID-HYG-COMPARE-A-01",
@@ -426,7 +426,7 @@
     "status": "ready",
     "src": "POSTER-VID-HYG-COMPARE-A-01.jpg",
     "alt": "גרסה א: השיננית מבטלת את החשש של יוסי ומתחילה בטיפול",
-    "source": "Frame at 0.6 s from 843446384_1796294973018913.mp4",
+    "source": "Frame at 0.6 s from 837994390_1796860279203132.mp4 (gloved version, 2026-12-10)",
     "verification": "Extracted frame",
     "approvalStatus": "DRAFT"
   },
@@ -442,7 +442,7 @@
     "captionsId": "VID-HYG-COMPARE-B-01",
     "durationSec": 10,
     "approvalStatus": "DRAFT",
-    "notes": "The hygienist acknowledges the worry and agrees a stop signal with Yossi (version B, the preferred response)."
+    "notes": "The hygienist acknowledges the worry and agrees a stop signal with Yossi (version B, the preferred response). Not yet replaced on 2026-12-10: she wears white gloves at the start and the end, but her hand appears bare while she gestures to Yossi (about 3 to 6 s)."
   },
   {
     "id": "POSTER-VID-HYG-COMPARE-B-01",
