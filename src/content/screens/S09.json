@@ -16,9 +16,8 @@
         "label": "יוסי נפרד"
       },
       {
-        "kind": "composition",
-        "durationSec": 24,
-        "label": "סיום",
+        "kind": "narration",
+        "audioId": "AUDIO-S09",
         "visual": {
           "id": "closing",
           "props": {
@@ -28,38 +27,34 @@
               "STILL-CLOSING-01"
             ],
             "opener": {
-              "at": 0.6,
+              "at": 0.0,
               "text": "מהרגע שיוסי נכנס, ועד שהוא יצא"
             },
             "values": [
               {
-                "at": 6.5,
+                "at": 16.72,
                 "text": "רואים אותך"
               },
               {
-                "at": 9.0,
+                "at": 17.76,
                 "text": "מתאמצים למענך"
               },
               {
-                "at": 11.5,
+                "at": 19.19,
                 "text": "מלווים אותך לאורך הדרך"
               }
             ],
             "title": {
-              "at": 15.5,
+              "at": 24.18,
               "text": "בידיים טובות"
             },
             "thanks": {
-              "at": 19.0,
-              "text": "תודה שהצטרפת"
+              "at": 25.7,
+              "text": "תודה שהצטרפתם"
             }
           }
-        }
-      },
-      {
-        "kind": "narration",
-        "audioId": "AUDIO-S09",
-        "label": "קריינות הסיום"
+        },
+        "label": "סיום"
       }
     ]
   },

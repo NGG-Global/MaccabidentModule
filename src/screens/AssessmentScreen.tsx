@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useMemo, useRef, useState } from 'react';
 import { content, ui } from '../content';
+import { env } from '../config/env';
 import { roleInfoOf, type Beat, type Question } from '../content/schema';
 import { useTrack } from '../analytics/TrackContext';
 import { Icon } from '../components/Icon';
@@ -146,7 +147,8 @@ export function AssessmentScreen({ screen, state, dispatch, done }: ScreenProps)
               ))}
             </ul>
             {latest && <p className="text-sm text-ink/60">{fill(ui.assessment.attempt, { n: attemptNumber })}</p>}
-            <p className="text-xs text-ink/50">{ui.assessment.proposedNote}</p>
+            {/* A development note: shown only where draft content is allowed, like the draft badge (reviews of 7.12 and 10.12). */}
+            {env.showDraftContent && <p className="text-xs text-ink/50" data-testid="proposed-note">{ui.assessment.proposedNote}</p>}
           </section>
         </motion.div>
       )}

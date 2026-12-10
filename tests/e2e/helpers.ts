@@ -2,6 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { expect, type FrameLocator, type Page } from '@playwright/test';
 
+/** The content version saved with progress and sent with every event. */
+export const COURSE_VERSION = (JSON.parse(fs.readFileSync(path.join('src/content', 'course.json'), 'utf8')) as { courseVersion: string }).courseVersion;
+
 export interface TrackedEvent {
   eventName: string;
   eventId: string;
@@ -109,16 +112,19 @@ export async function expectFitsWindow(page: Page, where: string) {
 /** Seeds saved progress so a test can start on a later screen. */
 export async function seedProgress(page: Page, state: Record<string, unknown>) {
   await page.goto('/');
-  await page.evaluate((s) => {
-    localStorage.setItem(
-      'good-hands:progress:v1',
-      JSON.stringify({
-        courseId: 'good-hands',
-        courseVersion: '0.5.0',
-        state: { role: 'assistant', completed: [], answers: {}, visited: [], attempts: [], startedAt: '2026-11-11T08:00:00.000Z', completedAt: null, ...s },
-      }),
-    );
-  }, state);
+  await page.evaluate(
+    ({ s, version }) => {
+      localStorage.setItem(
+        'good-hands:progress:v1',
+        JSON.stringify({
+          courseId: 'good-hands',
+          courseVersion: version,
+          state: { role: 'assistant', completed: [], answers: {}, visited: [], attempts: [], startedAt: '2026-11-11T08:00:00.000Z', completedAt: null, ...s },
+        }),
+      );
+    },
+    { s: state, version: COURSE_VERSION },
+  );
   await page.reload();
 }
 

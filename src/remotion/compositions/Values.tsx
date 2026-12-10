@@ -3,6 +3,7 @@ import { MaskLine, Photo, Stage, Words, activeIndex, url, useClock, type Clock }
 import type { CommonProps, ValueAccompanyingPropsT, ValueAdaptingPropsT, ValueSeeingPropsT, ValuesIntroPropsT } from '../props';
 import { LOGO_RATIO, LogoMark } from '../LogoMark';
 import { color, font, surface } from '../theme';
+import { accompanyingLayout } from '../accompanying';
 
 /** Small emblem per value, reused in the introduction so each treatment is foreshadowed. */
 export function Emblem({ index, draw, size }: { index: number; draw: number; size: number }) {
@@ -118,8 +119,10 @@ export function ValueSeeing(props: ValueSeeingPropsT & CommonProps) {
   const c = useClock(props.reducedMotion);
   const { u, t, portrait } = c;
   const a0 = props.actions[0]!.at;
+  // The lens widens with each action, from 15% to 31% at the last, whatever their number; then the scene opens.
+  const step = 16 / Math.max(1, props.actions.length - 1);
   const radius =
-    t < a0 ? 0 : t < props.closing.at ? 15 + 8 * activeIndex(props.actions, t) : interpolate(c.move(props.closing.at, { damping: 40, stiffness: 30 }), [0, 1], [31, 120]);
+    t < a0 ? 0 : t < props.closing.at ? 15 + step * activeIndex(props.actions, t) : interpolate(c.move(props.closing.at, { damping: 40, stiffness: 30 }), [0, 1], [31, 120]);
   const lensIn = c.move(a0, { damping: 18, stiffness: 90 });
   const r = t < a0 ? 0 : t < props.closing.at ? radius * lensIn : radius;
   const src = url(props, props.photoId);
@@ -137,19 +140,21 @@ export function ValueSeeing(props: ValueSeeingPropsT & CommonProps) {
           bottom: 0,
           right: 0,
           width: portrait ? '100%' : '50%',
-          padding: `${(portrait ? 560 : 110) * u}px ${(portrait ? 70 : 100) * u}px ${70 * u}px`,
+          // In portrait the column is tighter, so four actions, an example in two parts or the closing line fit the frame.
+          padding: `${(portrait ? 530 : 110) * u}px ${(portrait ? 70 : 100) * u}px ${70 * u}px`,
           display: 'flex',
           flexDirection: 'column',
-          gap: 30 * u,
+          gap: (portrait ? 20 : 30) * u,
           background: portrait ? 'none' : 'linear-gradient(to left, rgba(11,31,58,0.92) 55%, rgba(11,31,58,0))',
         }}
       >
         <ValueHeader number={props.number} name={props.name} c={c} light />
         <Words text={props.lead.text} at={props.lead.at} clock={c} style={{ fontSize: 44 * u, color: color.mist, lineHeight: 1.3 }} />
-        <div style={{ display: 'flex', gap: 22 * u, flexWrap: 'wrap' }}>
-          {props.actions.map((a, i) => (
-            <span key={a.at} style={{ display: 'flex', alignItems: 'center', gap: 22 * u, fontSize: 46 * u, fontWeight: 700, opacity: c.enter(a.at) }}>
-              {i > 0 && <span style={{ width: 10 * u, height: 10 * u, borderRadius: 99, background: color.violet }} />}
+        <div style={{ display: 'flex', columnGap: 22 * u, rowGap: (portrait ? 14 : 22) * u, flexWrap: 'wrap' }}>
+          {/* Every action has its mark: the list wraps, and a first line without one reads as a different kind of item. */}
+          {props.actions.map((a) => (
+            <span key={a.at} style={{ display: 'flex', alignItems: 'center', gap: 22 * u, fontSize: (portrait ? 40 : 46) * u, fontWeight: 700, opacity: c.enter(a.at) }}>
+              <span style={{ width: 10 * u, height: 10 * u, borderRadius: 99, background: color.violet, flexShrink: 0 }} />
               {a.text}
             </span>
           ))}
@@ -241,20 +246,10 @@ export function ValueAccompanying(props: ValueAccompanyingPropsT & CommonProps) 
   const c = useClock(props.reducedMotion);
   const { u, t, portrait, width, height } = c;
   const n = props.steps.length;
-  // Node positions: right→left in landscape (RTL reading order), top→bottom in portrait.
-  const pts = props.steps.map((_, i) => {
-    const k = n === 1 ? 0.5 : i / (n - 1);
-    return portrait
-      ? { x: width * (0.2 + 0.18 * Math.sin(k * Math.PI * 2)), y: height * (0.36 + k * 0.52) }
-      : { x: width * (0.88 - k * 0.76), y: height * (0.6 + 0.09 * Math.sin(k * Math.PI * 2.2)) };
-  });
-  const d = pts.reduce((acc, p, i) => {
-    if (i === 0) return `M ${p.x} ${p.y}`;
-    const prev = pts[i - 1]!;
-    const mx = (prev.x + p.x) / 2;
-    const my = (prev.y + p.y) / 2;
-    return portrait ? `${acc} Q ${prev.x + (p.x - prev.x) * 0.1} ${my} ${p.x} ${p.y}` : `${acc} Q ${mx} ${prev.y} ${p.x} ${p.y}`;
-  }, '');
+  // Nodes, line and labels: laid out so that no label touches the line (src/remotion/accompanying.ts).
+  const layout = accompanyingLayout(width, height, n);
+  const pts = layout.nodes;
+  const d = layout.d;
   // Piecewise drawing: the line arrives at node i exactly when step i is spoken.
   const times = props.steps.map((s) => s.at);
   const drawn = t < times[0]! ? 0 : t >= times[n - 1]! ? 1 : (() => {
@@ -284,17 +279,18 @@ export function ValueAccompanying(props: ValueAccompanyingPropsT & CommonProps) 
         ))}
       </svg>
       {props.steps.map((s, i) => {
-        const p = pts[i]!;
-        const above = !portrait && i % 2 === 1;
+        const label = layout.labels[i]!;
         return (
           <div
             key={s.at}
+            data-step={i}
             style={{
               position: 'absolute',
-              left: portrait ? p.x + 50 * u : p.x - 180 * u,
-              top: portrait ? p.y - 30 * u : above ? p.y - 190 * u : p.y + 50 * u,
-              width: portrait ? width - p.x - 110 * u : 360 * u,
-              textAlign: portrait ? 'right' : 'center',
+              left: label.left,
+              width: label.width,
+              // A label above its node grows upwards from a fixed bottom edge, whatever its number of lines.
+              ...(label.bottomEdge !== undefined ? { bottom: height - label.bottomEdge } : { top: label.top }),
+              textAlign: label.align,
               fontSize: 42 * u,
               lineHeight: 1.25,
               fontWeight: i === reached ? 700 : 400,

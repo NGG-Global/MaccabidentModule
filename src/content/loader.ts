@@ -162,6 +162,7 @@ export function buildContent(raw: RawContent): Content {
       }
       for (const item of interaction.items)
         if (!valueIds.has(item.valueId)) problems.push(`${where}: item ${item.id} refers to unknown value ${item.valueId}`);
+      needsSequence(interaction.introSequence, 'introSequence');
       needsSequence(interaction.feedbackSequence, 'feedbackSequence');
     }
     if (interaction?.type === 'measurement') {
@@ -193,6 +194,8 @@ export function buildContent(raw: RawContent): Content {
         for (const point of s.points)
           if (point.at !== undefined && duration !== undefined && point.at >= duration)
             problems.push(`${where}: stage ${s.id} point "${point.text}" is timed after its narration ends`);
+        for (const [role, extra] of Object.entries(s.rolePoints ?? {}))
+          if (s.points.length + (extra?.length ?? 0) > 5) problems.push(`${where}: stage ${s.id} shows more than five points to role ${role}`);
       });
       needsSequence(interaction.completion.sequence, 'completion sequence');
     }

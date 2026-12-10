@@ -66,7 +66,8 @@ export const ScenarioIntroProps = z.strictObject({
 export const ScenarioFeedbackProps = z.strictObject({
   verdict: z.enum(['preferred', 'partial', 'undesirable']),
   headline: T,
-  points: z.array(T).min(1).max(4),
+  /** Up to five: the payment point of SC-REC-01 B (review of 10.12) made it five there. */
+  points: z.array(T).min(1).max(5),
   /** Value names, revealed when the narration names them. */
   values: z.strictObject({ at: z.number().nonnegative(), names: z.array(z.string().min(1)).min(1) }).optional(),
 });

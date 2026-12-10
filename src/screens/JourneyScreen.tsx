@@ -128,6 +128,12 @@ export function JourneyScreen({ screen, state, dispatch, done }: ScreenProps) {
 
   if (!interaction) return null;
   const image = active?.imageId ? resolveMedia(content.media, active.imageId) : undefined;
+  // While the station is narrated, each point appears as it is spoken; otherwise all are shown.
+  const spoken = (at: number | undefined) => narrationTime === null || at === undefined || at <= narrationTime + 0.1;
+  // Points for the learner's role only: untimed, they follow the last narrated point.
+  const lastAt = Math.max(0, ...(active?.points ?? []).map((p) => p.at ?? 0));
+  const rolePoints = active && state.role ? (active.rolePoints?.[state.role] ?? []) : [];
+  const shownPoints = active ? [...active.points.filter((p) => spoken(p.at)), ...(spoken(lastAt) ? rolePoints : [])] : [];
   const stepIndex = ORDER.indexOf(step);
 
   return (
@@ -200,21 +206,18 @@ export function JourneyScreen({ screen, state, dispatch, done }: ScreenProps) {
                     <h4 className="pt-1 text-sm font-semibold text-ink/60 max-sm:sr-only">{ui.journey.points}</h4>
                     {/* Up to five points. Phones set them tighter so all fit; in a smaller window still, the list scrolls rather than being cut off. */}
                     <ul className="min-h-0 space-y-0.5 overflow-y-auto sm:space-y-1.5 sm:[@media(max-height:42rem)]:space-y-0.5" aria-live="polite">
-                      {active.points
-                        // While the station is narrated, each point appears as it is spoken; otherwise all are shown.
-                        .filter((point) => narrationTime === null || point.at === undefined || point.at <= narrationTime + 0.1)
-                        .map((point, i) => (
-                          <motion.li
-                            key={point.text}
-                            initial={{ opacity: 0, x: 16 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={narrationTime === null ? { delay: 0.15 + i * 0.2, type: 'spring', damping: 26, stiffness: 160 } : { type: 'spring', damping: 26, stiffness: 160 }}
-                            className="flex items-start gap-3 text-[15px] leading-tight sm:text-lg sm:leading-snug sm:[@media(max-height:42rem)]:text-base"
-                          >
-                            <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full bg-violet sm:mt-2" />
-                            {point.text}
-                          </motion.li>
-                        ))}
+                      {shownPoints.map((point, i) => (
+                        <motion.li
+                          key={point.text}
+                          initial={{ opacity: 0, x: 16 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={narrationTime === null ? { delay: 0.15 + i * 0.2, type: 'spring', damping: 26, stiffness: 160 } : { type: 'spring', damping: 26, stiffness: 160 }}
+                          className="flex items-start gap-3 text-[15px] leading-tight sm:text-lg sm:leading-snug sm:[@media(max-height:42rem)]:text-base"
+                        >
+                          <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full bg-violet sm:mt-2" />
+                          {point.text}
+                        </motion.li>
+                      ))}
                     </ul>
                     {!isWide && <MiniCaption />}
                   </motion.article>

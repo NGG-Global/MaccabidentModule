@@ -164,6 +164,11 @@ const JourneyStageSchema = z.strictObject({
   summary: z.string().min(1),
   /** Key points, revealed as the station narration reaches `at` (seconds); all shown when not narrated. */
   points: z.array(z.strictObject({ text: z.string().min(1), at: z.number().nonnegative().optional() })).min(2).max(5),
+  /**
+   * Extra points for some roles only (review of 10.12). Never timed: they follow the last narrated point,
+   * so they need no recording. Together with `points` a role sees at most five.
+   */
+  rolePoints: z.partialRecord(RoleSchema, z.array(z.strictObject({ text: z.string().min(1) })).min(1)).optional(),
   imageId: MediaIdSchema.optional(),
   sequence: z.string().min(1),
   sourcePages: SourcePagesSchema,
@@ -177,6 +182,10 @@ export const InteractionSchema = z.discriminatedUnion('type', [
     type: z.literal('valuesMatch'),
     chapters: z.array(z.strictObject({ valueId: z.string(), beatIndex: z.number().int().nonnegative() })),
     prompt: z.string().min(1),
+    /** A line shown under the prompt, at the start of the exercise (review of 10.12). */
+    instruction: z.string().min(1).optional(),
+    /** Sequence played when the learner reaches the exercise, before any action is matched. */
+    introSequence: z.string().optional(),
     /** Sequence played once every item is matched correctly. */
     feedbackSequence: z.string().optional(),
     items: z

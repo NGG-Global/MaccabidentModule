@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import {
+  COURSE_VERSION,
   collectEvents,
   correctOf,
   countPlayCalls,
@@ -61,7 +62,7 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
   await next(page).click();
 
   // S01 — role selection gates progress
-  await expect(heading(page, 'מה התפקיד שלך במרפאה?')).toBeFocused();
+  await expect(heading(page, 'מה התפקיד שלכם במרפאה?')).toBeFocused();
   await waitForStage(page, (s) => s.status === 'playing'); // already unlocked: narration starts by itself
   await expect(next(page)).toBeDisabled();
   await page.getByText('רופא/ה', { exact: true }).click();
@@ -112,6 +113,16 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
   await expect(page.getByTestId('stage-ended')).toBeVisible();
   await expect(forward(page, 'לתרגול')).toHaveAttribute('data-ready', 'true'); // the step is done: continue is highlighted
   await forward(page, 'לתרגול').click();
+  // Review of 10.12: an instruction under the prompt, and a spoken start (AUDIO-S03-EX-01, recorded on 10.12) whose caption shows in its place while it plays.
+  await expect(page.getByTestId('exercise-instruction')).toHaveText('לכל פעולה, בחרו את העיקרון שהיא מבטאת בעיקר. פעולה יכולה לבטא יותר מעיקרון אחד');
+  await waitForStage(page, (s) => s.key === 'exerciseIntro' && s.status === 'playing');
+  await expect(page.getByTestId('exercise-intro')).toBeVisible();
+  await expect(page.getByTestId('exercise-intro-missing')).toHaveCount(0);
+  await expect(page.getByTestId('exercise-intro-caption')).toContainText(/עכשיו תורכם|לפניכם שש פעולות/);
+  // The values were watched to the end: that step stays done while the introduction plays.
+  await expect(page.getByRole('list', { name: 'שלבי המסך' }).getByRole('button', { name: 'צפייה – הושלם' })).toBeVisible();
+  await expect(page.getByTestId('exercise-intro-caption')).toContainText('לפניכם שש פעולות');
+  await expectFitsWindow(page, 'S03 exercise, its start speaking');
   await expect(next(page)).toBeDisabled();
   await openAction(page, 'delay-update');
   await page.getByTestId('match-delay-update').getByRole('button', { name: 'מלווים אותך לאורך הדרך' }).click();
@@ -119,7 +130,8 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
   await page.getByTestId('match-delay-update').getByRole('button', { name: 'רואים אותך' }).click();
   await matchAllPrinciples(page);
   await expect(page.getByTestId('match-progress')).toHaveText('6 מתוך 6 הותאמו');
-  await waitForStage(page, (s) => s.key === 'exerciseFeedback' && s.status === 'playing'); // spoken feedback after the exercise
+  // The spoken summary follows at once, in place of the introduction if that is still speaking.
+  await waitForStage(page, (s) => s.key === 'exerciseFeedback' && s.status === 'playing');
   await expect(page.getByTestId('exercise-summary')).toBeVisible();
   await expectFitsWindow(page, 'S03 exercise');
   await next(page).click();
@@ -147,7 +159,7 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
   await expect(forward(page, 'לנקודת המגע הבאה')).toHaveCount(0);
   await finishBeat(page);
   await forward(page, 'לסיכום הפרק').click();
-  await expect(page.getByTestId('chapter-complete')).toContainText('השלמת את פרק ההיכרות');
+  await expect(page.getByTestId('chapter-complete')).toContainText('השלמתם את פרק ההיכרות');
   await expect(page.getByTestId('chapter-complete')).toContainText('בהמשך נראה איך מתמודדים עם מצבים אמיתיים מתוך היום-יום במרפאה');
   await waitForStage(page, (s) => s.key === 'complete' && s.status === 'playing');
   if ((page.viewportSize()?.width ?? 0) >= 1024) await expect(page.getByTestId('composition')).toHaveAttribute('data-composition', 'journey');
@@ -173,7 +185,7 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
     ['B', false, 1],
     ['A', true, 2],
   ]);
-  for (const event of events) expect(event).toMatchObject({ courseVersion: '0.5.0', schemaVersion: '1' });
+  for (const event of events) expect(event).toMatchObject({ courseVersion: COURSE_VERSION, schemaVersion: '1' });
 });
 
 test('progress survives a refresh: same screen, nothing plays until the learner presses play', async ({ page }) => {
@@ -227,7 +239,7 @@ test('controls: mute, captions and transcript', async ({ page }) => {
   await expect(page.getByTestId('narration-line')).toHaveText('');
   await page.getByRole('button', { name: 'תמלול' }).click();
   // The transcript reads as sentences: a full stop between them, none at the end, and no note about how it was produced.
-  await expect(page.getByTestId('transcript')).toContainText('לפני שנתחיל, נשמח להכיר את התפקיד שלך במרפאה.');
+  await expect(page.getByTestId('transcript')).toContainText('לפני שנתחיל, נשמח להכיר את התפקיד שלכם במרפאה.');
   await expect(page.getByTestId('transcript').locator('li').first()).not.toHaveText(/\.$/);
   await expect(page.getByTestId('transcript')).not.toContainText('תמלול אוטומטי');
   await expect(page.getByTestId('transcript')).not.toContainText('ממתין להשוואה');
@@ -248,7 +260,7 @@ test('keyboard only: start, choose a role, continue', async ({ page }) => {
   await waitForStage(page, (s) => s.status === 'playing');
   await next(page).focus();
   await page.keyboard.press('Enter');
-  await expect(heading(page, 'מה התפקיד שלך במרפאה?')).toBeFocused();
+  await expect(heading(page, 'מה התפקיד שלכם במרפאה?')).toBeFocused();
   await page.getByRole('radio', { name: 'נציג/ת שירות' }).focus();
   await page.keyboard.press('Space');
   await page.keyboard.press('ArrowDown');
@@ -332,7 +344,7 @@ test('every screen and step fits the window without scrolling', async ({ page })
 test('S01 shows the four role titles and the note on the form of address; station 5 shows its three points in full', async ({ page }) => {
   await seedProgress(page, { currentScreenId: 'S01', completed: ['S00'], role: null });
   const note = page.getByTestId('role-note');
-  await expect(note).toHaveText('* הלומדה כתובה בלשון זכר מטעמי נוחות ופונה לכל המגדרים');
+  await expect(note).toHaveText('* הלומדה כתובה בלשון זכר רבים מטעמי נוחות ופונה לכל המגדרים');
   await expect(page.locator('#main')).not.toContainText('קבלה, דלפק ותיאום תורים');
   // Four cards, each fully on screen with the note under them, while the narration and its captions run.
   await page.getByTestId('stage-play').click();
@@ -371,15 +383,39 @@ test('S01 shows the four role titles and the note on the form of address; statio
   // And once the narration has ended.
   await finishBeat(page);
   await waitForStage(page, (s) => s.status === 'ended');
-  await expect(card).toContainText('עמידה במה שהבטחנו למטופל, למשל עדכון כשמתפנה תור מרשימת ההמתנה');
+  await expect(card).toContainText('עמידה במה שהבטחנו: מי שרשמנו אצלנו למעקב אישי מקבל עדכון כשמתפנה תור');
   await expect(card).not.toContainText('סדרת טיפולים');
   await expect.poll(measure).toEqual({ points: 3, cut: 0, scroll: 0 });
   await expectFitsWindow(page, 'S04 station 5');
 });
 
-test('each role opens with its own scene in two versions, the worse one first; reception keeps the scene at the desk', async ({ page }) => {
+test('station 4 shows hygienists one more point, after the narrated ones (review of 10.12)', async ({ page }) => {
+  const extra = 'מסבירים על התשלום בקישור שיישלח, ועל האפשרות לקבוע את התור הבא באופן עצמאי באפליקציה';
+  for (const role of ['hygienist', 'reception'] as const) {
+    await seedProgress(page, { role, currentScreenId: 'S04', completed: ['S00', 'S01', role === 'hygienist' ? 'S12' : 'S02', 'S03'], answers: DONE_S03, visited: ['S04:prep'] });
+    await page.getByTestId('stage-closing').click();
+    const card = page.getByTestId('stage-detail');
+    await waitForStage(page, (s) => Boolean(s.started));
+    // Not before the last narrated point (19.98 s): the extra point is untimed and follows it.
+    await page.evaluate(() => (window as unknown as { __goodHandsStage: { seek(sec: number): void } }).__goodHandsStage.seek(17));
+    await expect(card.getByRole('listitem')).toHaveCount(1);
+    await expect(card).not.toContainText(extra);
+    await finishBeat(page);
+    await waitForStage(page, (s) => s.status === 'ended');
+    if (role === 'hygienist') {
+      await expect(card.getByRole('listitem')).toHaveCount(4);
+      await expect(card.getByRole('listitem').last()).toHaveText(extra);
+      await expectFitsWindow(page, 'S04 station 4, hygienist');
+    } else {
+      await expect(card.getByRole('listitem')).toHaveCount(3);
+      await expect(card).not.toContainText(extra);
+    }
+  }
+});
+
+test('each role opens with its own scene in two versions, the worse one first; reception keeps its scene with the service representative', async ({ page }) => {
   const scenes = [
-    { role: 'reception', screen: 'S02', clips: ['גרסה א', 'גרסה ב'], answer: 'ולקחה על עצמה את הבירור' },
+    { role: 'reception', screen: 'S02', clips: ['גרסה א', 'גרסה ב'], answer: 'ובדקה עבורו את התור' },
     { role: 'assistant', screen: 'S10', clips: ['יוסי מבקש', 'גרסה א', 'גרסה ב'], answer: 'הגישה לו את הטישו בעצמה' },
     { role: 'dentist', screen: 'S11', clips: ['יוסי שואל', 'גרסה א', 'גרסה ב'], answer: 'הסביר מראש מה ייעשה' },
     { role: 'hygienist', screen: 'S12', clips: ['יוסי משתף', 'גרסה א', 'גרסה ב'], answer: 'נתנה לו שליטה באמצעות סימן מוסכם' },
@@ -438,7 +474,7 @@ test('the S02 question can be reached at any time, and each version can be watch
   await waitForStage(page, (s) => s.key === 'replay:VID-COMPARE-B-01' && s.beat === 'video' && s.status === 'playing');
   await expect(page.getByTestId('video-label')).toHaveText('גרסה ב');
   await page.getByRole('button', { name: 'חזרה' }).click(); // back from step 1 leaves the screen
-  await expect(heading(page, 'מה התפקיד שלך במרפאה?')).toBeVisible();
+  await expect(heading(page, 'מה התפקיד שלכם במרפאה?')).toBeVisible();
 });
 
 test('the transcript opens in a dialog and closes with Escape', async ({ page }) => {
