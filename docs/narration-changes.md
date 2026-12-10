@@ -5,11 +5,14 @@ here until new media replaces the old.
 
 ## Open
 
-**Opening scenes by role (3.12).** The assistant's version A still needs a clean clip.
+**Clinicians in gloves (10.12).** Four clips were replaced by versions in which the clinician wears gloves (see
+Resolved). Three clips in which a clinician appears were not part of the delivery and still show bare hands.
 
 | Media | Where | Now | Should be |
 |---|---|---|---|
-| `VID-AST-COMPARE-A-01` | S10, version A | The upload has a burned-in subtitle with misspelt Hebrew ("אתה לל לקחת") from 1.3 to 3.2 s; the web copy is cropped from the top centre to hide it | A clean regeneration without burned-in text, same dialogue: "כן, יש שם טישו, אתה יכול לקחת." |
+| `VID-AST-REQUEST-01` | S10, Yossi's request before the two versions | The assistant arranges the instruments with bare hands; in versions A and B, which follow it, she wears gloves | The same clip with the assistant in gloves, same line: "סליחה, אפשר לקבל טישו?" |
+| `VID-HYG-COMPARE-B-01` | S12, version B | The hygienist wears white gloves at the start and the end, but her hand appears bare while she gestures to Yossi (about 3 to 6 s) | Gloves throughout, same dialogue |
+| `VID-CLN-EXPLAIN-01` | S11, version B | The dentist holds the tablet without gloves; in version A he wears them | To be decided: gloves throughout for consistency with version A, or kept as it is, since the dentist explains with a tablet before treating |
 
 **Other open items.**
 
@@ -20,6 +23,17 @@ here until new media replaces the old.
 | The other recordings and clips of 2.12 (those whose captions in `captions.json` are still `script-aligned`) | | Captions are the scripts, timed to the pauses | A word-for-word check by local speech-to-text, which was not available on 2.12 |
 
 ## Resolved
+
+**10.12, clinicians in gloves.** Four clips were replaced by versions in which the clinician wears gloves. Their
+sound track is the same recording as before, so the dialogue and the captions are unchanged. The gloved version A of
+the assistant also has no burned-in subtitle, which closes the open item of 3.12 (a clean clip for version A).
+
+| Media | Where | What changed | Change on screen |
+|---|---|---|---|
+| `VID-AST-COMPARE-A-01` | S10, version A | The assistant wears gloves; no burned-in subtitle, so the clip is no longer cropped | None |
+| `VID-AST-COMPARE-B-01` | S10, version B | The assistant wears gloves | None |
+| `VID-DEN-COMPARE-A-01` | S11, version A | The dentist wears gloves | None |
+| `VID-HYG-COMPARE-A-01` | S12, version A | The hygienist wears gloves | None |
 
 **8.12, re-recorded narration (reviews of 7.12).** Ten recordings arrived on 8.12 and were identified by their
 content and checked word for word by local speech-to-text (a Hebrew Whisper model; no file left the session). Their
