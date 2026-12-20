@@ -436,13 +436,13 @@
     "status": "ready",
     "alt": "גרסה ב: השיננית מכירה בחשש של יוסי ומסכמת איתו סימן לעצירה",
     "source": "999570905_1796295013238285.mp4",
-    "verification": "Added 2026-12-03. Dialogue checked by local speech-to-text (Hebrew Whisper model); captions are that transcription, corrected by hand where needed. Web copy encoded to 720p H.264 (High), keyframe every second, AAC 160 kb/s; the original upload is unchanged.",
+    "verification": "Added 2026-12-03. Dialogue checked by local speech-to-text (Hebrew Whisper model); captions are that transcription, corrected by hand where needed. Web copy encoded to 720p H.264 (High), keyframe every second, AAC 160 kb/s; the original upload is unchanged. Edited 2026-12-20 from the earlier web copy (the original upload is not in the repository): from 2.46 to 6.29 s (frames 59 to 150 at 24 fps) the picture cuts to a closer two-shot, the region 910 x 512 at x 170, y 0 enlarged to 1280 x 720 (Lanczos, light sharpening), so the bare hand of the delivered clip stays out of frame; checked frame by frame. Re-encoded at CRF 20, keyframe every second; the audio stream is copied unchanged (identical packets), and the duration (10 s, 240 frames) and the captions are unchanged. The poster (0.6 s) is outside the edit and was kept.",
     "src": "VID-HYG-COMPARE-B-01.mp4",
     "posterId": "POSTER-VID-HYG-COMPARE-B-01",
     "captionsId": "VID-HYG-COMPARE-B-01",
     "durationSec": 10,
     "approvalStatus": "DRAFT",
-    "notes": "The hygienist acknowledges the worry and agrees a stop signal with Yossi (version B, the preferred response). Not yet replaced on 2026-12-10: she wears white gloves at the start and the end, but her hand appears bare while she gestures to Yossi (about 3 to 6 s)."
+    "notes": "The hygienist acknowledges the worry and agrees a stop signal with Yossi (version B, the preferred response). She wears white gloves at the start and the end. In the delivered clip her hand appeared bare while she gestured to Yossi (about 3 to 6 s); since 2026-12-20 a closer shot keeps it out of frame (2.46 to 6.29 s), so the gesture is no longer seen. A new clip with gloves throughout would replace this edit."
   },
   {
     "id": "POSTER-VID-HYG-COMPARE-B-01",
