@@ -140,6 +140,15 @@ describe('shipped content', () => {
     for (const role of content.roles) for (const id of cases[role.id]!) expect(content.scenarios[id]!.track, id).toBe(role.scenarioTrack);
     expect(content.scenarios['SC-CLN-01']).toBeUndefined();
     expect(content.scenarios['SC-COM-01']!.caseLabel).toBe('מקרה 1');
+    // Each role counts its own cases from one, on the screen and in the animation that opens the case:
+    // SC-CLN-02, the only clinician case since SC-CLN-01 left, is "מקרה 1".
+    for (const role of content.roles)
+      cases[role.id]!.forEach((id, i) => {
+        const scenario = content.scenarios[id]!;
+        expect(scenario.caseLabel, `${role.id} ${id}`).toBe(`מקרה ${i + 1}`);
+        for (const beat of scenario.situation)
+          if (beat.kind === 'narration' && beat.visual?.id === 'scenarioIntro') expect(beat.visual.props.caseLabel, id).toBe(scenario.caseLabel);
+      });
   });
 
   it('offers four roles; dentists and hygienists share the clinician scenarios and have question tracks of their own', () => {

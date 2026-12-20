@@ -2,7 +2,7 @@
   "scenarioId": "SC-CLN-02",
   "title": "הנחיות לאחר טיפול",
   "track": "clinician",
-  "caseLabel": "מקרה 2",
+  "caseLabel": "מקרה 1",
   "place": "סיום הטיפול",
   "touchpoint": "סגירת מעגל",
   "values": [
@@ -18,7 +18,7 @@
       "visual": {
         "id": "scenarioIntro",
         "props": {
-          "caseLabel": "מקרה 2",
+          "caseLabel": "מקרה 1",
           "place": "סיום הטיפול",
           "lines": [
             {
