@@ -24,18 +24,17 @@ pauses in all clips. The review lists the clips without details except where not
 | `VID-WAIT-01` | SC-COM-01, the situation | "אני מחכה כבר עשרים דקות. למה אף אחד לא מעדכן אותי?" | A new clip |
 | `VID-REC-CLOSING-01` | SC-REC-01, after the feedback for answer B | "רגע, אני נכנסת לתיק שלך. הרופא המליץ על המשך טיפול. בוא נקבע את זה יחד"; nothing on the payment | A new clip. The preferred answer on screen now includes "ואיך משלמים על הטיפול" |
 | `VID-AST-WELCOME-01` | SC-AST-01, the situation | "שלום יוסי, אני דנה הסייעת. בוא, תרגיש בנוח" | A new clip |
-| `VID-AST-REQUEST-01` | S10, Yossi's request | See "Clinicians in gloves" | A new clip |
+| `VID-AST-REQUEST-01` | S10, Yossi's request | Replaced on 20.12 by the same take with the assistant in gloves, same sound (see Resolved). The review gives no reason for this clip: confirm with the reviewers that the gloved version answers it | A new clip |
 | `VID-AST-COMPARE-B-01` | S10, version B | "בטח, הנה, אתה מרגיש בסדר? צריך עוד משהו?" | A new clip |
 | `VID-HYG-COMPARE-A-01`, `VID-HYG-COMPARE-B-01` | S12, the two versions | The hygienist without a mask | New clips with a mask |
 | `VID-SERVICE-01` | S09, the conclusion | Yossi says goodbye to the representative | A new clip |
 | All clips | | Pauses in the clips | Trimmed |
 
-**Clinicians in gloves (10.12).** Four clips were replaced by versions in which the clinician wears gloves (see
-Resolved). Two clips in which a clinician appears were not part of the delivery and still show bare hands.
+**Clinicians in gloves (10.12).** Four clips were replaced on 10.12 by versions in which the clinician wears gloves,
+and `VID-AST-REQUEST-01` on 20.12 (see Resolved). One clip in which a clinician appears still shows bare hands.
 
 | Media | Where | Now | Should be |
 |---|---|---|---|
-| `VID-AST-REQUEST-01` | S10, Yossi's request before the two versions | The assistant arranges the instruments with bare hands; in versions A and B, which follow it, she wears gloves | The same clip with the assistant in gloves, same line: "סליחה, אפשר לקבל טישו?" |
 | `VID-HYG-COMPARE-B-01` | S12, version B | The hygienist wears white gloves at the start and the end, but her hand appears bare while she gestures to Yossi (about 3 to 6 s) | Gloves throughout, same dialogue |
 
 **Other open items.**
@@ -46,6 +45,14 @@ Resolved). Two clips in which a clinician appears were not part of the delivery 
 | The other recordings and clips of 2.12 (those whose captions in `captions.json` are still `script-aligned`) | | Captions are the scripts, timed to the pauses | A word-for-word check by local speech-to-text, which was not available on 2.12 |
 
 ## Resolved
+
+**20.12, the assistant's request in gloves.** The last clip of the assistant's opening scene with bare hands was
+replaced by the same take in which she wears gloves. Its sound track is the same recording as before, 0.04 s later,
+so the dialogue is unchanged and its caption moves by 0.04 s.
+
+| Media | Where | What changed | Change on screen |
+|---|---|---|---|
+| `VID-AST-REQUEST-01` | S10, Yossi's request before the two versions | The assistant wears blue gloves while she arranges the instruments; "סליחה, אפשר לקבל טישו?" as before. In the two versions that follow it her gloves are white (A) and blue (B) | None |
 
 **10.12, re-recorded narration (review of 10.12).** Twenty-six recordings arrived on 10.12, two of them new
 (`AUDIO-S03-EX-01`, `AUDIO-S09`). Each was identified by its content and checked word for word by local

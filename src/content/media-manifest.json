@@ -315,14 +315,14 @@
     "kind": "video",
     "status": "ready",
     "alt": "יוסי בכיסא הטיפולים מבקש מהסייעת טישו",
-    "source": "871922506_1796293611219594_1.mp4",
-    "verification": "Added 2026-12-03. Checked by local speech-to-text (a Hebrew Whisper model); captions are that transcription. Web copy encoded to 720p H.264 (High), keyframe every second, AAC 160 kb/s; the original upload is unchanged.",
+    "source": "1000213479.mp4",
+    "verification": "Replaced 2026-12-20 by a version in which the assistant wears gloves, as requested. Checked frame by frame (every quarter second, and the last half second in close-up): blue gloves throughout. Its sound track is the same recording as the clip it replaces (aligned waveform comparison, correlation 0.84–0.98 over the speech), 0.04 s later, so the dialogue is unchanged and its caption moves by 0.04 s. Web copy encoded to 720p H.264 (High, CRF 23), keyframe every second; the audio track (AAC, 48 kHz) is copied unchanged; the original upload is unchanged.",
     "src": "VID-AST-REQUEST-01.mp4",
     "posterId": "POSTER-VID-AST-REQUEST-01",
     "captionsId": "VID-AST-REQUEST-01",
-    "durationSec": 4.83,
+    "durationSec": 4.96,
     "approvalStatus": "DRAFT",
-    "notes": "Yossi's request, \"סליחה, אפשר לקבל טישו?\", before the two versions of the assistant's opening scene (S10). Cut from the first version B. Not yet replaced on 2026-12-10: the assistant arranges the instruments with bare hands, just before versions A and B, in which she wears gloves."
+    "notes": "Yossi's request, \"סליחה, אפשר לקבל טישו?\", before the two versions of the assistant's opening scene (S10). Since 2026-12-20 the assistant wears blue gloves while she arranges the instruments; in the two versions that follow it her gloves are white (A) and blue (B). The earlier clip, cut from the first version B, showed her hands bare."
   },
   {
     "id": "POSTER-VID-AST-REQUEST-01",
@@ -330,7 +330,7 @@
     "status": "ready",
     "src": "POSTER-VID-AST-REQUEST-01.jpg",
     "alt": "יוסי בכיסא הטיפולים מבקש מהסייעת טישו",
-    "source": "Frame at 0.6 s from 871922506_1796293611219594_1.mp4",
+    "source": "Frame at 0.6 s from 1000213479.mp4",
     "verification": "Extracted frame",
     "approvalStatus": "DRAFT"
   },
