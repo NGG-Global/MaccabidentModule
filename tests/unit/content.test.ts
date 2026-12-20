@@ -1054,3 +1054,21 @@ describe('review of 10.12', () => {
     expect(pkg.version).toBe('0.6.0');
   });
 });
+
+describe('clinicians in gloves, 20.12', () => {
+  it('takes the gloved request of the assistant as resolved, with the same line, and keeps the hygienist\'s version B open', () => {
+    const doc = fs.readFileSync(path.resolve(__dirname, '../../docs/narration-changes.md'), 'utf8');
+    const open = doc.slice(doc.indexOf('## Open'), doc.indexOf('## Resolved'));
+    const gloves = open.slice(open.indexOf('**Clinicians in gloves (10.12).**'), open.indexOf('**Other open items.**'));
+    const rows = gloves.split('\n').filter((line) => line.startsWith('| `'));
+    expect(rows.map((line) => line.split(' | ')[0])).toEqual(['| `VID-HYG-COMPARE-B-01`']);
+    const resolved = doc.slice(doc.indexOf("**20.12, the assistant's request in gloves.**"), doc.indexOf('**10.12, re-recorded narration'));
+    expect(resolved.split('\n').filter((line) => line.startsWith('| `VID-AST-REQUEST-01`'))).toHaveLength(1);
+    expect(content.media['VID-AST-REQUEST-01']).toMatchObject({ status: 'ready', source: '1000213479.mp4', durationSec: 4.96, captionsId: 'VID-AST-REQUEST-01' });
+    // The same recording, 0.04 s later: the line is unchanged and its caption follows it.
+    expect(content.captions['VID-AST-REQUEST-01']!.cues).toEqual([{ start: 2.46, end: 4.4, text: 'סליחה, אפשר לקבל טישו?' }]);
+    expect(content.screens.S10!.sequences.enter!.map((b) => (b.kind === 'video' ? b.mediaId : b.kind))).toEqual([
+      'composition', 'narration', 'VID-AST-REQUEST-01', 'VID-AST-COMPARE-A-01', 'VID-AST-COMPARE-B-01', 'narration',
+    ]);
+  });
+});
