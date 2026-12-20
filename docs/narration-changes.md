@@ -26,16 +26,9 @@ pauses in all clips. The review lists the clips without details except where not
 | `VID-AST-WELCOME-01` | SC-AST-01, the situation | "שלום יוסי, אני דנה הסייעת. בוא, תרגיש בנוח" | A new clip |
 | `VID-AST-REQUEST-01` | S10, Yossi's request | Replaced on 20.12 by the same take with the assistant in gloves, same sound (see Resolved). The review gives no reason for this clip: confirm with the reviewers that the gloved version answers it | A new clip |
 | `VID-AST-COMPARE-B-01` | S10, version B | "בטח, הנה, אתה מרגיש בסדר? צריך עוד משהו?" | A new clip |
-| `VID-HYG-COMPARE-A-01`, `VID-HYG-COMPARE-B-01` | S12, the two versions | The hygienist without a mask | New clips with a mask |
+| `VID-HYG-COMPARE-A-01`, `VID-HYG-COMPARE-B-01` | S12, the two versions | The hygienist without a mask. In version B her bare hand is kept out of frame by an edit of 20.12 (see Resolved) | New clips with a mask; in version B, gloves throughout |
 | `VID-SERVICE-01` | S09, the conclusion | Yossi says goodbye to the representative | A new clip |
 | All clips | | Pauses in the clips | Trimmed |
-
-**Clinicians in gloves (10.12).** Four clips were replaced on 10.12 by versions in which the clinician wears gloves,
-and `VID-AST-REQUEST-01` on 20.12 (see Resolved). One clip in which a clinician appears still shows bare hands.
-
-| Media | Where | Now | Should be |
-|---|---|---|---|
-| `VID-HYG-COMPARE-B-01` | S12, version B | The hygienist wears white gloves at the start and the end, but her hand appears bare while she gestures to Yossi (about 3 to 6 s) | Gloves throughout, same dialogue |
 
 **Other open items.**
 
@@ -45,6 +38,16 @@ and `VID-AST-REQUEST-01` on 20.12 (see Resolved). One clip in which a clinician 
 | The other recordings and clips of 2.12 (those whose captions in `captions.json` are still `script-aligned`) | | Captions are the scripts, timed to the pauses | A word-for-word check by local speech-to-text, which was not available on 2.12 |
 
 ## Resolved
+
+**20.12, the hygienist's hand in version B.** The last clip in which a clinician's bare hand was seen was edited,
+not replaced: while the hygienist speaks, the picture cuts to a closer shot of her and Yossi, so the hand she gestures
+with stays out of frame. Before and after the closer shot her gloves are seen as before. The sound, the length and the
+captions are unchanged. With this, no clinician is seen with bare hands except the dentist with the tablet
+(`VID-CLN-EXPLAIN-01`, kept by decision of 10.12). Confirm with the reviewers that the edit answers the request.
+
+| Media | Where | What changed | Change on screen |
+|---|---|---|---|
+| `VID-HYG-COMPARE-B-01` | S12, version B | From 2.46 to 6.29 s, a closer shot (the same picture enlarged about 1.4 times, from the 720p web copy, so slightly softer); her bare hand (about 3 to 6 s) is no longer seen, and neither is her gesture toward Yossi | None |
 
 **20.12, the assistant's request in gloves.** The last clip of the assistant's opening scene with bare hands was
 replaced by the same take in which she wears gloves. Its sound track is the same recording as before, 0.04 s later,

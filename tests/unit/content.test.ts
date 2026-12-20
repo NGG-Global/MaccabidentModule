@@ -1056,12 +1056,8 @@ describe('review of 10.12', () => {
 });
 
 describe('clinicians in gloves, 20.12', () => {
-  it('takes the gloved request of the assistant as resolved, with the same line, and keeps the hygienist\'s version B open', () => {
+  it('takes the gloved request of the assistant as resolved, with the same line', () => {
     const doc = fs.readFileSync(path.resolve(__dirname, '../../docs/narration-changes.md'), 'utf8');
-    const open = doc.slice(doc.indexOf('## Open'), doc.indexOf('## Resolved'));
-    const gloves = open.slice(open.indexOf('**Clinicians in gloves (10.12).**'), open.indexOf('**Other open items.**'));
-    const rows = gloves.split('\n').filter((line) => line.startsWith('| `'));
-    expect(rows.map((line) => line.split(' | ')[0])).toEqual(['| `VID-HYG-COMPARE-B-01`']);
     const resolved = doc.slice(doc.indexOf("**20.12, the assistant's request in gloves.**"), doc.indexOf('**10.12, re-recorded narration'));
     expect(resolved.split('\n').filter((line) => line.startsWith('| `VID-AST-REQUEST-01`'))).toHaveLength(1);
     expect(content.media['VID-AST-REQUEST-01']).toMatchObject({ status: 'ready', source: '1000213479.mp4', durationSec: 4.96, captionsId: 'VID-AST-REQUEST-01' });
@@ -1069,6 +1065,25 @@ describe('clinicians in gloves, 20.12', () => {
     expect(content.captions['VID-AST-REQUEST-01']!.cues).toEqual([{ start: 2.46, end: 4.4, text: 'סליחה, אפשר לקבל טישו?' }]);
     expect(content.screens.S10!.sequences.enter!.map((b) => (b.kind === 'video' ? b.mediaId : b.kind))).toEqual([
       'composition', 'narration', 'VID-AST-REQUEST-01', 'VID-AST-COMPARE-A-01', 'VID-AST-COMPARE-B-01', 'narration',
+    ]);
+  });
+
+  it('takes the hygienist\'s version B as resolved by an edit, with the same sound and captions, and leaves no gloves item open', () => {
+    const doc = fs.readFileSync(path.resolve(__dirname, '../../docs/narration-changes.md'), 'utf8');
+    const open = doc.slice(doc.indexOf('## Open'), doc.indexOf('## Resolved'));
+    expect(open).not.toContain('**Clinicians in gloves');
+    // The new clips with a mask stay open, and should show gloves throughout.
+    expect(open.split('\n').filter((line) => line.startsWith('| `VID-HYG-COMPARE-A-01`, `VID-HYG-COMPARE-B-01`'))).toEqual([
+      expect.stringContaining('in version B, gloves throughout'),
+    ]);
+    const resolved = doc.slice(doc.indexOf("**20.12, the hygienist's hand in version B.**"), doc.indexOf("**20.12, the assistant's request in gloves.**"));
+    expect(resolved.split('\n').filter((line) => line.startsWith('| `VID-HYG-COMPARE-B-01`'))).toHaveLength(1);
+    expect(content.media['VID-HYG-COMPARE-B-01']).toMatchObject({
+      status: 'ready', source: '999570905_1796295013238285.mp4', durationSec: 10, captionsId: 'VID-HYG-COMPARE-B-01', posterId: 'POSTER-VID-HYG-COMPARE-B-01',
+    });
+    expect(content.captions['VID-HYG-COMPARE-B-01']!.cues.map((c) => [c.start, c.end, c.text])).toEqual([
+      [0, 1.84, 'אני מבינה'],
+      [2.46, 6.14, 'נתחיל בעדינות, ואם תרגיש לא נעים, תסמן לי ונעצור'],
     ]);
   });
 });
