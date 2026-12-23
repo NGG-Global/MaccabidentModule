@@ -1066,6 +1066,27 @@ describe('review of 10.12', () => {
   });
 });
 
+describe('the dentist with the tablet in gloves, 23.12', () => {
+  it('takes the gloved VID-CLN-EXPLAIN-01 as resolved, with the same line, and leaves no clinician without gloves', () => {
+    const doc = fs.readFileSync(path.resolve(__dirname, '../../docs/narration-changes.md'), 'utf8');
+    const open = doc.slice(doc.indexOf('## Open'), doc.indexOf('## Resolved'));
+    expect(open.split('\n').filter((line) => line.startsWith('| `VID-CLN-EXPLAIN-01`'))).toHaveLength(0);
+    const resolved = doc.slice(doc.indexOf('**23.12, the dentist with the tablet in gloves.**'), doc.indexOf("**20.12, the hygienist's hand in version B.**"));
+    expect(resolved).toContain('no clinician is seen with bare hands');
+    expect(resolved.split('\n').filter((line) => line.startsWith('| `VID-CLN-EXPLAIN-01`'))).toHaveLength(1);
+    expect(content.media['VID-CLN-EXPLAIN-01']).toMatchObject({ status: 'ready', source: '1000214149.mp4', durationSec: 10.005, captionsId: 'VID-CLN-EXPLAIN-01', posterId: 'POSTER-VID-CLN-EXPLAIN-01' });
+    expect(content.media['POSTER-VID-CLN-EXPLAIN-01']).toMatchObject({ status: 'ready', source: 'Frame at 0.6 s from 1000214149.mp4' });
+    // The same recording, 0.04 s later: the words and the start are unchanged, the end follows the speech.
+    expect(content.captions['VID-CLN-EXPLAIN-01']!.cues).toEqual([{ start: 0, end: 5.64, text: 'אני אסביר לך מה נעשה היום ונעצור אם יהיו לך שאלות' }]);
+    // No record of a clip in use still describes a clinician without gloves.
+    for (const id of ['VID-CLN-EXPLAIN-01', 'VID-DEN-COMPARE-A-01']) expect(content.media[id]!.notes ?? '', id).not.toMatch(/tablet without gloves/);
+    // Version B of the dentist and its card are where they were.
+    expect(content.screens.S11!.sequences.enter!.map((b) => (b.kind === 'video' ? b.mediaId : b.kind === 'composition' ? b.visual.id : b.kind))).toEqual([
+      'chapter', 'narration', 'VID-CLN-QUESTION-01', 'versionCard', 'VID-DEN-COMPARE-A-01', 'versionCard', 'VID-CLN-EXPLAIN-01', 'narration',
+    ]);
+  });
+});
+
 describe('clinicians in gloves, 20.12', () => {
   it('takes the gloved request of the assistant as resolved, with the same line', () => {
     const doc = fs.readFileSync(path.resolve(__dirname, '../../docs/narration-changes.md'), 'utf8');
@@ -1186,15 +1207,16 @@ describe('review of 23.12', () => {
     expect(problemsOf(() => buildContent(raw)).join('\n')).toContain('screen S05: version "b" (VID-A-01) needs a versionCard titled "b" right before its video in the enter sequence');
   });
 
-  it('lists the three open items of 23.12 under Open, and records the archived recordings and the two clips in the media audit', () => {
+  it('lists the two open items of 23.12 under Open, and records the archived recordings and the two clips in the media audit', () => {
     const doc = fs.readFileSync(path.resolve(__dirname, '../../docs/narration-changes.md'), 'utf8');
     const open = doc.slice(doc.indexOf('## Open'), doc.indexOf('## Resolved'));
     const block = open.slice(open.indexOf('**Review of 23.12.**'), open.indexOf('**Other open items.**'));
     const rows = block.split('\n').filter((line) => line.startsWith('| ') && !line.startsWith('| Media') && !line.startsWith('|---'));
-    expect(rows).toHaveLength(3);
-    expect(rows[0]).toMatch(/^\| `VID-CLN-EXPLAIN-01` \|.*gloves.*Awaiting the client's decision; no new clip is required for now \|$/);
-    expect(rows[1]).toMatch(/^\| `VID-CLN-QUESTION-01` \|.*room and the apron.*Softened since 23\.12 by the cards/);
-    expect(rows[2]).toMatch(/^\| Recordings that say "הסבר" \|.*To be checked by listening/);
+    // The gloves asked for in VID-CLN-EXPLAIN-01 came the same day (see 'the dentist with the tablet in gloves, 23.12').
+    expect(block).toContain('a gloved version arrived the same day and replaced it (see Resolved)');
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toMatch(/^\| `VID-CLN-QUESTION-01` \|.*room and the apron.*Softened since 23\.12 by the cards/);
+    expect(rows[1]).toMatch(/^\| Recordings that say "הסבר" \|.*To be checked by listening/);
     // Every recording in use whose captions say "הסבר" is named there, and only those.
     const inUse = new Set(Object.values(content.screens).flatMap((sc) => Object.values(sc.sequences).flat().map((b) => (b.kind === 'narration' ? b.audioId : ''))));
     for (const sc of Object.values(content.scenarios)) for (const id of JSON.stringify(sc).match(/AUDIO-[A-Z0-9-]+/g) ?? []) inUse.add(id);
@@ -1202,11 +1224,11 @@ describe('review of 23.12', () => {
       .filter(([id, c]) => inUse.has(id) && c.cues.some((cue) => cue.text.includes('הסבר')))
       .map(([id]) => id)
       .sort();
-    expect([...rows[2]!.matchAll(/`(AUDIO-[A-Z0-9-]+)`/g)].map((m) => m[1]).sort()).toEqual(saying);
+    expect([...rows[1]!.matchAll(/`(AUDIO-[A-Z0-9-]+)`/g)].map((m) => m[1]).sort()).toEqual(saying);
 
     const audit = fs.readFileSync(path.resolve(__dirname, '../../docs/media-audit.md'), 'utf8');
     for (const id of ['AUDIO-S03-EX-01', 'AUDIO-S03-FB-01']) expect(audit.split('\n').find((l) => l.startsWith(`| \`${id}\` |`)), id).toMatch(/\| archived \|.*Archived on 2026-12-23/);
-    expect(audit.split('\n').find((l) => l.startsWith('| `VID-CLN-EXPLAIN-01` |'))).toContain("awaiting the client's decision");
+    expect(audit.split('\n').find((l) => l.startsWith('| `VID-CLN-EXPLAIN-01` |'))).toContain('1000214149.mp4 (gloved version, 2026-12-23)');
     expect(audit.split('\n').find((l) => l.startsWith('| `VID-CLN-QUESTION-01` |'))).toContain('softened by the version cards');
     expect(audit).toContain('24. **Review of 23.12 (2026-12-23).** No audio or video file was created, edited or replaced');
   });
