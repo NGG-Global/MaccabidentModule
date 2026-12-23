@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { expect, test, type FrameLocator, type Page } from '@playwright/test';
-import { correctOf, DONE_OPENING, DONE_S03, matchAllPrinciples } from './helpers';
+import { correctOf, DONE_OPENING, DONE_S03, LEGACY_PRINCIPLE_ANSWERS } from './helpers';
 
 /**
  * The SCORM package (dist-scorm, built by build:scorm:demo and served by its own web server, see
@@ -116,9 +116,8 @@ test('a whole course inside the LMS: progress, a failed attempt left incomplete,
   await footerButton(course, 'להסבר').click();
   await footerButton(course, 'המשך').click();
 
-  // S03, the principles.
-  await footerButton(course, 'לתרגול').click();
-  await matchAllPrinciples(course);
+  // S03, the principles: to watch, nothing to complete since the review of 23.12.
+  await expect(footerButton(course, 'לתרגול')).toHaveCount(0);
   await footerButton(course, 'המשך').click();
 
   // S04, the journey.
@@ -215,6 +214,28 @@ test('resumes from cmi.suspend_data, not from localStorage', async ({ page }) =>
   expect(lms.log.filter((l) => l.startsWith('cmi.suspend_data='))).toHaveLength(0); // nothing changed yet
 });
 
+test('resumes progress that 0.6.0 saved in cmi.suspend_data, answers of the old S03 exercise included (review of 23.12)', async ({ page }) => {
+  const answers = { ...OPENING, ...LEGACY_PRINCIPLE_ANSWERS };
+  // Past S03 through the chapter list, so it was never left with "next" and is not listed as completed.
+  const state = { role: 'assistant', currentScreenId: 'S04', completed: ['S00', 'S01', 'S10'], answers, visited: [], attempts: [], startedAt: '2026-12-20T08:00:00.000Z', completedAt: null };
+  const course = await launch(page, {
+    'cmi.entry': 'resume',
+    'cmi.completion_status': 'incomplete',
+    'cmi.location': 'S04',
+    'cmi.suspend_data': JSON.stringify({ v: '0.6.0', state }),
+  });
+  await expect(course.locator('#main h1')).toHaveText('מסע המטופל');
+  await expect(course.getByTestId('resume-notice')).toBeVisible();
+  await footerButton(course, 'לנקודות המגע').click();
+  await course.getByTestId('stage-prep').click();
+  // Saved again as this version, with the old answers kept; nothing was reset.
+  await expect.poll(async () => JSON.parse((await lmsLog(page)).values['cmi.suspend_data'] ?? '{}').v).toBe(VERSION);
+  const saved = JSON.parse((await lmsLog(page)).values['cmi.suspend_data']!) as { state: { answers: Record<string, string[]>; completed: string[]; visited: string[] } };
+  expect(saved.state.answers).toMatchObject(answers);
+  expect(saved.state.completed).toEqual(expect.arrayContaining(['S00', 'S01', 'S10', 'S03']));
+  expect(saved.state.visited).toContain('S04:prep');
+});
+
 test('the exit button and leaving the page suspend the session and terminate it', async ({ page }) => {
   let course = await launch(page, { 'cmi.suspend_data': suspendData({ currentScreenId: 'S03', completed: ['S00', 'S01', 'S10'], answers: OPENING }) });
   await course.getByTestId('lms-exit').click();
@@ -264,7 +285,7 @@ const STEPS: Array<[string, Record<string, unknown>, ((c: Scope) => Promise<void
   ['S01', { currentScreenId: 'S01', completed: ['S00'], role: null }],
   ['S10', { currentScreenId: 'S10', completed: ['S00', 'S01'] }],
   ['S10 question', { currentScreenId: 'S10', completed: ['S00', 'S01'], answers: { 'Q-S10-01': ['B'] } }],
-  ['S03 exercise', { currentScreenId: 'S03', completed: ['S00', 'S01', 'S10'], answers: PRINCIPLES }],
+  ['S03', { currentScreenId: 'S03', completed: ['S00', 'S01', 'S10'], answers: PRINCIPLES }],
   [
     'S04 station 5',
     { currentScreenId: 'S04', completed: ['S00', 'S01', 'S10', 'S03'], answers: PRINCIPLES, visited: ['S04:prep'] },

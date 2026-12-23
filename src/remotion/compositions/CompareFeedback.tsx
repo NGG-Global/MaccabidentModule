@@ -43,7 +43,8 @@ export function CompareFeedback(props: CompareFeedbackPropsT & CommonProps) {
         </AbsoluteFill>
       ) : (
         <AbsoluteFill style={{ flexDirection: portrait ? 'column' : 'row', justifyContent: 'center', alignItems: portrait ? 'stretch' : 'center', paddingInline: (portrait ? 80 : 150) * u, gap: 90 * u }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 30 * u, flex: 1 }}>
+          {/* Side by side when wide, each half of the frame; when tall the two blocks size to their text and are centred together. */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 30 * u, flex: portrait ? 'none' : 1 }}>
             {props.practices.map((p, i) => (
               <div key={p.at} style={{ display: 'flex', alignItems: 'center', gap: 28 * u, opacity: c.enter(p.at) }}>
                 <span style={{ fontFamily: font.display, fontSize: 46 * u, color: color.violet, width: 70 * u }}>{String(i + 1).padStart(2, '0')}</span>
@@ -53,9 +54,9 @@ export function CompareFeedback(props: CompareFeedbackPropsT & CommonProps) {
               </div>
             ))}
           </div>
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 30 * u, borderInlineStart: portrait ? 'none' : `${3 * u}px solid ${color.paperDeep}`, paddingInlineStart: portrait ? 0 : 80 * u }}>
+          {/* The result and what follows from it, with no rule between them (review of 23.12): the space alone separates them. */}
+          <div style={{ flex: portrait ? 'none' : 1, display: 'flex', flexDirection: 'column', gap: 44 * u, borderInlineStart: portrait ? 'none' : `${3 * u}px solid ${color.paperDeep}`, paddingInlineStart: portrait ? 0 : 80 * u }}>
             <Words text={props.result.text} at={props.result.at} clock={c} style={{ fontFamily: font.display, fontSize: 72 * u, fontWeight: 700, color: color.ink, lineHeight: 1.15 }} />
-            <div style={{ height: 6 * u, width: `${c.progress(props.result.at + 0.4, props.result.at + 1.4) * 40}%`, background: color.violet, borderRadius: 6 * u }} />
             <Words text={props.closing.text} at={props.closing.at} clock={c} style={{ fontSize: 40 * u, color: color.inkSoft, lineHeight: 1.35 }} />
           </div>
         </AbsoluteFill>

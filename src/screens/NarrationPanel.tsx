@@ -1,16 +1,17 @@
 import { ui } from '../content';
 import { Icon } from '../components/Icon';
 import { useLiveCaption } from '../stage/CaptionLine';
-import { useMediaPrefs } from '../stage/prefs';
 import { useStage } from '../stage/StageProvider';
 
 /**
  * For narration without a picture: a quiet panel that shows the spoken line
- * as it is said (when captions are on), with a play button before the first play.
+ * as it is said, with a play button before the first play. The line is the
+ * panel's content, not a caption over a picture, so it shows whether captions
+ * are on or off (review of 23.12): with them off by default the panel would
+ * otherwise stay empty.
  */
 export function NarrationPanel({ className = '' }: { className?: string }) {
   const stage = useStage();
-  const { captions } = useMediaPrefs();
   const text = useLiveCaption();
   const { status, missing } = stage.state;
   const playing = status === 'playing';
@@ -37,8 +38,8 @@ export function NarrationPanel({ className = '' }: { className?: string }) {
         )}
       </div>
       {/* Room for two lines. On phones the line is set at 16px, so the longest caption of S01 stays within them and the role cards below do not move. */}
-      <p className="mt-2 min-h-[2.75rem] font-display text-base leading-snug sm:mt-3 sm:min-h-[4.5rem] sm:text-2xl" data-testid="narration-line" aria-hidden={!captions}>
-        {captions ? text : ''}
+      <p className="mt-2 min-h-[2.75rem] font-display text-base leading-snug sm:mt-3 sm:min-h-[4.5rem] sm:text-2xl" data-testid="narration-line">
+        {text}
       </p>
       {missing.length > 0 && (
         <p className="mt-2 flex items-start gap-2 text-sm text-white/85" data-testid="missing-narration">

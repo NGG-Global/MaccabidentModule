@@ -61,6 +61,7 @@ const SourcePagesSchema = z.array(z.number().int().positive());
 export const COMPOSITION_IDS = [
   'opening',
   'chapter',
+  'versionCard',
   'meetYossi',
   'compareFeedback',
   'valuesIntro',

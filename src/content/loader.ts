@@ -153,6 +153,15 @@ export function buildContent(raw: RawContent): Content {
       const question = questions[interaction.questionId];
       if (!question) problems.push(`${where}: unknown question ${interaction.questionId}`);
       needsSequence(question?.feedbackSequence, `question ${interaction.questionId} feedbackSequence`);
+      // Each version opens with its own card, so that one clip does not cut hard into the next (review of 23.12).
+      const enter = screen.sequences.enter ?? [];
+      for (const v of interaction.versions) {
+        const carded = enter.some((b, i) => {
+          const card = enter[i - 1];
+          return b.kind === 'video' && b.mediaId === v.mediaId && card?.kind === 'composition' && card.visual?.id === 'versionCard' && card.visual.props.title === v.label;
+        });
+        if (!carded) problems.push(`${where}: version "${v.label}" (${v.mediaId}) needs a versionCard titled "${v.label}" right before its video in the enter sequence`);
+      }
     }
     if (interaction?.type === 'values') {
       const enter = screen.sequences.enter ?? [];

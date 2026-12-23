@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { collectEvents, DONE_S04, expectFitsWindow, expectNoBrokenLayout, finishBeat, finishSequence, footerForward, forward, heading, matchAllPrinciples, next, seedProgress, stageStatus, waitForStage } from './helpers';
+import { collectEvents, DONE_S04, expectFitsWindow, expectNoBrokenLayout, finishBeat, finishSequence, footerForward, forward, heading, next, seedProgress, stageStatus, waitForStage } from './helpers';
 
 /**
  * S06–S09 in a real browser, for each role, on desktop and at 360px: the role's
@@ -238,9 +238,7 @@ test('the whole course in one run, S00 to S09: eight chapters, no S05 or S07, as
   await forward(page, 'להסבר').click();
   await next(page).click();
 
-  await seen('שלושת עקרונות השירות');
-  await forward(page, 'לתרגול').click();
-  await matchAllPrinciples(page);
+  await seen('שלושת עקרונות השירות'); // to watch; nothing to complete since the review of 23.12
   await next(page).click();
 
   await seen('מסע המטופל');

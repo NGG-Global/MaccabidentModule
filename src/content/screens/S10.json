@@ -64,9 +64,31 @@
         "label": "יוסי מבקש"
       },
       {
+        "kind": "composition",
+        "durationSec": 1.5,
+        "visual": {
+          "id": "versionCard",
+          "props": {
+            "title": "גרסה א"
+          }
+        },
+        "label": "פתיחת גרסה א"
+      },
+      {
         "kind": "video",
         "mediaId": "VID-AST-COMPARE-A-01",
         "label": "גרסה א"
+      },
+      {
+        "kind": "composition",
+        "durationSec": 1.5,
+        "visual": {
+          "id": "versionCard",
+          "props": {
+            "title": "גרסה ב"
+          }
+        },
+        "label": "פתיחת גרסה ב"
       },
       {
         "kind": "video",

@@ -102,7 +102,15 @@ export const branchingRaw = (): RawContent => ({
     'S05.json': screen('S05', {
       interactionType: 'compare',
       completion: 'interaction',
-      sequences: { enter: [{ kind: 'video', mediaId: 'VID-A-01' }], feedback: [{ kind: 'narration', audioId: 'AUDIO-S00-01' }] },
+      sequences: {
+        enter: [
+          { kind: 'composition', durationSec: 1.5, visual: { id: 'versionCard', props: { title: 'a' } } },
+          { kind: 'video', mediaId: 'VID-A-01' },
+          { kind: 'composition', durationSec: 1.5, visual: { id: 'versionCard', props: { title: 'b' } } },
+          { kind: 'video', mediaId: 'VID-A-01' },
+        ],
+        feedback: [{ kind: 'narration', audioId: 'AUDIO-S00-01' }],
+      },
       interaction: { type: 'compare', versions: [{ label: 'a', mediaId: 'VID-A-01' }, { label: 'b', mediaId: 'VID-A-01' }], questionId: 'Q-S05-01' },
     }),
     'S06.json': screen('S06', {

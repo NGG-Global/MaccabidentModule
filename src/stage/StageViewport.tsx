@@ -9,6 +9,7 @@ import { FPS } from '../remotion/theme';
 import { Icon } from '../components/Icon';
 import { StageStatusBar } from './CaptionLine';
 import { StageControls } from './StageControls';
+import { useMediaPrefs } from './prefs';
 import { useStage } from './StageProvider';
 import { StageVideo } from './StageVideo';
 import { visualBeatIndex } from './sequencer';
@@ -91,6 +92,7 @@ const BAR = '3rem';
 export function StageViewport({ fallback, externalVideos = [], className = '', label, controls = true, overlay }: Props) {
   const stage = useStage();
   const orientation = useFrameOrientation();
+  const { captions } = useMediaPrefs();
   const { state } = stage;
   const isExternal = useCallback((id: string) => externalVideos.includes(id), [externalVideos]);
   const vIndex = state.status === 'empty' ? -1 : visualBeatIndex(state, isExternal);
@@ -101,44 +103,46 @@ export function StageViewport({ fallback, externalVideos = [], className = '', l
   // Space taken by everything except the frame: caption strip, gap and controls (two rows on phones).
   const chrome = controls ? 'max-sm:[--chrome:8.5rem] sm:[--chrome:6.75rem]' : '[--chrome:3.5rem]';
   const fit = `min(100cqw, calc((100cqh - var(--chrome)) * ${ratio}))`;
+  // The strip under the picture keeps its height either way; with captions off it leaves the dark frame (see StageStatusBar).
+  const strip = (
+    <div style={{ height: BAR }}>
+      <StageStatusBar tone={captions ? 'dark' : 'light'} />
+    </div>
+  );
 
   return (
     <div className={`flex h-full min-h-56 w-full flex-col items-center gap-2 [container-type:size] ${chrome} ${className}`}>
-      <section
-        aria-label={label}
-        data-testid="stage"
-        className="relative overflow-hidden rounded-xl bg-ink shadow-[0_30px_80px_-40px_rgba(11,31,58,0.55)]"
-        style={{ width: fit }}
-      >
-        <div className="relative w-full" style={{ aspectRatio: String(ratio) }}>
-          {vBeat?.kind === 'video' ? (
-            <StageVideo key={vBeat.mediaId} mediaId={vBeat.mediaId} label={vBeat.label} allowSoloPlay={false} />
-          ) : vBeat?.visual ? (
-            // The Player's scaling container must be laid out LTR; each composition sets RTL on its own root.
-            <div dir="ltr" data-testid="composition" data-composition={vBeat.visual.id}>
-              <ComposedPlayer key={playerKey} visual={vBeat.visual} beat={vBeat} playerKey={playerKey} extraProps={state.visualProps} held={held} />
-            </div>
-          ) : (
-            (fallback ?? <div className="grid h-full place-items-center bg-paper-deep text-sm text-ink/50">{ui.stage.stageEmpty}</div>)
-          )}
-          {vBeat && vBeat.kind !== 'video' && vBeat.visual && state.status !== 'ready' && overlay?.(vBeat.visual)}
-          {state.status === 'ready' && (
-            <button
-              type="button"
-              onClick={stage.play}
-              className="absolute inset-0 grid place-items-center bg-ink/35 text-white transition hover:bg-ink/45"
-              data-testid="stage-play"
-            >
-              <span className="flex items-center gap-3 rounded-full bg-paper px-6 py-3 text-lg font-semibold text-navy shadow-xl">
-                <Icon name="play" className="size-5" />
-                {ui.stage.play}
-              </span>
-            </button>
-          )}
+      <section aria-label={label} data-testid="stage" className="relative" style={{ width: fit }}>
+        <div className="relative overflow-hidden rounded-xl bg-ink shadow-[0_30px_80px_-40px_rgba(11,31,58,0.55)]">
+          <div className="relative w-full" style={{ aspectRatio: String(ratio) }}>
+            {vBeat?.kind === 'video' ? (
+              <StageVideo key={vBeat.mediaId} mediaId={vBeat.mediaId} label={vBeat.label} allowSoloPlay={false} />
+            ) : vBeat?.visual ? (
+              // The Player's scaling container must be laid out LTR; each composition sets RTL on its own root.
+              <div dir="ltr" data-testid="composition" data-composition={vBeat.visual.id}>
+                <ComposedPlayer key={playerKey} visual={vBeat.visual} beat={vBeat} playerKey={playerKey} extraProps={state.visualProps} held={held} />
+              </div>
+            ) : (
+              (fallback ?? <div className="grid h-full place-items-center bg-paper-deep text-sm text-ink/50">{ui.stage.stageEmpty}</div>)
+            )}
+            {vBeat && vBeat.kind !== 'video' && vBeat.visual && state.status !== 'ready' && overlay?.(vBeat.visual)}
+            {state.status === 'ready' && (
+              <button
+                type="button"
+                onClick={stage.play}
+                className="absolute inset-0 grid place-items-center bg-ink/35 text-white transition hover:bg-ink/45"
+                data-testid="stage-play"
+              >
+                <span className="flex items-center gap-3 rounded-full bg-paper px-6 py-3 text-lg font-semibold text-navy shadow-xl">
+                  <Icon name="play" className="size-5" />
+                  {ui.stage.play}
+                </span>
+              </button>
+            )}
+          </div>
+          {captions && strip}
         </div>
-        <div style={{ height: BAR }}>
-          <StageStatusBar />
-        </div>
+        {!captions && strip}
       </section>
       {controls && (
         // As wide as the frame, but never so narrow that the controls wrap.

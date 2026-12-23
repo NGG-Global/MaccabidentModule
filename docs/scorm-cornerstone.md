@@ -18,7 +18,8 @@ npm run build:scorm:demo   # DRAFT content shown    → release/maccabident-good
 ```
 
 `<version>` is `courseVersion` in `src/content/course.json`. Raise it for every package that goes to Cornerstone.
-A learner whose saved progress comes from another version starts again, rather than resuming on screens that changed.
+A learner whose saved progress comes from another version starts again, rather than resuming on screens that changed,
+unless `resumesFrom` in `course.json` lists that version as still fitting the screens (0.7.0 lists 0.6.0).
 
 **Approved content only.** `build:scorm` hides every screen whose `approvalStatus` is not `APPROVED`, exactly as
 `npm run build` does. Today every screen is DRAFT, so a regular package shows only "pending approval" placeholders;
@@ -86,7 +87,8 @@ kilobytes. If it ever exceeds 64,000 characters it is compressed (deflate, then 
 that is too long, the oldest assessment attempts are left out (the latest is always kept) and a warning is logged.
 
 **Resuming.** Inside an LMS the course resumes from `cmi.suspend_data` only; `localStorage` is not read or
-written. Data from another `courseVersion`, or that cannot be read, starts the course again.
+written. Data from another `courseVersion`, or that cannot be read, starts the course again; data from a version listed
+in `resumesFrom` (`course.json`) resumes, and is saved again as the current version.
 
 **`cmi.session_time`** is an ISO 8601 duration from `Initialize` to the end of the session, for example
 `PT0H12M34.25S`.

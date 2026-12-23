@@ -30,6 +30,14 @@ pauses in all clips. The review lists the clips without details except where not
 | `VID-SERVICE-01` | S09, the conclusion | Yossi says goodbye to the representative | A new clip |
 | All clips | | Pauses in the clips | Trimmed |
 
+**Review of 23.12.** No recording or clip was created, edited or replaced in this review. Three items are open.
+
+| Media | Where | Now | Should be |
+|---|---|---|---|
+| `VID-CLN-EXPLAIN-01` | S11, version B | The dentist explains the treatment with a tablet, without gloves (kept by decision of 10.12) | The client asked for gloves on 23.12. Awaiting the client's decision; no new clip is required for now |
+| `VID-CLN-QUESTION-01` | S11, Yossi's question, before the two versions | The room and the apron differ from those in versions A and B: a visual discontinuity | Softened since 23.12 by the cards "גרסה א" and "גרסה ב" that open each version. A new clip only if the reviewers still ask for one |
+| Recordings that say "הסבר" | `AUDIO-S00-01` ("בהסבר"), `AUDIO-S03-03`, `AUDIO-S03-04` ("הסברים"), `AUDIO-S04-03` ("הסברים"), `AUDIO-S06-CLN2-FB-B`, `AUDIO-S06-CLN2-FB-C` ("בהסברים"), `AUDIO-S08` ("ההסברים"), `AUDIO-S09` | The pronunciation of "הסבר" was questioned | To be checked by listening. The list comes from the captions (the transcription), not from listening |
+
 **Other open items.**
 
 | Media | Where | Now | Should be |

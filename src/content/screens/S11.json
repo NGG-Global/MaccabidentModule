@@ -64,9 +64,31 @@
         "label": "יוסי שואל"
       },
       {
+        "kind": "composition",
+        "durationSec": 1.5,
+        "visual": {
+          "id": "versionCard",
+          "props": {
+            "title": "גרסה א"
+          }
+        },
+        "label": "פתיחת גרסה א"
+      },
+      {
         "kind": "video",
         "mediaId": "VID-DEN-COMPARE-A-01",
         "label": "גרסה א"
+      },
+      {
+        "kind": "composition",
+        "durationSec": 1.5,
+        "visual": {
+          "id": "versionCard",
+          "props": {
+            "title": "גרסה ב"
+          }
+        },
+        "label": "פתיחת גרסה ב"
       },
       {
         "kind": "video",
