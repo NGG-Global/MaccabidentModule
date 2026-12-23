@@ -21,7 +21,7 @@ const registry: Partial<Record<InteractionType, ComponentType<ScreenProps>>> = {
   intro: IntroScreen,
   roleSelect: RoleSelectScreen,
   compare: CompareScreen,
-  valuesMatch: ValuesScreen,
+  values: ValuesScreen,
   journey: JourneyScreen,
   scenario: ScenarioScreen,
   measurement: MeasurementScreen,
@@ -30,7 +30,7 @@ const registry: Partial<Record<InteractionType, ComponentType<ScreenProps>>> = {
 };
 
 /** Screens that lay out their own heading and media. Older screen types get a generic frame. */
-const selfContained: InteractionType[] = ['intro', 'roleSelect', 'compare', 'valuesMatch', 'journey', 'scenario', 'measurement', 'assessment', 'summary'];
+const selfContained: InteractionType[] = ['intro', 'roleSelect', 'compare', 'values', 'journey', 'scenario', 'measurement', 'assessment', 'summary'];
 
 export function ScreenRenderer(props: ScreenProps) {
   const { screen } = props;

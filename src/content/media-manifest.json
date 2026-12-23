@@ -779,25 +779,27 @@
   {
     "id": "AUDIO-S03-EX-01",
     "kind": "audio",
-    "status": "ready",
+    "status": "archived",
     "src": "AUDIO-S03-EX-01.mp3",
     "alt": "קריינות S03: פתיחת התרגול",
     "source": "ElevenLabs_2026-12-10T13_42_47________gen_s0_sim75_v4.mp3 (delivered 2026-12-10)",
     "verification": "Re-recorded 2026-12-10 (review of 10.12). Identified by its content and checked word for word by local speech-to-text (a Hebrew Whisper model, run in the session; no file left it). Captions are that transcription split at the pauses, and the timed on-screen lines follow its word timings.",
     "captionsId": "AUDIO-S03-EX-01",
     "durationSec": 19.644,
+    "notes": "Archived 2026-12-23 with the S03 exercise, removed in the review of 23.12: the introduction to the S03 exercise is no longer played. The file is in archive/media/ and its captions are kept unchanged in captions.json.",
     "approvalStatus": "DRAFT"
   },
   {
     "id": "AUDIO-S03-FB-01",
     "kind": "audio",
-    "status": "ready",
+    "status": "archived",
     "src": "AUDIO-S03-FB-01.mp3",
     "alt": "קריינות משוב לתרגיל העקרונות",
     "source": "ElevenLabs_2026-12-10T13_43_22________gen_s0_sim75_v4.mp3 (delivered 2026-12-10)",
     "verification": "Re-recorded 2026-12-10 (review of 10.12). Identified by its content and checked word for word by local speech-to-text (a Hebrew Whisper model, run in the session; no file left it). Captions are that transcription split at the pauses, and the timed on-screen lines follow its word timings.",
     "captionsId": "AUDIO-S03-FB-01",
     "durationSec": 7.549,
+    "notes": "Archived 2026-12-23 with the S03 exercise, removed in the review of 23.12: the summary of the S03 exercise is no longer played. The file is in archive/media/ and its captions are kept unchanged in captions.json.",
     "approvalStatus": "DRAFT"
   },
   {

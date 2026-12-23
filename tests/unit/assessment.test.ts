@@ -137,15 +137,6 @@ describe('option order', () => {
     expect(ids.map((id) => content.questions[id]!.options.findIndex((o) => o.correct)).every((i) => i === 0)).toBe(false);
   });
 
-  it('shuffles the actions of the principles exercise with a stable key', () => {
-    const s03 = content.screens.S03!.interaction!;
-    if (s03.type !== 'valuesMatch') throw new Error('S03 must be the principles exercise');
-    const shown = optionOrder(s03.items, 'S03:valuesMatch'); // the key ValuesScreen uses
-    expect(shown.map((i) => i.id).sort()).toEqual(s03.items.map((i) => i.id).sort());
-    expect(shown.map((i) => i.id)).not.toEqual(s03.items.map((i) => i.id));
-    expect(optionOrder(s03.items, 'S03:valuesMatch')).toEqual(shown);
-  });
-
   it('keeps every item when shuffling', () => {
     expect(shuffle([1, 2, 3, 4, 5], 42).sort()).toEqual([1, 2, 3, 4, 5]);
   });

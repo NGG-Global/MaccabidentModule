@@ -42,7 +42,7 @@ export const InteractionTypeSchema = z.enum([
   'intro',
   'roleSelect',
   'compare',
-  'valuesMatch',
+  'values',
   'journey',
   'scenario',
   'measurement',
@@ -179,18 +179,13 @@ export type JourneyStage = z.infer<typeof JourneyStageSchema>;
 export const InteractionSchema = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('compare'), versions: z.array(z.strictObject({ label: z.string(), mediaId: MediaIdSchema })).length(2), questionId: QuestionIdSchema }),
   z.strictObject({
-    type: z.literal('valuesMatch'),
-    chapters: z.array(z.strictObject({ valueId: z.string(), beatIndex: z.number().int().nonnegative() })),
-    prompt: z.string().min(1),
-    /** A line shown under the prompt, at the start of the exercise (review of 10.12). */
-    instruction: z.string().min(1).optional(),
-    /** Sequence played when the learner reaches the exercise, before any action is matched. */
-    introSequence: z.string().optional(),
-    /** Sequence played once every item is matched correctly. */
-    feedbackSequence: z.string().optional(),
-    items: z
-      .array(z.strictObject({ id: z.string().regex(/^[a-z-]+$/), text: z.string().min(1), valueId: z.string(), feedback: z.string().min(1) }))
-      .min(1),
+    /**
+     * The three principles, watched (S03). An index beside the frame jumps to the beat of each one.
+     * There is nothing to answer: the screen is a view screen. Its exercise, matching actions to
+     * principles, was removed in the review of 23.12 (archive/content/screens/S03-exercise.json).
+     */
+    type: z.literal('values'),
+    chapters: z.array(z.strictObject({ valueId: z.string(), beatIndex: z.number().int().nonnegative() })).min(1),
   }),
   z.strictObject({
     type: z.literal('measurement'),
@@ -366,6 +361,12 @@ const TransitionSchema = z.union([
 export const CourseConfigSchema = z.strictObject({
   courseId: z.literal('good-hands'),
   courseVersion: z.string().regex(/^\d+\.\d+\.\d+$/),
+  /**
+   * Earlier content versions whose saved progress still applies. Progress saved by one of them is restored, and
+   * checked by Flow.restore, instead of being discarded; progress from any other version is discarded. List a
+   * version here only once its saved state has been checked against the new screens.
+   */
+  resumesFrom: z.array(z.string().regex(/^\d+\.\d+\.\d+$/)).default([]),
   title: z.string().min(1),
   assessment: z.strictObject({
     passThreshold: z.number().min(0).max(100),

@@ -106,18 +106,10 @@ export const branchingRaw = (): RawContent => ({
       interaction: { type: 'compare', versions: [{ label: 'a', mediaId: 'VID-A-01' }, { label: 'b', mediaId: 'VID-A-01' }], questionId: 'Q-S05-01' },
     }),
     'S06.json': screen('S06', {
-      interactionType: 'valuesMatch',
-      completion: 'interaction',
+      interactionType: 'values',
+      completion: 'view',
       sequences: { enter: [{ kind: 'composition', durationSec: 2, visual: { id: 'chapter', props: { title: 't' } } }] },
-      interaction: {
-        type: 'valuesMatch',
-        chapters: [{ valueId: 'v1', beatIndex: 0 }],
-        prompt: 'p',
-        items: [
-          { id: 'item-a', text: 'a', valueId: 'v1', feedback: 'f' },
-          { id: 'item-b', text: 'b', valueId: 'v2', feedback: 'f' },
-        ],
-      },
+      interaction: { type: 'values', chapters: [{ valueId: 'v1', beatIndex: 0 }] },
     }),
     'S07.json': screen('S07', {
       interactionType: 'journey',

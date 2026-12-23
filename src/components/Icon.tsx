@@ -47,6 +47,12 @@ const paths = {
   /** Points right: "back" in a right-to-left interface. */
   backward: <path d="M9.5 6l6 6-6 6" />,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
+    </>
+  ),
   close: <path d="M6 6l12 12M18 6L6 18" />,
   restart: (
     <>
