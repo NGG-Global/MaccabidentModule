@@ -26,6 +26,9 @@ export const OpeningProps = z.strictObject({
 /** Chapters are not numbered (review of 7.12): the card shows a title and an optional subtitle only. */
 export const ChapterProps = z.strictObject({ title: z.string().min(1), subtitle: z.string().optional() });
 
+/** The card before each version of a comparison (review of 23.12): the version's label, as in the compare interaction. */
+export const VersionCardProps = z.strictObject({ title: z.string().min(1) });
+
 export const MeetYossiProps = z.strictObject({ photoId: MediaIdSchema, name: z.string().min(1), lines: z.array(T).min(1) });
 
 export const CompareFeedbackProps = z.strictObject({
@@ -100,6 +103,7 @@ export const ClosingProps = z.strictObject({
 export const compositionPropSchemas = {
   opening: OpeningProps,
   chapter: ChapterProps,
+  versionCard: VersionCardProps,
   meetYossi: MeetYossiProps,
   compareFeedback: CompareFeedbackProps,
   valuesIntro: ValuesIntroProps,
@@ -116,6 +120,7 @@ export const compositionPropSchemas = {
 
 export type OpeningPropsT = z.infer<typeof OpeningProps>;
 export type ChapterPropsT = z.infer<typeof ChapterProps>;
+export type VersionCardPropsT = z.infer<typeof VersionCardProps>;
 export type MeetYossiPropsT = z.infer<typeof MeetYossiProps>;
 export type CompareFeedbackPropsT = z.infer<typeof CompareFeedbackProps>;
 export type ValuesIntroPropsT = z.infer<typeof ValuesIntroProps>;

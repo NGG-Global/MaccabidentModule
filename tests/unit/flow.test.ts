@@ -13,15 +13,7 @@ const run = (actions: FlowAction[], from: FlowState = flow.initialState()) => ac
 const toCompare = (role: 'reception' | 'assistant' = 'reception') =>
   run([{ type: 'START', at }, { type: 'NEXT' }, { type: 'SELECT_ROLE', role }, { type: 'NEXT' }, { type: 'NEXT' }]);
 const toValues = () => run([{ type: 'ANSWER_QUESTION', questionId: 'Q-S05-01', optionId: 'B' }, { type: 'NEXT' }], toCompare());
-const toJourney = () =>
-  run(
-    [
-      { type: 'MATCH_VALUE', itemId: 'item-a', valueId: 'v1' },
-      { type: 'MATCH_VALUE', itemId: 'item-b', valueId: 'v2' },
-      { type: 'NEXT' },
-    ],
-    toValues(),
-  );
+const toJourney = () => run([{ type: 'NEXT' }], toValues());
 
 describe('role paths', () => {
   it('routes each role through its own screen and shares the rest', () => {
@@ -152,12 +144,14 @@ describe('skip prevention', () => {
     expect(run([{ type: 'ANSWER_QUESTION', questionId: 'Q-S05-01', optionId: 'Z' }], state)).toBe(state);
   });
 
-  it('completes the values exercise only when every item is matched correctly; wrong tries are kept', () => {
-    let state = run([{ type: 'MATCH_VALUE', itemId: 'item-a', valueId: 'v2' }], toValues());
-    expect(flow.canAdvance(state)).toBe(false);
-    state = run([{ type: 'MATCH_VALUE', itemId: 'item-a', valueId: 'v1' }, { type: 'MATCH_VALUE', itemId: 'item-b', valueId: 'v2' }], state);
-    expect(state.answers['S06:item-a']).toEqual(['v2', 'v1']);
+  it('lets the learner leave the values screen at any time; it is complete once passed (review of 23.12)', () => {
+    const state = toValues();
+    expect(state.currentScreenId).toBe('S06');
     expect(flow.canAdvance(state)).toBe(true);
+    expect(flow.isScreenComplete(state, 'S06')).toBe(false);
+    const past = run([{ type: 'NEXT' }], state);
+    expect(past.currentScreenId).toBe('S07');
+    expect(flow.isScreenComplete(past, 'S06')).toBe(true);
   });
 
   it('refuses GOTO beyond incomplete screens and allows going back', () => {
@@ -260,5 +254,39 @@ describe('restore', () => {
     expect(flow.restore({ ...flow.initialState(), extra: 1 })).toBeNull();
     expect(flow.restore({ ...flow.initialState(), currentScreenId: 'S09' })).toBeNull();
     expect(flow.restore({ ...flow.initialState(), currentScreenId: 'S77' })).toBeNull();
+  });
+});
+
+describe('progress saved while the values screen was an exercise (up to 0.6.0)', () => {
+  // The answers the exercise recorded, keyed "<screenId>:<itemId>", wrong tries included.
+  const exerciseAnswers = { 'S06:item-a': ['v2', 'v1'], 'S06:item-b': ['v2'] };
+
+  it('resumes in the middle of the exercise, on the values screen, and may move on', () => {
+    const saved = { ...toValues(), answers: { ...toValues().answers, 'S06:item-a': ['v2'] } };
+    const restored = flow.restore(JSON.parse(JSON.stringify(saved)));
+    expect(restored).toEqual(saved);
+    expect(flow.canAdvance(restored!)).toBe(true);
+  });
+
+  it('resumes past it with its old answers kept as they are and no longer read', () => {
+    const saved = { ...toJourney(), answers: { ...toJourney().answers, ...exerciseAnswers } };
+    const restored = flow.restore(JSON.parse(JSON.stringify(saved)));
+    expect(restored).toEqual(saved);
+    expect(flow.isScreenComplete(restored!, 'S06')).toBe(true);
+  });
+
+  it('counts it as passed when the learner is past it without having left it with "next"', () => {
+    // Complete by its answers, the exercise let a learner go back to S05 and on to S07 through the chapter list.
+    const saved = { ...toJourney(), completed: toJourney().completed.filter((id) => id !== 'S06'), answers: { ...toJourney().answers, ...exerciseAnswers } };
+    const restored = flow.restore(JSON.parse(JSON.stringify(saved)));
+    expect(restored?.currentScreenId).toBe('S07');
+    expect(restored?.completed).toContain('S06');
+    expect(flow.isScreenComplete(restored!, 'S06')).toBe(true);
+  });
+
+  it('still refuses a state past an activity that was not done', () => {
+    // A view screen counts as passed, but an unanswered comparison before it does not.
+    const skipped = { ...toJourney(), answers: { ...exerciseAnswers } };
+    expect(flow.restore(JSON.parse(JSON.stringify(skipped)))).toBeNull();
   });
 });

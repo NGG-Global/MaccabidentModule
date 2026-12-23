@@ -154,6 +154,11 @@ function Moments({ moments, c, ...rest }: WithClock) {
   const { u, portrait } = c;
   // The row holds still: no drift, zoom, strip reveal or dimming on the photographs, which shimmer when
   // resampled. Each moment fades in as it is spoken and then stays as it is; its underline marks it.
+  // A caption may take two lines ("בהסבר, כשלא בטוחים מה יקרה"). Each moment is a column whose caption area
+  // grows to the height of the tallest in its grid row, so every caption starts on the same line and every
+  // underline sits at the same height: across the one row when wide, and in each of the two rows when tall.
+  // When tall, the photographs are 5:4: with 4:5 the two rows and their captions were taller than the frame,
+  // which cut off "היא מתחילה" above and the second row's captions below (seen in the review of 23.12).
   return (
     <AbsoluteFill style={{ padding: (portrait ? 70 : 110) * u, justifyContent: 'center', gap: 50 * u }}>
       <div style={{ fontSize: 40 * u, color: color.violet, fontWeight: 600, opacity: c.enter(moments[0]!.at - 0.1) }}>היא מתחילה</div>
@@ -167,15 +172,15 @@ function Moments({ moments, c, ...rest }: WithClock) {
         {moments.map((m, i) => {
           const shown = c.enter(m.at);
           return (
-            <div key={m.at} style={{ opacity: shown }}>
-              <div style={{ position: 'relative', aspectRatio: portrait ? '4 / 5' : '3 / 4', borderRadius: 8 * u, overflow: 'hidden', boxShadow: `0 ${18 * u}px ${44 * u}px rgba(11,31,58,0.16)` }}>
+            <div key={m.at} data-moment={i} style={{ opacity: shown, display: 'flex', flexDirection: 'column' }}>
+              <div style={{ position: 'relative', aspectRatio: portrait ? '5 / 4' : '3 / 4', borderRadius: 8 * u, overflow: 'hidden', boxShadow: `0 ${18 * u}px ${44 * u}px rgba(11,31,58,0.16)` }}>
                 <Photo src={url(rest as unknown as CommonProps, m.photoId)} clock={c} from={1.04} to={1.04} focus={rest.focus[m.photoId]} style={{ inset: 0 }} />
               </div>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 * u, marginTop: 22 * u }}>
+              <div data-moment-caption style={{ flex: 1, display: 'flex', alignItems: 'baseline', gap: 14 * u, marginTop: 22 * u }}>
                 <span style={{ fontFamily: font.display, fontSize: 40 * u, color: color.violet }}>{String(i + 1).padStart(2, '0')}</span>
                 <span style={{ fontFamily: font.display, fontSize: (portrait ? 44 : 40) * u, fontWeight: 600, color: color.navy, lineHeight: 1.2 }}>{m.text}</span>
               </div>
-              <div style={{ height: 4 * u, marginTop: 16 * u, background: color.paperDeep, borderRadius: 4 * u, overflow: 'hidden' }}>
+              <div data-moment-rule style={{ height: 4 * u, marginTop: 16 * u, background: color.paperDeep, borderRadius: 4 * u, overflow: 'hidden' }}>
                 <div style={{ height: '100%', width: `${shown * 100}%`, background: color.violet }} />
               </div>
             </div>

@@ -13,7 +13,7 @@ import { NoopLms } from './lms/adapter';
 import { ScormLms, findScormApi } from './lms/scorm';
 import './styles/index.css';
 
-const { courseId, courseVersion } = content.course;
+const { courseId, courseVersion, resumesFrom } = content.course;
 
 // Inside an LMS (SCORM 2004 API found on a parent or opener window) the LMS keeps the progress and receives the
 // result. Without one, the course is the plain static site it always was: progress in this browser, nothing reported.
@@ -21,8 +21,8 @@ const api = findScormApi(window);
 const scorm = api ? ScormLms.connect(api) : null;
 const lms = scorm ?? new NoopLms();
 const store = scorm
-  ? createLmsProgressStore({ courseVersion, restore: flow.restore, resumeData: scorm.resumeData })
-  : createLocalProgressStore({ courseId, courseVersion, restore: flow.restore });
+  ? createLmsProgressStore({ courseVersion, resumesFrom, restore: flow.restore, resumeData: scorm.resumeData })
+  : createLocalProgressStore({ courseId, courseVersion, resumesFrom, restore: flow.restore });
 if (scorm) window.addEventListener('pagehide', () => scorm.terminate());
 
 // Local-only analytics: events stay in this page (and the console in development). Nothing is transmitted.

@@ -16,6 +16,8 @@ const STORAGE_KEY = 'good-hands:progress:v1';
 interface Options {
   courseId: string;
   courseVersion: string;
+  /** Earlier versions whose progress is restored rather than discarded (course.json `resumesFrom`). */
+  resumesFrom?: readonly string[];
   /** Validates a stored state against the current course (see Flow.restore). */
   restore: (raw: unknown) => FlowState | null;
   storage?: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | null;
@@ -34,14 +36,19 @@ const defaultStorage = () => {
  * handed over at start-up; saving goes through the LMS adapter (App calls setProgress on every change),
  * so save and clear do nothing here and localStorage is never touched.
  */
-export function createLmsProgressStore(options: { courseVersion: string; restore: Options['restore']; resumeData: string | null }): ProgressStore {
+/** Saved by this version, or by an earlier one whose saved state still applies. */
+const resumable = (saved: unknown, courseVersion: string, resumesFrom: readonly string[] = []) =>
+  typeof saved === 'string' && (saved === courseVersion || resumesFrom.includes(saved));
+
+export function createLmsProgressStore(options: Pick<Options, 'courseVersion' | 'resumesFrom' | 'restore'> & { resumeData: string | null }): ProgressStore {
   return {
     load() {
       if (!options.resumeData) return null;
       try {
         const saved = JSON.parse(options.resumeData) as { v?: unknown; state?: unknown };
-        // Progress from another content version is discarded rather than mapped onto changed screens.
-        if (saved.v !== options.courseVersion) return null;
+        // Progress from another content version is discarded rather than mapped onto changed screens,
+        // unless that version is listed as resumable.
+        if (!resumable(saved.v, options.courseVersion, options.resumesFrom)) return null;
         return options.restore(saved.state);
       } catch {
         return null;
@@ -53,7 +60,7 @@ export function createLmsProgressStore(options: { courseVersion: string; restore
 }
 
 export function createLocalProgressStore(options: Options): ProgressStore {
-  const { courseId, courseVersion, restore } = options;
+  const { courseId, courseVersion, resumesFrom, restore } = options;
   const storage = options.storage === undefined ? defaultStorage() : options.storage;
 
   return {
@@ -62,8 +69,9 @@ export function createLocalProgressStore(options: Options): ProgressStore {
         const text = storage?.getItem(STORAGE_KEY);
         if (!text) return null;
         const saved = JSON.parse(text) as { courseId?: unknown; courseVersion?: unknown; state?: unknown };
-        // Progress from another content version is discarded rather than mapped onto changed screens.
-        if (saved.courseId !== courseId || saved.courseVersion !== courseVersion) return null;
+        // Progress from another content version is discarded rather than mapped onto changed screens,
+        // unless that version is listed as resumable. Saving again writes the current version.
+        if (saved.courseId !== courseId || !resumable(saved.courseVersion, courseVersion, resumesFrom)) return null;
         return restore(saved.state);
       } catch {
         return null;

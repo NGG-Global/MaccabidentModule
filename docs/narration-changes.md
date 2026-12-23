@@ -30,6 +30,15 @@ pauses in all clips. The review lists the clips without details except where not
 | `VID-SERVICE-01` | S09, the conclusion | Yossi says goodbye to the representative | A new clip |
 | All clips | | Pauses in the clips | Trimmed |
 
+**Review of 23.12.** No recording or clip was created, edited or replaced in this review. The client also asked for
+gloves in `VID-CLN-EXPLAIN-01`; a gloved version arrived the same day and replaced it (see Resolved). Two items are
+open.
+
+| Media | Where | Now | Should be |
+|---|---|---|---|
+| `VID-CLN-QUESTION-01` | S11, Yossi's question, before the two versions | The room and the apron differ from those in versions A and B: a visual discontinuity | Softened since 23.12 by the cards "גרסה א" and "גרסה ב" that open each version. A new clip only if the reviewers still ask for one |
+| Recordings that say "הסבר" | `AUDIO-S00-01` ("בהסבר"), `AUDIO-S03-03`, `AUDIO-S03-04` ("הסברים"), `AUDIO-S04-03` ("הסברים"), `AUDIO-S06-CLN2-FB-B`, `AUDIO-S06-CLN2-FB-C` ("בהסברים"), `AUDIO-S08` ("ההסברים"), `AUDIO-S09` | The pronunciation of "הסבר" was questioned | To be checked by listening. The list comes from the captions (the transcription), not from listening |
+
 **Other open items.**
 
 | Media | Where | Now | Should be |
@@ -39,11 +48,21 @@ pauses in all clips. The review lists the clips without details except where not
 
 ## Resolved
 
+**23.12, the dentist with the tablet in gloves.** At the client's request of 23.12, the last clip in which a
+clinician was seen without gloves was replaced by the same take in which the dentist wears gloves. Its sound track is
+the same recording as before, 0.04 s later, so the dialogue is unchanged; its caption keeps its words and ends 0.04 s
+later. With this, no clinician is seen with bare hands. The decision of 10.12 to keep this clip without gloves is
+superseded.
+
+| Media | Where | What changed | Change on screen |
+|---|---|---|---|
+| `VID-CLN-EXPLAIN-01` | S11, version B | The dentist wears blue gloves while he explains the treatment with the tablet; "אני אסביר לך מה נעשה היום ונעצור אם יהיו לך שאלות" as before | None |
+
 **20.12, the hygienist's hand in version B.** The last clip in which a clinician's bare hand was seen was edited,
 not replaced: while the hygienist speaks, the picture cuts to a closer shot of her and Yossi, so the hand she gestures
 with stays out of frame. Before and after the closer shot her gloves are seen as before. The sound, the length and the
 captions are unchanged. With this, no clinician is seen with bare hands except the dentist with the tablet
-(`VID-CLN-EXPLAIN-01`, kept by decision of 10.12). Confirm with the reviewers that the edit answers the request.
+(`VID-CLN-EXPLAIN-01`, kept by decision of 10.12 and replaced by a gloved version on 23.12). Confirm with the reviewers that the edit answers the request.
 
 | Media | Where | What changed | Change on screen |
 |---|---|---|---|
@@ -103,7 +122,7 @@ the assistant also has no burned-in subtitle, which closes the open item of 3.12
 | `VID-AST-COMPARE-B-01` | S10, version B | The assistant wears gloves | None |
 | `VID-DEN-COMPARE-A-01` | S11, version A | The dentist wears gloves | None |
 | `VID-HYG-COMPARE-A-01` | S12, version A | The hygienist wears gloves | None |
-| `VID-CLN-EXPLAIN-01` | S11, version B | Not changed, by decision of 10.12: the dentist explains the treatment with a tablet before treating, and gloves are not worn to handle a tablet | None |
+| `VID-CLN-EXPLAIN-01` | S11, version B | Not changed, by decision of 10.12: the dentist explains the treatment with a tablet before treating, and gloves are not worn to handle a tablet. Replaced on 23.12 by a gloved version, at the client's request (see above) | None |
 
 **8.12, re-recorded narration (reviews of 7.12).** Ten recordings arrived on 8.12 and were identified by their
 content and checked word for word by local speech-to-text (a Hebrew Whisper model; no file left the session). Their

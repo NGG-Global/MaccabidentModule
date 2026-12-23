@@ -205,13 +205,13 @@
     "kind": "video",
     "status": "ready",
     "alt": "הרופא מסביר ליוסי את הטיפול בעזרת טאבלט",
-    "source": "V07_Dentist_Explains_Treatment.mp4",
-    "verification": "Verified by transcript (local speech-to-text) and visual review. Web copy re-encoded to 720p H.264 with a keyframe every second; the original upload is unchanged.",
+    "source": "1000214149.mp4",
+    "verification": "Replaced 2026-12-23 by a version in which the dentist wears gloves, as the client asked. Checked frame by frame (every half second in full frame, every quarter second in close-up on the hands): blue gloves throughout. Its sound track is the same recording as the clip it replaces (aligned waveform comparison, correlation 0.84–0.99 over the speech), 0.04 s later, and local speech-to-text gives the same words, so the dialogue is unchanged and its caption ends 0.04 s later. Web copy encoded to 720p H.264 (High, CRF 23), keyframe every second; the audio track (AAC, 48 kHz) is copied unchanged; the original upload is unchanged.",
     "src": "VID-CLN-EXPLAIN-01.mp4",
     "posterId": "POSTER-VID-CLN-EXPLAIN-01",
     "captionsId": "VID-CLN-EXPLAIN-01",
-    "notes": "AI-generated dental image on the tablet needs clinical review; check that Yossi is the same character. The dentist holds the tablet without gloves; kept as it is by decision of 2026-12-10 (he explains with a tablet before treating, and gloves are not worn to handle a tablet).",
-    "durationSec": 10.026,
+    "notes": "AI-generated dental image on the tablet needs clinical review; check that Yossi is the same character. Since 2026-12-23 the dentist wears blue gloves while he holds the tablet, as the client asked; until then he held it without gloves, by decision of 2026-12-10.",
+    "durationSec": 10.005,
     "approvalStatus": "DRAFT"
   },
   {
@@ -220,7 +220,7 @@
     "status": "ready",
     "src": "POSTER-VID-CLN-EXPLAIN-01.jpg",
     "alt": "הרופא מסביר ליוסי את הטיפול בעזרת טאבלט",
-    "source": "Frame from V07_Dentist_Explains_Treatment.mp4",
+    "source": "Frame at 0.6 s from 1000214149.mp4",
     "verification": "Extracted frame",
     "approvalStatus": "DRAFT"
   },
@@ -394,7 +394,7 @@
     "captionsId": "VID-DEN-COMPARE-A-01",
     "durationSec": 10,
     "approvalStatus": "DRAFT",
-    "notes": "The dentist answers with general reassurance and starts (version A, the response to avoid). Since 2026-12-10 he wears blue gloves. Version B is VID-CLN-EXPLAIN-01, in which he holds a tablet without gloves (kept as it is by decision of 2026-12-10)."
+    "notes": "The dentist answers with general reassurance and starts (version A, the response to avoid). Since 2026-12-10 he wears blue gloves. Version B is VID-CLN-EXPLAIN-01, in which he explains with a tablet; since 2026-12-23 he wears blue gloves there too."
   },
   {
     "id": "POSTER-VID-DEN-COMPARE-A-01",
@@ -779,25 +779,27 @@
   {
     "id": "AUDIO-S03-EX-01",
     "kind": "audio",
-    "status": "ready",
+    "status": "archived",
     "src": "AUDIO-S03-EX-01.mp3",
     "alt": "קריינות S03: פתיחת התרגול",
     "source": "ElevenLabs_2026-12-10T13_42_47________gen_s0_sim75_v4.mp3 (delivered 2026-12-10)",
     "verification": "Re-recorded 2026-12-10 (review of 10.12). Identified by its content and checked word for word by local speech-to-text (a Hebrew Whisper model, run in the session; no file left it). Captions are that transcription split at the pauses, and the timed on-screen lines follow its word timings.",
     "captionsId": "AUDIO-S03-EX-01",
     "durationSec": 19.644,
+    "notes": "Archived 2026-12-23 with the S03 exercise, removed in the review of 23.12: the introduction to the S03 exercise is no longer played. The file is in archive/media/ and its captions are kept unchanged in captions.json.",
     "approvalStatus": "DRAFT"
   },
   {
     "id": "AUDIO-S03-FB-01",
     "kind": "audio",
-    "status": "ready",
+    "status": "archived",
     "src": "AUDIO-S03-FB-01.mp3",
     "alt": "קריינות משוב לתרגיל העקרונות",
     "source": "ElevenLabs_2026-12-10T13_43_22________gen_s0_sim75_v4.mp3 (delivered 2026-12-10)",
     "verification": "Re-recorded 2026-12-10 (review of 10.12). Identified by its content and checked word for word by local speech-to-text (a Hebrew Whisper model, run in the session; no file left it). Captions are that transcription split at the pauses, and the timed on-screen lines follow its word timings.",
     "captionsId": "AUDIO-S03-FB-01",
     "durationSec": 7.549,
+    "notes": "Archived 2026-12-23 with the S03 exercise, removed in the review of 23.12: the summary of the S03 exercise is no longer played. The file is in archive/media/ and its captions are kept unchanged in captions.json.",
     "approvalStatus": "DRAFT"
   },
   {

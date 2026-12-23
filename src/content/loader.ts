@@ -142,7 +142,7 @@ export function buildContent(raw: RawContent): Content {
     };
 
     const interaction = screen.interaction;
-    const expected = { compare: 'compare', valuesMatch: 'valuesMatch', journey: 'journey', measurement: 'measurement', assessment: 'assessment' } as const;
+    const expected = { compare: 'compare', values: 'values', journey: 'journey', measurement: 'measurement', assessment: 'assessment' } as const;
     const expectedType = expected[screen.interactionType as keyof typeof expected];
     if (expectedType && interaction?.type !== expectedType)
       problems.push(`${where}: interactionType ${screen.interactionType} needs an interaction of type ${expectedType}`);
@@ -153,17 +153,24 @@ export function buildContent(raw: RawContent): Content {
       const question = questions[interaction.questionId];
       if (!question) problems.push(`${where}: unknown question ${interaction.questionId}`);
       needsSequence(question?.feedbackSequence, `question ${interaction.questionId} feedbackSequence`);
+      // Each version opens with its own card, so that one clip does not cut hard into the next (review of 23.12).
+      const enter = screen.sequences.enter ?? [];
+      for (const v of interaction.versions) {
+        const carded = enter.some((b, i) => {
+          const card = enter[i - 1];
+          return b.kind === 'video' && b.mediaId === v.mediaId && card?.kind === 'composition' && card.visual?.id === 'versionCard' && card.visual.props.title === v.label;
+        });
+        if (!carded) problems.push(`${where}: version "${v.label}" (${v.mediaId}) needs a versionCard titled "${v.label}" right before its video in the enter sequence`);
+      }
     }
-    if (interaction?.type === 'valuesMatch') {
+    if (interaction?.type === 'values') {
       const enter = screen.sequences.enter ?? [];
       for (const chapter of interaction.chapters) {
         if (!valueIds.has(chapter.valueId)) problems.push(`${where}: unknown value ${chapter.valueId}`);
         if (chapter.beatIndex >= enter.length) problems.push(`${where}: chapter ${chapter.valueId} beatIndex is outside the enter sequence`);
       }
-      for (const item of interaction.items)
-        if (!valueIds.has(item.valueId)) problems.push(`${where}: item ${item.id} refers to unknown value ${item.valueId}`);
-      needsSequence(interaction.introSequence, 'introSequence');
-      needsSequence(interaction.feedbackSequence, 'feedbackSequence');
+      // Watching the principles asks for nothing that could be completed, so the learner moves on freely.
+      if (screen.completion !== 'view') problems.push(`${where}: a values screen has nothing to complete; its completion must be "view"`);
     }
     if (interaction?.type === 'measurement') {
       for (const id of interaction.questionIds) if (!questions[id]) problems.push(`${where}: unknown question ${id}`);

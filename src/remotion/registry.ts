@@ -6,6 +6,7 @@ import { CompareFeedback } from './compositions/CompareFeedback';
 import { Journey } from './compositions/Journey';
 import { MeetYossi } from './compositions/MeetYossi';
 import { Opening } from './compositions/Opening';
+import { VersionCard } from './compositions/VersionCard';
 import { ValueAccompanying, ValueAdapting, ValueSeeing, ValuesIntro } from './compositions/Values';
 import { compositionPropSchemas } from './props';
 
@@ -14,6 +15,7 @@ import { compositionPropSchemas } from './props';
 export const compositions: Record<CompositionId, ComponentType<any>> = {
   opening: Opening,
   chapter: Chapter,
+  versionCard: VersionCard,
   meetYossi: MeetYossi,
   compareFeedback: CompareFeedback,
   valuesIntro: ValuesIntro,

@@ -63,14 +63,21 @@ export function IntroScreen({ screen, state, dispatch }: ScreenProps) {
             </motion.p>
           ))}
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="flex flex-col items-start gap-3 sm:gap-4">
-            <button
-              type="button"
-              onClick={started ? () => stage.run('enter', { autoplay: true }) : start}
-              className="inline-flex min-h-14 items-center gap-3 rounded-full bg-navy px-8 text-lg font-semibold text-white shadow-[0_18px_40px_-18px_rgba(36,63,130,0.8)] transition hover:bg-navy/90"
-            >
-              <Icon name="play" className="size-5" />
-              {started ? ui.stage.replayAll : ui.start}
-            </button>
+            {/* How long the course takes, beside "Start" (review of 23.12). */}
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <button
+                type="button"
+                onClick={started ? () => stage.run('enter', { autoplay: true }) : start}
+                className="inline-flex min-h-14 items-center gap-3 rounded-full bg-navy px-8 text-lg font-semibold text-white shadow-[0_18px_40px_-18px_rgba(36,63,130,0.8)] transition hover:bg-navy/90"
+              >
+                <Icon name="play" className="size-5" />
+                {started ? ui.stage.replayAll : ui.start}
+              </button>
+              <p className="flex items-center gap-1.5 text-base font-semibold text-navy" data-testid="course-duration">
+                <Icon name="clock" className="size-5 text-violet-ink" />
+                {ui.duration}
+              </p>
+            </div>
             <p className="max-w-lg text-sm text-ink/70">{ui.startHint}</p>
           </motion.div>
         </div>

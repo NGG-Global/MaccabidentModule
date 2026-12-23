@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { content as shipped } from '../../src/content';
 import { buildContent } from '../../src/content/loader';
-import { createFlow } from '../../src/engine/flow';
-import { createLocalProgressStore } from '../../src/engine/progress';
+import { createFlow, type FlowAction } from '../../src/engine/flow';
+import { createLmsProgressStore, createLocalProgressStore } from '../../src/engine/progress';
 import { branchingRaw } from './fixtures';
 
 const flow = createFlow(buildContent(branchingRaw()));
@@ -97,5 +98,62 @@ describe('local progress store', () => {
     expect(() => broken.save(midCourse())).not.toThrow();
     expect(broken.load()).toBeNull();
     expect(() => broken.clear()).not.toThrow();
+  });
+});
+
+describe('progress saved by 0.6.0, when S03 was an exercise (review of 23.12)', () => {
+  const content = shipped;
+  const course = createFlow(content);
+  const run = (actions: FlowAction[], from = course.initialState()) => actions.reduce(course.reducer, from);
+  const correctOf = (id: string) => content.questions[id]!.options.find((o) => o.correct)!.id;
+  const atS03 = () =>
+    run([
+      { type: 'START', at: '2026-12-20T08:00:00.000Z' },
+      { type: 'NEXT' },
+      { type: 'SELECT_ROLE', role: 'reception' },
+      { type: 'NEXT' },
+      { type: 'ANSWER_QUESTION', questionId: 'Q-S02-01', optionId: correctOf('Q-S02-01') },
+      { type: 'NEXT' },
+    ]);
+  // What the exercise recorded: "S03:<action>" → the principles chosen, wrong tries first.
+  const exercise = { 'S03:leave-desk': ['with-you', 'see-you'], 'S03:child-story': ['effort-for-you'] };
+  const inExercise = () => ({ ...atS03(), answers: { ...atS03().answers, ...exercise } });
+  const pastIt = () => ({ ...run([{ type: 'NEXT' }], atS03()), answers: { ...atS03().answers, ...exercise } });
+  // Past S03 without having left it with "next": the exercise was complete by its answers alone.
+  const pastByChapterList = () => ({ ...pastIt(), completed: pastIt().completed.filter((id) => id !== 'S03') });
+  const { courseVersion, resumesFrom } = content.course;
+
+  it('restores it from this browser, and saves it again as the current version', () => {
+    for (const saved of [inExercise(), pastIt(), pastByChapterList()]) {
+      const storage = memoryStorage();
+      storage.setItem('good-hands:progress:v1', JSON.stringify({ courseId: 'good-hands', courseVersion: '0.6.0', state: saved }));
+      const store = createLocalProgressStore({ courseId: 'good-hands', courseVersion, resumesFrom, restore: course.restore, storage });
+      const loaded = store.load();
+      expect(loaded?.currentScreenId).toBe(saved.currentScreenId);
+      expect(loaded?.answers).toEqual(saved.answers);
+      // On S03 the learner may move on at once: there is nothing left to match.
+      if (saved.currentScreenId === 'S03') expect(loaded && course.canAdvance(loaded)).toBe(true);
+      store.save(loaded!);
+      expect(JSON.parse(storage.getItem('good-hands:progress:v1')!).courseVersion).toBe(courseVersion);
+    }
+    const storage = memoryStorage();
+    storage.setItem('good-hands:progress:v1', JSON.stringify({ courseId: 'good-hands', courseVersion: '0.6.0', state: pastByChapterList() }));
+    expect(createLocalProgressStore({ courseId: 'good-hands', courseVersion, resumesFrom, restore: course.restore, storage }).load()?.completed).toContain('S03');
+  });
+
+  it('restores it from the LMS (cmi.suspend_data)', () => {
+    for (const saved of [inExercise(), pastIt(), pastByChapterList()]) {
+      const resumeData = JSON.stringify({ v: '0.6.0', state: saved });
+      const loaded = createLmsProgressStore({ courseVersion, resumesFrom, restore: course.restore, resumeData }).load();
+      expect(loaded?.currentScreenId).toBe(saved.currentScreenId);
+      expect(loaded?.answers).toEqual(saved.answers);
+    }
+  });
+
+  it('still discards progress of a version that is not listed', () => {
+    const storage = memoryStorage();
+    storage.setItem('good-hands:progress:v1', JSON.stringify({ courseId: 'good-hands', courseVersion: '0.5.0', state: pastIt() }));
+    expect(createLocalProgressStore({ courseId: 'good-hands', courseVersion, resumesFrom, restore: course.restore, storage }).load()).toBeNull();
+    expect(createLmsProgressStore({ courseVersion, resumesFrom, restore: course.restore, resumeData: JSON.stringify({ v: '0.5.0', state: pastIt() }) }).load()).toBeNull();
   });
 });

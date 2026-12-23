@@ -25,7 +25,10 @@ export const FlowStateSchema = z.strictObject({
   currentScreenId: z.string(),
   /** View screens the learner has moved past. Interaction screens are judged by their answers. */
   completed: z.array(z.string()),
-  /** Answer history, in order, keyed by question id, scenario id or "<screenId>:<itemId>". */
+  /**
+   * Answer history, in order, keyed by question id or scenario id. Progress saved before 0.7.0 may also hold
+   * "S03:<itemId>" keys from the principles exercise, since removed; they are kept as they are and no longer read.
+   */
   answers: z.record(z.string(), z.array(z.string())),
   /** Journey stages opened, as "<screenId>:<stageId>". */
   visited: z.array(z.string()),
@@ -40,7 +43,6 @@ export type FlowAction =
   | { type: 'START'; at: string }
   | { type: 'SELECT_ROLE'; role: Role }
   | { type: 'ANSWER_QUESTION'; questionId: string; optionId: string }
-  | { type: 'MATCH_VALUE'; itemId: string; valueId: string }
   | { type: 'VISIT_STAGE'; stageId: string; at: string }
   | { type: 'ANSWER_PRACTICE'; scenarioId: string; optionId: string }
   | { type: 'NEXT'; at?: string }
@@ -124,12 +126,6 @@ export function createFlow(content: Content) {
       case 'assessment':
         // Submitting an attempt completes the screen; passing is what completes the course.
         return state.attempts.length > 0;
-      case 'valuesMatch':
-        // Each item must eventually be matched to its value; wrong tries are allowed and recorded.
-        return (
-          interaction?.type === 'valuesMatch' &&
-          interaction.items.every((item) => state.answers[itemKey(screen.screenId, item.id)]?.includes(item.valueId))
-        );
       case 'journey':
         return (
           interaction?.type === 'journey' &&
@@ -196,11 +192,6 @@ export function createFlow(content: Content) {
         if (!questions[action.questionId]?.options.some((o) => o.id === action.optionId)) return state;
         return { ...state, answers: append(state.answers, action.questionId, action.optionId) };
       }
-      case 'MATCH_VALUE': {
-        if (interaction?.type !== 'valuesMatch' || !interaction.items.some((i) => i.id === action.itemId)) return state;
-        if (!content.values.values.some((v) => v.id === action.valueId)) return state;
-        return { ...state, answers: append(state.answers, itemKey(screen.screenId, action.itemId), action.valueId) };
-      }
       case 'VISIT_STAGE': {
         if (interaction?.type !== 'journey' || !interaction.stages.some((s) => s.id === action.stageId)) return state;
         return { ...state, visited: addOnce(state.visited, itemKey(screen.screenId, action.stageId)) };
@@ -245,12 +236,23 @@ export function createFlow(content: Content) {
   /**
    * Checks state read back from storage. Anything malformed, or pointing at a
    * screen the learner could not legitimately have reached, is discarded.
+   *
+   * A view screen that lies before the current screen on the learner's path was passed, so it counts as
+   * completed. This matters for a screen that was an activity in an earlier version and is a view screen
+   * now: S03 was the principles exercise until 0.6.0, complete once every action was matched, and a
+   * learner could be past it without it being listed in `completed` (back to S02, then on through the
+   * chapter list). Interaction screens are still judged by their answers, so nothing can be skipped.
    */
   const restore = (raw: unknown): FlowState | null => {
     const parsed = FlowStateSchema.safeParse(migrateSavedState(raw));
     if (!parsed.success) return null;
-    const state = parsed.data;
-    if (!screens[state.currentScreenId] || !canVisit(state, state.currentScreenId)) return null;
+    const saved = parsed.data;
+    if (!screens[saved.currentScreenId]) return null;
+    const path = resolvePath(course, saved.role);
+    const before = path.slice(0, Math.max(0, path.indexOf(saved.currentScreenId)));
+    const passed = before.filter((id) => screenOf(id).completion === 'view' && !saved.completed.includes(id));
+    const state = passed.length ? { ...saved, completed: [...saved.completed, ...passed] } : saved;
+    if (!canVisit(state, state.currentScreenId)) return null;
     return state;
   };
 

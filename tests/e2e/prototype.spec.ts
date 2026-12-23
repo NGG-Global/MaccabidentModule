@@ -12,12 +12,12 @@ import {
   finishSequence,
   forward,
   heading,
-  matchAllPrinciples,
-  openAction,
+  LEGACY_PRINCIPLE_ANSWERS,
   next,
   playCalls,
   seedProgress,
   stageStatus,
+  waitForBeat,
   waitForStage,
 } from './helpers';
 
@@ -49,7 +49,10 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
   await page.getByRole('button', { name: 'התחלה', exact: true }).click();
   // The arrival film plays first, then the narrated opening; never both.
   await waitForStage(page, (s) => s.beat === 'video' && s.status === 'playing');
-  await expect(page.getByTestId('caption')).toBeVisible();
+  // Captions are off until the learner turns them on (review of 23.12): no caption, and no dark band without words under the picture.
+  await expect(page.getByRole('button', { name: 'כתוביות' })).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByTestId('caption')).toHaveCount(0);
+  await expect(page.getByTestId('caption-off')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   await expect(page.getByTestId('video-label')).toHaveText('הגעה למרפאה');
   await finishBeat(page);
   await waitForStage(page, (s) => s.index === 1 && s.beat === 'narration');
@@ -69,7 +72,8 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
   await expect(next(page)).toBeEnabled();
   await next(page).click();
 
-  // S11, the dentist's opening scene — step 1: chapter card, meet Yossi, his question, then both versions, each labelled while it plays
+  // S11, the dentist's opening scene — step 1: chapter card, meet Yossi, his question, then both versions, each after a
+  // short card that names it (review of 23.12) and labelled while it plays
   await expect(heading(page, 'שתי חוויות של אותו מטופל')).toBeVisible();
   await expect(page.locator('#main')).not.toContainText('הכוונה ברורה'); // not the reception scene
   await expect(page.getByTestId('question')).toHaveCount(0);
@@ -80,14 +84,22 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
     await expect(page.getByTestId('composition')).toHaveAttribute('data-composition', 'meetYossi');
     await finishBeat(page);
   }
-  for (const [index, label] of [[2, 'יוסי שואל'], [3, 'גרסה א'], [4, 'גרסה ב']] as const) {
+  const scenes = [[2, 'video', 'יוסי שואל'], [3, 'composition', 'גרסה א'], [4, 'video', 'גרסה א'], [5, 'composition', 'גרסה ב'], [6, 'video', 'גרסה ב']] as const;
+  for (const [index, beat, label] of scenes) {
+    if (beat === 'composition') {
+      // The card lasts 1.5 s and gives way to its version by itself.
+      await waitForBeat(page, index, 'composition');
+      await expect(page.getByTestId('composition')).toHaveAttribute('data-composition', 'versionCard');
+      await expect(page.getByTestId('composition')).toContainText(label);
+      continue;
+    }
     await waitForStage(page, (s) => s.index === index && s.beat === 'video');
     await expect(page.getByTestId('video-label')).toHaveText(label);
     await finishBeat(page);
   }
-  // Step 2 opens by itself when the narration asks the question.
+  // Step 2 opens by itself when the narration asks the question: the cards do not move it.
   await expect(page.getByTestId('question')).toBeVisible();
-  await waitForStage(page, (s) => s.key === 'enter' && s.index === 5 && s.beat === 'narration');
+  await waitForStage(page, (s) => s.key === 'enter' && s.index === 7 && s.beat === 'narration');
   await expect(page.getByTestId('step-tracker').getByRole('listitem').nth(1)).toHaveAttribute('aria-current', 'step');
   await expect(forward(page, 'להסבר')).toBeDisabled();
   await expectFitsWindow(page, 'S11 question');
@@ -106,34 +118,17 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
   await expectNoBrokenLayout(page);
   await next(page).click();
 
-  // S03 — values, then the matching exercise with a wrong try
+  // S03 — the three principles, to watch: no exercise since the review of 23.12, so nothing holds the learner here
   await expect(heading(page, 'שלושת עקרונות השירות')).toBeVisible();
+  await expect(next(page)).toBeEnabled();
+  await expect(page.locator('footer').getByRole('button', { name: 'לתרגול' })).toHaveCount(0);
+  await expect(page.getByRole('list', { name: 'שלבי המסך' })).toHaveCount(0);
+  await expect(page.locator('[data-testid^="match-"], [data-testid^="exercise-"]')).toHaveCount(0);
   await finishSequence(page);
   await expect(page.getByTestId('composition')).toHaveAttribute('data-composition', 'valueAccompanying');
   await expect(page.getByTestId('stage-ended')).toBeVisible();
-  await expect(forward(page, 'לתרגול')).toHaveAttribute('data-ready', 'true'); // the step is done: continue is highlighted
-  await forward(page, 'לתרגול').click();
-  // Review of 10.12: an instruction under the prompt, and a spoken start (AUDIO-S03-EX-01, recorded on 10.12) whose caption shows in its place while it plays.
-  await expect(page.getByTestId('exercise-instruction')).toHaveText('לכל פעולה, בחרו את העיקרון שהיא מבטאת בעיקר. פעולה יכולה לבטא יותר מעיקרון אחד');
-  await waitForStage(page, (s) => s.key === 'exerciseIntro' && s.status === 'playing');
-  await expect(page.getByTestId('exercise-intro')).toBeVisible();
-  await expect(page.getByTestId('exercise-intro-missing')).toHaveCount(0);
-  await expect(page.getByTestId('exercise-intro-caption')).toContainText(/עכשיו תורכם|לפניכם שש פעולות/);
-  // The values were watched to the end: that step stays done while the introduction plays.
-  await expect(page.getByRole('list', { name: 'שלבי המסך' }).getByRole('button', { name: 'צפייה – הושלם' })).toBeVisible();
-  await expect(page.getByTestId('exercise-intro-caption')).toContainText('לפניכם שש פעולות');
-  await expectFitsWindow(page, 'S03 exercise, its start speaking');
-  await expect(next(page)).toBeDisabled();
-  await openAction(page, 'delay-update');
-  await page.getByTestId('match-delay-update').getByRole('button', { name: 'מלווים אותך לאורך הדרך' }).click();
-  await expect(page.getByTestId('match-delay-update')).toContainText('לא בדיוק');
-  await page.getByTestId('match-delay-update').getByRole('button', { name: 'רואים אותך' }).click();
-  await matchAllPrinciples(page);
-  await expect(page.getByTestId('match-progress')).toHaveText('6 מתוך 6 הותאמו');
-  // The spoken summary follows at once, in place of the introduction if that is still speaking.
-  await waitForStage(page, (s) => s.key === 'exerciseFeedback' && s.status === 'playing');
-  await expect(page.getByTestId('exercise-summary')).toBeVisible();
-  await expectFitsWindow(page, 'S03 exercise');
+  await expect(next(page)).toHaveAttribute('data-ready', 'true'); // watched to the end: continue is highlighted
+  await expectFitsWindow(page, 'S03');
   await next(page).click();
 
   // S04 — introduction, then all five stations with their narration, then the chapter summary
@@ -174,7 +169,7 @@ test('a new employee completes the introduction chapter, S00 to S04', async ({ p
   expect(count('screen_viewed')).toBe(5);
   expect(count('video_started')).toBeGreaterThanOrEqual(3);
   expect(count('narration_started')).toBeGreaterThanOrEqual(12);
-  expect(count('question_answered')).toBe(9); // S11: a wrong try and the answer; S03: a wrong try and six matches
+  expect(count('question_answered')).toBe(2); // S11: a wrong try and the answer (S03 asks nothing since the review of 23.12)
   expect(count('journey_stage_viewed')).toBe(5);
   // Finishing the introduction chapter does not complete the course.
   expect(count('course_completed')).toBe(0);
@@ -196,7 +191,7 @@ test('progress survives a refresh: same screen, nothing plays until the learner 
   await expect(page.getByTestId('stage-play')).toBeVisible();
   await page.waitForTimeout(600);
   expect(await playCalls(page)).toBe(0);
-  await expect.poll(() => events.filter((e) => e.eventName === 'screen_viewed').at(-1)?.payload).toEqual({ interactionType: 'valuesMatch', resumed: true });
+  await expect.poll(() => events.filter((e) => e.eventName === 'screen_viewed').at(-1)?.payload).toEqual({ interactionType: 'values', resumed: true });
   await page.getByTestId('stage-play').click();
   await waitForStage(page, (s) => s.status === 'playing');
   // Earlier answers are kept on the way back.
@@ -234,9 +229,13 @@ test('controls: mute, captions and transcript', async ({ page }) => {
   const mute = page.getByRole('button', { name: 'השתקה' });
   await mute.click();
   await expect(page.getByRole('button', { name: 'ביטול השתקה' })).toHaveAttribute('aria-pressed', 'true');
+  // Captions start off; the narration panel shows the spoken line either way (review of 23.12), it is not a caption over a picture.
+  const captions = page.getByRole('button', { name: 'כתוביות' });
+  await expect(captions).toHaveAttribute('aria-pressed', 'false');
   await expect.poll(() => page.getByTestId('narration-line').textContent()).not.toBe('');
-  await page.getByRole('button', { name: 'כתוביות' }).click();
-  await expect(page.getByTestId('narration-line')).toHaveText('');
+  await captions.click();
+  await expect(captions).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => page.getByTestId('narration-line').textContent()).not.toBe('');
   await page.getByRole('button', { name: 'תמלול' }).click();
   // The transcript reads as sentences: a full stop between them, none at the end, and no note about how it was produced.
   await expect(page.getByTestId('transcript')).toContainText('לפני שנתחיל, נשמח להכיר את התפקיד שלכם במרפאה.');
@@ -245,6 +244,70 @@ test('controls: mute, captions and transcript', async ({ page }) => {
   await expect(page.getByTestId('transcript')).not.toContainText('ממתין להשוואה');
   await page.reload();
   await expect(page.getByRole('button', { name: 'ביטול השתקה' })).toBeVisible(); // preference remembered on this device
+  await expect(page.getByRole('button', { name: 'כתוביות' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('captions: an "on" saved before the review of 23.12 does not turn them back on; mute and speed carry over', async ({ page }) => {
+  await seedProgress(page, { role: 'reception', currentScreenId: 'S02', completed: ['S00', 'S01'] });
+  await page.evaluate(() => localStorage.setItem('good-hands:media-prefs:v1', JSON.stringify({ muted: true, captions: true, rate: 1.15 })));
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'כתוביות' })).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByRole('button', { name: 'ביטול השתקה' })).toBeVisible();
+  await expect(page.getByRole('combobox', { name: 'מהירות' })).toHaveValue('1.15');
+  // Off: the strip under the picture is a row of the page, the same height as the caption band.
+  await page.getByTestId('stage-play').click();
+  await waitForStage(page, (s) => s.status === 'playing');
+  const strip = page.getByTestId('caption-off');
+  await expect(strip).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  const frame = await page.getByTestId('stage').boundingBox();
+  await page.getByRole('button', { name: 'כתוביות' }).click();
+  // On: the caption band, dark, part of the frame; the frame keeps its size.
+  await expect(page.getByTestId('caption')).toHaveCSS('background-color', 'rgb(11, 31, 58)');
+  expect(await page.getByTestId('stage').boundingBox()).toEqual(frame);
+  expect(JSON.parse((await page.evaluate(() => localStorage.getItem('good-hands:media-prefs:v2')))!)).toEqual({ muted: true, captions: true, rate: 1.15 });
+});
+
+test('the end of a sequence keeps its message and replay with captions off, in the same strip', async ({ page }) => {
+  await seedProgress(page, { currentScreenId: 'S03', completed: ['S00', 'S01', 'S10'], answers: { 'Q-S10-01': [correctOf('Q-S10-01')] } });
+  await page.getByTestId('stage-play').click();
+  await finishSequence(page);
+  const ended = page.getByTestId('stage-ended');
+  await expect(ended).toContainText('הסתיים');
+  await expect(ended.getByRole('button', { name: 'צפייה חוזרת' })).toBeVisible();
+  await expect(ended).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  expect((await ended.boundingBox())?.height).toBe(48);
+  await expectFitsWindow(page, 'S03 ended, captions off');
+});
+
+test('progress saved by 0.6.0, with the answers of the old S03 exercise, resumes on the same screen (review of 23.12)', async ({ page }) => {
+  const seed = async (state: Record<string, unknown>) => {
+    await page.goto('/');
+    await page.evaluate(
+      (s) =>
+        localStorage.setItem(
+          'good-hands:progress:v1',
+          JSON.stringify({ courseId: 'good-hands', courseVersion: '0.6.0', state: { role: 'reception', visited: [], attempts: [], startedAt: '2026-12-20T08:00:00.000Z', completedAt: null, ...s } }),
+        ),
+      state,
+    );
+    await page.reload();
+  };
+  const answers = { ...DONE_OPENING, ...LEGACY_PRINCIPLE_ANSWERS };
+  // Half-way through the exercise: back on S03, free to go on.
+  await seed({ currentScreenId: 'S03', completed: ['S00', 'S01', 'S02'], answers: { ...DONE_OPENING, 'S03:leave-desk': ['with-you', 'see-you'] } });
+  await expect(heading(page, 'שלושת עקרונות השירות')).toBeVisible();
+  await expect(page.getByTestId('resume-notice')).toBeVisible();
+  await expect(next(page)).toBeEnabled();
+  // Past it through the chapter list, so S03 was never left with "next": on the journey, as saved.
+  await seed({ currentScreenId: 'S04', completed: ['S00', 'S01', 'S02'], answers });
+  await expect(heading(page, 'מסע המטופל')).toBeVisible();
+  await forward(page, 'לנקודות המגע').click();
+  await page.getByTestId('stage-prep').click();
+  // Saved again as this version, the old answers kept.
+  await expect.poll(async () => JSON.parse((await page.evaluate(() => localStorage.getItem('good-hands:progress:v1')))!).courseVersion).toBe(COURSE_VERSION);
+  const saved = JSON.parse((await page.evaluate(() => localStorage.getItem('good-hands:progress:v1')))!) as { state: { answers: Record<string, string[]>; completed: string[] } };
+  expect(saved.state.answers).toMatchObject(answers);
+  expect(saved.state.completed).toContain('S03');
 });
 
 test('keyboard only: start, choose a role, continue', async ({ page }) => {
@@ -312,9 +375,7 @@ test('every screen and step fits the window without scrolling', async ({ page })
     ['S12 watch', { role: 'hygienist', currentScreenId: 'S12', completed: ['S00', 'S01'] }],
     ['S12 answered', { role: 'hygienist', currentScreenId: 'S12', completed: ['S00', 'S01'], answers: { 'Q-S12-01': ['C'] } }],
     ['S03 watch', { currentScreenId: 'S03', completed: ['S00', 'S01', 'S10'], answers: { 'Q-S10-01': [correctOf('Q-S10-01')] } }],
-    ['S03 exercise', { currentScreenId: 'S03', completed: ['S00', 'S01', 'S02'], answers: DONE_S03 }],
-    // The six actions before any is matched: each still shows its three choices.
-    ['S03 exercise, nothing matched', { currentScreenId: 'S03', completed: ['S00', 'S01', 'S02'], answers: DONE_OPENING }, async (p) => p.locator('footer').getByRole('button', { name: 'לתרגול', exact: true }).click()],
+    // S03 has no exercise since the review of 23.12: its one view is 'S03 watch'.
     ['S04 intro', { currentScreenId: 'S04', completed: ['S00', 'S01', 'S02', 'S03'], answers: DONE_S03 }],
     [
       'S04 station',
@@ -415,19 +476,22 @@ test('station 4 shows hygienists one more point, after the narrated ones (review
 
 test('each role opens with its own scene in two versions, the worse one first; reception keeps its scene with the service representative', async ({ page }) => {
   const scenes = [
-    { role: 'reception', screen: 'S02', clips: ['גרסה א', 'גרסה ב'], answer: 'ובדקה עבורו את התור' },
-    { role: 'assistant', screen: 'S10', clips: ['יוסי מבקש', 'גרסה א', 'גרסה ב'], answer: 'הגישה לו את הטישו בעצמה' },
-    { role: 'dentist', screen: 'S11', clips: ['יוסי שואל', 'גרסה א', 'גרסה ב'], answer: 'הסביר מראש מה ייעשה' },
-    { role: 'hygienist', screen: 'S12', clips: ['יוסי משתף', 'גרסה א', 'גרסה ב'], answer: 'נתנה לו שליטה באמצעות סימן מוסכם' },
+    { role: 'reception', screen: 'S02', clips: [], answer: 'ובדקה עבורו את התור' },
+    { role: 'assistant', screen: 'S10', clips: ['יוסי מבקש'], answer: 'הגישה לו את הטישו בעצמה' },
+    { role: 'dentist', screen: 'S11', clips: ['יוסי שואל'], answer: 'הסביר מראש מה ייעשה' },
+    { role: 'hygienist', screen: 'S12', clips: ['יוסי משתף'], answer: 'נתנה לו שליטה באמצעות סימן מוסכם' },
   ];
+  // Since the review of 23.12 each version is opened by a short card, a segment of its own in the timeline.
+  const versions = ['פתיחת גרסה א', 'גרסה א', 'פתיחת גרסה ב', 'גרסה ב'];
   for (const scene of scenes) {
     await seedProgress(page, { role: scene.role, currentScreenId: 'S01', completed: ['S00'] });
     await next(page).click();
     await expect(heading(page, 'שתי חוויות של אותו מטופל')).toBeVisible();
     const segments = page.getByTestId('timeline').getByRole('button');
-    // Chapter card, meet Yossi, the clips, the question.
-    await expect(segments).toHaveCount(3 + scene.clips.length);
-    for (const [i, label] of scene.clips.entries()) await expect(segments.nth(2 + i)).toHaveAccessibleName(new RegExp(`^${label} `));
+    // Chapter card, meet Yossi, Yossi's line where there is one, the two versions each after its card, the question.
+    const parts = [...scene.clips, ...versions];
+    await expect(segments).toHaveCount(3 + parts.length);
+    for (const [i, label] of parts.entries()) await expect(segments.nth(2 + i)).toHaveAccessibleName(new RegExp(`^${label} `));
     await forward(page, 'לשאלה').click();
     await expect(page.getByTestId('question')).toContainText(scene.answer);
     await expectFitsWindow(page, `${scene.screen} question`);
@@ -468,10 +532,12 @@ test('the S02 question can be reached at any time, and each version can be watch
   await seedProgress(page, { role: 'reception', currentScreenId: 'S02', completed: ['S00', 'S01'] });
   await forward(page, 'לשאלה').click();
   await expect(page.getByTestId('question')).toBeVisible();
-  await waitForStage(page, (s) => s.key === 'enter' && s.index === 4 && s.status === 'playing'); // the question is asked aloud
+  // The question is asked aloud: the narration after version B, its card and version A and its card (review of 23.12).
+  await waitForStage(page, (s) => s.key === 'enter' && s.index === 6 && s.beat === 'narration' && s.status === 'playing');
   await page.getByTestId('version-VID-COMPARE-B-01').click();
   await expect(page.getByTestId('question')).toHaveCount(0);
-  await waitForStage(page, (s) => s.key === 'replay:VID-COMPARE-B-01' && s.beat === 'video' && s.status === 'playing');
+  // Watching a version again goes straight to its clip, without the card: the learner chose it by name.
+  await waitForStage(page, (s) => s.key === 'replay:VID-COMPARE-B-01' && s.index === 0 && s.beat === 'video' && s.status === 'playing');
   await expect(page.getByTestId('video-label')).toHaveText('גרסה ב');
   await page.getByRole('button', { name: 'חזרה' }).click(); // back from step 1 leaves the screen
   await expect(heading(page, 'מה התפקיד שלכם במרפאה?')).toBeVisible();

@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { expect, type FrameLocator, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 
 /** The content version saved with progress and sent with every event. */
 export const COURSE_VERSION = (JSON.parse(fs.readFileSync(path.join('src/content', 'course.json'), 'utf8')) as { courseVersion: string }).courseVersion;
@@ -57,6 +57,21 @@ export async function waitForStage(page: Page, predicate: (s: StageStatus) => bo
     const s = await stageStatus(page);
     return s ? predicate(s) : false;
   }, { timeout }).toBe(true);
+}
+
+/**
+ * Waits for a beat that may end on its own before a poll from the test would see it (a 1.5 s version card):
+ * the page checks on every frame.
+ */
+export async function waitForBeat(page: Page, index: number, beat: string, timeout = 15_000) {
+  await page.waitForFunction(
+    ([i, kind]) => {
+      const s = (window as unknown as { __goodHandsStage?: { status(): StageStatus } }).__goodHandsStage?.status();
+      return s?.index === i && s.beat === kind;
+    },
+    [index, beat] as const,
+    { polling: 'raf', timeout },
+  );
 }
 
 /** Jumps the active beat to its end (dev-only seam), so long narration does not slow the suite. */
@@ -134,34 +149,21 @@ const readContent = <T,>(file: string): T => JSON.parse(fs.readFileSync(path.joi
 export const correctOf = (questionId: string) =>
   readContent<{ options: { id: string; correct: boolean }[] }>(`questions/${questionId}.json`).options.find((o) => o.correct)!.id;
 
-/** The actions of the principles exercise (S03) and the principle each belongs to, as the content file has them. */
-export const PRINCIPLE_ITEMS = readContent<{ interaction: { items: { id: string; valueId: string }[] } }>('screens/S03.json').interaction.items;
-const PRINCIPLE_NAMES = Object.fromEntries(readContent<{ values: { id: string; name: string }[] }>('values.json').values.map((v) => [v.id, v.name]));
-export const principleName = (valueId: string) => PRINCIPLE_NAMES[valueId]!;
-
-/** Opens an action of the S03 exercise where the phone layout shows it collapsed (one action is open at a time). */
-export async function openAction(scope: Page | FrameLocator, id: string) {
-  const toggle = scope.getByTestId(`match-${id}`).locator('button[aria-expanded="false"]');
-  if (await toggle.count()) await toggle.click();
-}
-
-/** Matches every action of the S03 exercise to its principle. */
-export async function matchAllPrinciples(scope: Page | FrameLocator) {
-  for (const item of PRINCIPLE_ITEMS) {
-    const row = scope.getByTestId(`match-${item.id}`);
-    if ((await row.getAttribute('data-matched')) === 'true') continue;
-    await openAction(scope, item.id);
-    await row.getByRole('button', { name: principleName(item.valueId) }).click();
-  }
-}
+/**
+ * What the S03 exercise saved for a learner who did it, up to 0.6.0: "S03:<action>" → the principle chosen. The
+ * exercise was removed in the review of 23.12 (its content is in the archive); such answers stay in saved progress.
+ */
+export const LEGACY_PRINCIPLE_ANSWERS = Object.fromEntries(
+  (JSON.parse(fs.readFileSync('archive/content/screens/S03-exercise.json', 'utf8')) as { interaction: { items: { id: string; valueId: string }[] } }).interaction.items.map(
+    (item) => [`S03:${item.id}`, [item.valueId]],
+  ),
+);
 
 /** Answers for the opening scene of every role (S02, S10–S12), so a seed is valid whatever the role. */
 export const DONE_OPENING = Object.fromEntries(['Q-S02-01', 'Q-S10-01', 'Q-S11-01', 'Q-S12-01'].map((id) => [id, [correctOf(id)]]));
 
-export const DONE_S03 = {
-  ...DONE_OPENING,
-  ...Object.fromEntries(PRINCIPLE_ITEMS.map((item) => [`S03:${item.id}`, [item.valueId]])),
-};
+/** S03 asks for nothing since the review of 23.12: passing it adds no answer. */
+export const DONE_S03 = DONE_OPENING;
 
 export const DONE_S04 = {
   completed: ['S00', 'S01', 'S02', 'S03', 'S04'],
